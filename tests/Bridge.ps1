@@ -1,4 +1,4 @@
-param([string]$Bridge = (Join-Path $PSScriptRoot '..\release\1.4.0\CodexBridge.exe'))
+param([string]$Bridge = (Join-Path $PSScriptRoot '..\release\1.4.1\CodexBridge.exe'))
 $ErrorActionPreference = 'Stop'
 function Assert-Bridge([bool]$Condition, [string]$Label) {
     if (-not $Condition) { throw "FAILED $Label" }

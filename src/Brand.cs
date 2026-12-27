@@ -8,7 +8,7 @@ using System.Reflection;
 namespace AutoPilot {
     internal static class Brand {
         internal const string Name = "让五小时再次伟大";
-        internal const string Version = "1.4.0";
+        internal const string Version = "1.4.1";
         internal const string Panel = Name + ".exe";
         // Keep the existing install and data IDs so this is an upgrade for existing users.
         internal const string DataFolder = "CodexAutoPilot";

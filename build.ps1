@@ -7,16 +7,21 @@ function Get-LanguageResources {
     $source = Join-Path $PSScriptRoot 'locales'
     $base = Get-Content -Raw -LiteralPath (Join-Path $source 'en.json') -Encoding UTF8 | ConvertFrom-Json
     $ids = @($base.PSObject.Properties.Name)
-    foreach ($locale in @('zh-CN','zh-TW','en')) {
+    $locales = Get-Content -Raw -LiteralPath (Join-Path $source 'index.json') -Encoding UTF8 | ConvertFrom-Json
+    $seen = @{}
+    foreach ($row in $locales) {
+        $locale = $row[0]
+        if ($row.Count -ne 2 -or $locale -cnotmatch '^[a-z]{2,3}(-[A-Z]{2}|-419)?$' -or
+            [string]::IsNullOrWhiteSpace($row[1]) -or $seen.ContainsKey($locale)) { throw "Invalid locale $locale" }
+        $seen[$locale] = $true
         $file = Get-Item -LiteralPath (Join-Path $source "$locale.json")
-        if ($file.BaseName -cnotmatch '^[a-z]{2,3}(-[A-Z]{2}|-419)?$') {throw "Bad language file name $file"}
         $messages = Get-Content -Raw -LiteralPath $file.FullName -Encoding UTF8 | ConvertFrom-Json
         if (@($messages.PSObject.Properties.Name).Count -ne $ids.Count) {throw "Language keys changed in $file"}
         foreach ($id in $ids) {
             $value = $messages.$id
             if ($value -isnot [string] -or [string]::IsNullOrWhiteSpace($value)) {throw "Missing text for $id in $file"}
-            $wanted = [regex]::Matches($base.$id, '\{\d+\}').Value -join ','
-            $actual = [regex]::Matches($value, '\{\d+\}').Value -join ','
+            $wanted = ([regex]::Matches($base.$id, '\{\d+\}').Value | Sort-Object) -join ','
+            $actual = ([regex]::Matches($value, '\{\d+\}').Value | Sort-Object) -join ','
             if ($actual -ne $wanted -or ($value -replace '\{\d+\}', '') -match '[{}]') {throw "Format mismatch for $id in $file"}
         }
         $output = Join-Path 'build' ($file.BaseName + '.json.gz')
@@ -30,6 +35,8 @@ function Get-LanguageResources {
         } finally { $stream.Dispose() }
         "/resource:$output,loc.$($file.BaseName)"
     }
+    if (!$seen.ContainsKey("en")) { throw "The English fallback is required." }
+    "/resource:locales\index.json,languages"
 }
 function Invoke-Compilation([string[]]$Parameters) {
     & "$fx\csc.exe" /nologo /codepage:65001 /optimize+ /platform:anycpu /utf8output @Parameters

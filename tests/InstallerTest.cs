@@ -11,7 +11,7 @@ internal static class InstallerCheck {
         Environment.SetEnvironmentVariable("CODEX_HOME",home);
         Environment.SetEnvironmentVariable("CODEX_SQLITE_HOME",home);
         foreach(string s in new[]{"OPENAI_API_KEY","CODEX_API_KEY","OPENAI_BASE_URL"})Environment.SetEnvironmentVariable(s,null);
-        string installer=Path.GetFullPath(args.Length>0?args[0]:@"release\1.4.0\让五小时再次伟大-一键安装.exe");
+        string installer=Path.GetFullPath(args.Length>0?args[0]:@"release\1.4.1\让五小时再次伟大-一键安装.exe");
         var asm=Assembly.LoadFrom(installer);
         var method=asm.GetType("AutoPilot.Installer").GetMethod("Install",BindingFlags.Static|BindingFlags.NonPublic);
         try {

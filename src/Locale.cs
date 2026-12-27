@@ -11,11 +11,15 @@ using Catalog=System.Collections.Generic.Dictionary<string,string>;
 namespace AutoPilot {
     // Only compiled resource names are accepted. No file or network lookup at runtime.
     internal static class L {
-        static readonly string[] NativeNames={"zh-CN|简体中文", "zh-TW|繁體中文", "en|English"};
         static readonly Assembly Self=Assembly.GetExecutingAssembly();
-        internal static readonly KeyValuePair<string,string>[] Languages=NativeNames.Select(s=>s.Split('|'))
-            .Where(a=>Self.GetManifestResourceInfo("loc."+a[0])!=null)
-            .Select(a=>new KeyValuePair<string,string>(a[0],a[1])).ToArray();
+        internal static readonly KeyValuePair<string,string>[] Languages=LoadLanguages();
+        static KeyValuePair<string,string>[] LoadLanguages(){
+            using(var stream=Self.GetManifestResourceStream("languages"))
+            using(var reader=new StreamReader(stream,Encoding.UTF8)){
+                var rows=Json.Serializer().Deserialize<string[][]>(reader.ReadToEnd());
+                return rows.Select(a=>new KeyValuePair<string,string>(a[0],a[1])).ToArray();
+            }
+        }
         static readonly Catalog English=Read("en");
         static volatile Catalog current=English;
         internal static string Code {get;private set;}

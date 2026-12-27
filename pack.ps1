@@ -58,12 +58,16 @@ if ($Package) {
         $windows[$name] = Join-Path $release $name
     }
     $source = [ordered]@{}
-    foreach ($name in @('LICENSE','NOTICE.md','README.md','README.en.md','README.zh-TW.md','CONTRIBUTING.md','.gitattributes','.gitignore',
+    foreach ($name in @('LICENSE','NOTICE.md','README.md','README.en.md','README.zh-TW.md','CONTRIBUTING.md','docs/Languages.md','.gitattributes','.gitignore',
                        'docs/images/dashboard.png','docs/images/queue.png','docs/images/speed.png','docs/images/en-home.png','docs/images/en-queue.png','docs/images/en-stats.png','docs/images/zh-TW-home.png','docs/images/zh-TW-queue.png','docs/images/zh-TW-stats.png','build.ps1','pack.ps1','plugin/manifest.json','plugin/codex-compat.json','plugin/marketplace.json')) {
         $source[$name] = Join-Path $root $name
     }
     foreach ($doc in $docs) { $source["docs/$($doc.Name)"] = $doc.FullName }
-    foreach ($locale in @('zh-CN','zh-TW','en')) {
+    $source['locales/index.json'] = Join-Path $root 'locales/index.json'
+    $locales = Get-Content -Raw -LiteralPath $source['locales/index.json'] -Encoding UTF8 | ConvertFrom-Json
+    foreach ($entry in $locales) {
+        $locale = $entry[0]
+        if ($locale -cnotmatch '^[a-z]{2,3}(-[A-Z]{2}|-419)?$') { throw "Invalid locale $locale" }
         $source["locales/$locale.json"] = Join-Path $root "locales/$locale.json"
     }
     foreach ($name in @('src','tests')) {

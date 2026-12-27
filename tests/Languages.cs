@@ -9,11 +9,15 @@ using D=System.Collections.Generic.Dictionary<string,object>;
 
 internal partial class Tests {
     static void Localization(){
-        Assert(L.Languages.Select(a=>a.Key).SequenceEqual(new[]{"zh-CN","zh-TW","en"}),"unique embedded languages");
+        var ids=L.Languages.Select(a=>a.Key).ToArray();
+        var embedded=typeof(L).Assembly.GetManifestResourceNames().Where(k=>k.StartsWith("loc.")).Select(k=>k.Substring(4));
+        Assert(ids.Length>=5&&ids.Distinct().Count()==ids.Length&&ids.OrderBy(x=>x).SequenceEqual(embedded.OrderBy(x=>x))&&
+            L.Languages.Select(a=>a.Value).Distinct().Count()==ids.Length,"unique embedded languages match selector");
         Assert(L.Resolve("","zh-Hant-HK")=="zh-TW"&&L.Resolve("","zh-SG")=="zh-CN"&&
             L.Resolve("zh-CN","en-US")=="zh-CN"&&L.Resolve("../../en","no-NO")=="en"&&
             L.Resolve("en","zh")=="en"&&L.Resolve("","zh-MO")=="zh-TW"&&L.Resolve("","en-GB")=="en"&&
-            L.Resolve("","zh-Hans-HK")=="zh-CN"&&L.Resolve("ja","zh_TW")=="zh-TW","display language mapping and safe fallback");
+            L.Resolve("","zh-Hans-HK")=="zh-CN"&&L.Resolve("not-a-language","zh_TW")=="zh-TW"&&
+            L.Resolve("","ja-JP")=="ja"&&L.Resolve("","ko-KR")=="ko","display language mapping and safe fallback");
         var old=new Options{Language="..\\state.json",Message="🧪 Do not change  ",ResumePrompt="請保留我的指示\nOK"};
         old.LoadProfile();
         Assert(old.Language==""&&old.Message.EndsWith("  ")&&old.ResumePrompt.Contains("\n"),"invalid locale does not discard profile");
@@ -41,7 +45,7 @@ internal partial class Tests {
             });
             Assert(complete,"catalog and placeholders "+code);
             d.Btn("Settings").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            if(d.LanguagePicker.Items.Count!=4)throw new Exception("missing languages");
+            if(d.LanguagePicker.Items.Count!=ids.Length+1)throw new Exception("missing languages");
             d.LanguagePicker.SelectedValue=code;
             d.Btn("SaveConfig").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var saved=store.Load();

@@ -12,7 +12,9 @@ The screenshots use synthetic data, including a bilingual user prompt.
 
 ## Display language
 
-Select the globe in the title bar or go to **Settings → Display language**. Choose English, 简体中文 or 繁體中文 and save. The interface updates immediately. The system default follows the Windows display language, falling back to English. Language packs work offline. Changing the display language preserves saved prompts, chat content and past activity entries. The installer and MCP tool descriptions use the Windows language.
+简体中文 · 繁體中文 · English · 日本語 · 한국어
+
+Select the globe in the title bar or go to **Settings → Display language**. Select a [supported language](docs/Languages.md) and save. The interface updates immediately. The system default follows the Windows display language, falling back to English. Language packs work offline. Changing the display language preserves saved prompts, chat content and past activity entries. The installer and MCP tool descriptions use the Windows language.
 
 Run `.\让五小时再次伟大.exe --demo --lang=en` from the extracted folder to try English without signing in. Changes in the demo are temporary.
 

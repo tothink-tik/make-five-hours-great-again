@@ -33,7 +33,7 @@ def rpc(i,m,params):
         return x.get('result') or {}
     raise RuntimeError('no reply')
 try:
-    rpc(1,'initialize',{'clientInfo':{'name':'autopilot_test','title':'Fixture Test','version':'1.4.0'}})
+    rpc(1,'initialize',{'clientInfo':{'name':'autopilot_test','title':'Fixture Test','version':'1.4.1'}})
     rpc(0,'initialized',{})
     rows=rpc(2,'thread/list',{'limit':10,'archived':False,'useStateDbOnly':False,'sortKey':'updated_at'}).get('data',[])
     print('listed',len(rows),'synthetic folder',home.name)

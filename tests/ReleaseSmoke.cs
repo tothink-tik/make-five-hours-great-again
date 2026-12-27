@@ -25,7 +25,7 @@ internal static class ReleaseSmoke {
     }
     [STAThread]
     static int Main(string[] args) {
-        string exe=Path.GetFullPath(args.Length==0?@"release\1.4.0\让五小时再次伟大.exe":args[0]);
+        string exe=Path.GetFullPath(args.Length==0?@"release\1.4.1\让五小时再次伟大.exe":args[0]);
         var built=Assembly.LoadFrom(exe);
         string eventName=@"Local\CodexAutoPilot-"+WindowsIdentity.GetCurrent().User.Value+"-demo";
         EventWaitHandle existing;
@@ -43,11 +43,16 @@ internal static class ReleaseSmoke {
                     phase=3;
                 } else if(phase==3) {
                     var picker=(ComboBox)window.FindName("LanguagePicker");
-                    Require(picker.Items.Count==4&&picker.IsVisible&&picker.IsDropDownOpen,"globe shows three languages and system default (count="+picker.Items.Count+", visible="+picker.IsVisible+", open="+picker.IsDropDownOpen+")");
+                    Require(picker.Items.Count==built.GetManifestResourceNames().Count(n=>n.StartsWith("loc."))+1&&picker.IsVisible&&picker.IsDropDownOpen,"globe shows all languages and system default (count="+picker.Items.Count+", visible="+picker.IsVisible+", open="+picker.IsDropDownOpen+")");
                     picker.IsDropDownOpen=false;picker.SelectedValue="en";Click("SaveConfig");
                     Require(window.Title=="Make Five Hours Great Again"&&((Button)window.FindName("Settings")).Content.ToString()=="Settings","live switch to English");
                     Click("Settings");picker.SelectedValue="zh-TW";Click("SaveConfig");
                     Require(window.Title=="讓五小時再次偉大"&&((Button)window.FindName("Settings")).Content.ToString()=="設定","live switch to Traditional Chinese");
+                    Click("Settings");picker.SelectedValue="ja";Click("SaveConfig");
+                    Require(((Button)window.FindName("Settings")).Content.ToString()=="設定"&&
+                            ((Button)window.FindName("History")).Content.ToString()=="履歴","live switch to Japanese");
+                    Click("Settings");picker.SelectedValue="ko";Click("SaveConfig");
+                    Require(((Button)window.FindName("Settings")).Content.ToString()=="설정","live switch to Korean");
                     Click("Settings");picker.SelectedValue="zh-CN";Click("SaveConfig");
                     Require(window.Title=="让五小时再次伟大","switch back without restarting");
                     Click("Minimize");
