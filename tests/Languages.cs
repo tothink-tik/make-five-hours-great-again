@@ -56,6 +56,8 @@ internal partial class Tests {
             var primary=culture.Split('-')[0];
             return L.Resolve("",culture)==(ids.Contains(primary)?primary:"en");
         }),"Windows regional display languages map to their supported base language");
+        Assert(L.Resolve("","in-ID")=="id"&&L.Resolve("","id-ID")=="id"&&L.Resolve("","ms-BN")=="ms"&&
+            L.Resolve("ms","id-ID")=="ms"&&L.Resolve("","tr-TR")=="tr","Indonesian alias, Malay and Turkish");
         var old=new Options{Language="..\\state.json",Message="🧪 Do not change  ",ResumePrompt="請保留我的指示\nOK"};
         old.LoadProfile();
         Assert(old.Language==""&&old.Message.EndsWith("  ")&&old.ResumePrompt.Contains("\n"),"invalid locale does not discard profile");

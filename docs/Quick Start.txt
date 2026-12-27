@@ -91,5 +91,17 @@ Suomi
 
 Pura koko ZIP-arkisto ja avaa 让五小时再次伟大.exe. Napsauta otsikkorivin maapalloa, valitse Suomi ja tallenna. Kokeile esittelyä ilman verkkoyhteyttä komennolla .\让五小时再次伟大.exe --demo --lang=fi PowerShellissä. Automaattinen jatko käyttää kiintiötä ja voi muuttaa tiedostoja. Valitse vain luotettavia keskusteluja.
 
+Türkçe
+
+ZIP dosyasının tamamını çıkarıp 让五小时再次伟大.exe dosyasını açın. Başlık çubuğundaki küreye tıklayın, Türkçe’yi seçip kaydedin. Çevrimdışı denemek için PowerShell’de .\让五小时再次伟大.exe --demo --lang=tr çalıştırın. Otomatik sürdürme kota kullanır ve dosyaları değiştirebilir. Yalnızca güvendiğiniz sohbetleri seçin.
+
+Bahasa Indonesia
+
+Ekstrak seluruh ZIP dan buka 让五小时再次伟大.exe. Klik ikon bola dunia di bilah judul, pilih Bahasa Indonesia dan simpan. Untuk demo luring, jalankan .\让五小时再次伟大.exe --demo --lang=id di PowerShell. Melanjutkan otomatis memakai kuota dan bisa mengubah berkas. Pilih hanya percakapan tepercaya.
+
+Bahasa Melayu
+
+Ekstrak keseluruhan ZIP dan buka 让五小时再次伟大.exe. Klik ikon glob pada bar tajuk, pilih Bahasa Melayu dan simpan. Untuk demo luar talian, jalankan .\让五小时再次伟大.exe --demo --lang=ms dalam PowerShell. Sambungan automatik menggunakan kuota dan boleh mengubah fail. Pilih sembang yang dipercayai sahaja.
+
 This is independent community software. The Windows binaries are unsigned.
 https://github.com/tothink-tik/make-five-hours-great-again

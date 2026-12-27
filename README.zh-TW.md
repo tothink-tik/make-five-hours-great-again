@@ -12,7 +12,7 @@
 
 ## 開始使用
 
-简体中文 · 繁體中文 · English · 日本語 · 한국어 · Deutsch · Español (España) · Español (Latinoamérica) · Français · Italiano · Nederlands · Polski · Português (Brasil) · Română · Suomi · Svenska · Čeština · Русский · Українська
+简体中文 · 繁體中文 · English · 日本語 · 한국어 · Bahasa Indonesia · Bahasa Melayu · Deutsch · Español (España) · Español (Latinoamérica) · Français · Italiano · Nederlands · Polski · Português (Brasil) · Română · Suomi · Svenska · Türkçe · Čeština · Русский · Українська
 
 1. 準備 Windows 10 或 11、.NET Framework 4.8 與 [官方 Codex CLI](https://developers.openai.com/codex/cli/)。執行 `codex login`，使用 ChatGPT 登入。
 2. 從版本頁下載檔名以 `-Windows.zip` 結尾的壓縮檔，完整解壓縮。按兩下 `让五小时再次伟大.exe` 啟動免安裝版。相容的用戶端也可以匯入 MCPB。發行檔尚未經程式碼簽署。

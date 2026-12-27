@@ -25,6 +25,8 @@ Preview mode leaves your normal profile untouched and sends no requests. MCP too
 | English | en | Settings | Display language | Save settings |
 | 日本語 | ja | 設定 | 表示言語 | 設定を保存 |
 | 한국어 | ko | 설정 | 표시 언어 | 설정 저장 |
+| Bahasa Indonesia | id | Pengaturan | Bahasa tampilan | Simpan pengaturan |
+| Bahasa Melayu | ms | Tetapan | Bahasa paparan | Simpan tetapan |
 | Deutsch | de | Einstellungen | Anzeigesprache | Einstellungen speichern |
 | Español (España) | es-ES | Ajustes | Idioma de la interfaz | Guardar ajustes |
 | Español (Latinoamérica) | es-419 | Configuración | Idioma de la interfaz | Guardar configuración |
@@ -36,6 +38,7 @@ Preview mode leaves your normal profile untouched and sends no requests. MCP too
 | Română | ro | Setări | Limba interfeței | Salvează setările |
 | Suomi | fi | Asetukset | Näyttökieli | Tallenna asetukset |
 | Svenska | sv | Inställningar | Visningsspråk | Spara inställningar |
+| Türkçe | tr | Ayarlar | Arayüz dili | Ayarları kaydet |
 | Čeština | cs | Nastavení | Jazyk rozhraní | Uložit nastavení |
 | Русский | ru | Настройки | Язык интерфейса | Сохранить настройки |
 | Українська | uk | Налаштування | Мова інтерфейсу | Зберегти налаштування |
