@@ -60,6 +60,9 @@ internal partial class Tests {
             L.Resolve("ms","id-ID")=="ms"&&L.Resolve("","tr-TR")=="tr","Indonesian alias, Malay and Turkish");
         Assert(L.Resolve("","tl-PH")=="fil"&&L.Resolve("","fil-PH")=="fil"&&L.Resolve("","vi-VN")=="vi",
             "Filipino, Tagalog and Vietnamese regional identifiers");
+        Assert(L.Resolve("","bn-BD")=="bn"&&L.Resolve("","bn-IN")=="bn"&&L.Resolve("","si-LK")=="si"&&
+            L.Resolve("","hi-IN")=="hi"&&L.Resolve("","th-TH")=="th"&&L.Resolve("hi","bn-IN")=="hi",
+            "Bengali in Bangladesh and India, Sinhala, Hindi, Thai and explicit choice");
         var old=new Options{Language="..\\state.json",Message="🧪 Do not change  ",ResumePrompt="請保留我的指示\nOK"};
         old.LoadProfile();
         Assert(old.Language==""&&old.Message.EndsWith("  ")&&old.ResumePrompt.Contains("\n"),"invalid locale does not discard profile");
