@@ -45,14 +45,14 @@ namespace AutoPilot {
         static object Run(string tool) {
             if(plugin&&tool=="codex_open_autopilot") {
                 string file=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,Brand.Panel);
-                if(!File.Exists(file))throw new Notice("未找到配套控制面板，请重新安装插件。");
+                if(!File.Exists(file))throw new Notice(L.T("bridgePanelMissing"));
                 if(!demo){
                     var p=new System.Diagnostics.ProcessStartInfo(file){UseShellExecute=false,WorkingDirectory=Path.GetDirectoryName(file)};
                     using(var app=System.Diagnostics.Process.Start(p)){}
                 }
-                return new {demo=demo,panelRequested=!demo,action="请在本机面板点击开启自动续跑。此工具不能批准或提交续跑。"};
+                return new {demo=demo,panelRequested=!demo,action=L.T("bridgePanelHelp")};
             }
-            if(tool!="codex_quota"&&tool!="codex_interrupted_tasks")throw new Notice("未知只读工具。");
+            if(tool!="codex_quota"&&tool!="codex_interrupted_tasks")throw new Notice(L.T("bridgeUnknown"));
             if(demo) {
                 var s=new DemoSession(Clock.Now);
                 return tool=="codex_quota"?Summary(s.Read(),true):Tasks(s.Scan(),titles,true);
@@ -69,7 +69,7 @@ namespace AutoPilot {
         }
         static void Reply(object id,object result) {Write(new {jsonrpc="2.0",id=id,result=result});}
         static void Error(object id,int code,string message){Write(new {jsonrpc="2.0",id=id,error=new {code=code,message=message}});}
-        static string Explain(Exception e) {return e is Notice?e.Message:"Codex CLI 不可用，请检查登录、路径和版本。";}
+        static string Explain(Exception e) {return e is Notice?e.Message:L.T("bridgeOffline");}
         static void Handle(D req) {
             object id=Json.At(req,"id");
             string method=Json.Str(req,"method");
@@ -93,9 +93,9 @@ namespace AutoPilot {
             if(!ready){Error(id,-32002,"Not initialized");return;}
             if(method=="tools/list") {
                 var tools=new List<object>{
-                    Descriptor("codex_quota","Read Codex 5-hour and weekly balances. Null means unavailable. A positive balance alone does not authorize usage."),
-                    Descriptor("codex_interrupted_tasks","List failed and interrupted local tasks. usageLimitExceeded means a usage limit failure. Does not resume tasks.")};
-                if(plugin)tools.Add(Descriptor("codex_open_autopilot","仅当用户明确要求打开面板时使用。在 Windows 本机打开「"+Brand.Name+"」控制面板，已保存的模式会恢复。不能修改设置或发送消息。"));
+                    Descriptor("codex_quota",L.T("bridgeQuota")),
+                    Descriptor("codex_interrupted_tasks",L.T("bridgeTasks"))};
+                if(plugin)tools.Add(Descriptor("codex_open_autopilot",L.T("bridgeOpen")));
                 Reply(id,new {tools=tools});
                 return;
             }
@@ -115,7 +115,7 @@ namespace AutoPilot {
         public static int Main(string[] args) {
             Console.InputEncoding=new UTF8Encoding(false);Console.OutputEncoding=new UTF8Encoding(false);
             if(args.Length==0&&!Console.IsInputRedirected) {
-                Console.WriteLine("此文件由 Agent 调用。要打开中文界面，请双击"+Brand.Panel+"。");
+                Console.WriteLine(L.F("bridgeRun",Brand.Panel));
                 return 0;
             }
             string mode="--mcp";

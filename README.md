@@ -2,7 +2,7 @@
 
 **Make Five Hours Great Again** · Windows 10 / 11 · Codex CLI · [GPL-3.0-only](LICENSE)
 
-[下载 Windows 版](https://github.com/tothink-tik/make-five-hours-great-again/releases/latest)　[使用指南](docs/先看这里.txt)　[插件接入](docs/Agent%20接入.txt)　[English](README.en.md)　[参与贡献](CONTRIBUTING.md)
+[下载 Windows 版](https://github.com/tothink-tik/make-five-hours-great-again/releases/latest)　[使用指南](docs/先看这里.txt)　[插件接入](docs/Agent%20接入.txt)　[繁體中文](README.zh-TW.md)　[English](README.en.md)　[参与贡献](CONTRIBUTING.md)
 
 Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五小时额度恢复后，向你勾选且明确因额度耗尽失败的原对话自动发送自定义提示词。不需要额外的 Agent。托盘程序负责轮询，Codex CLI 负责执行。
 
@@ -11,6 +11,18 @@ Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五�
 | [![主面板](docs/images/dashboard.png)](docs/images/dashboard.png) | [![选择要继续的对话](docs/images/queue.png)](docs/images/queue.png) | [![统计和测速设置](docs/images/speed.png)](docs/images/speed.png) |
 
 以上界面使用模拟数据。**自动续跑会消耗真实额度，可能修改原项目中的文件。** 默认只查询，建议先使用离线演示，只勾选你信任的对话。
+
+## 显示语言
+
+点击标题栏的地球图标，或打开「设置 → 界面语言」，在简体中文、繁體中文和 English 中选择，保存后立即生效。默认跟随 Windows 的显示语言，其他语种回退到英文。三套语言包都内置在程序中，离线可用。旧的活动记录、已保存的提示词和对话原文保持不变。安装器与 MCP 工具说明使用系统语言。
+
+无需登录即可预览。请先关闭其他离线演示，再从解压目录运行以下任一命令。演示中的语言变动不会写入日常配置。
+
+~~~powershell
+.\让五小时再次伟大.exe --demo --lang=zh-CN
+.\让五小时再次伟大.exe --demo --lang=zh-TW
+.\让五小时再次伟大.exe --demo --lang=en
+~~~
 
 ## 快速上手
 
@@ -35,7 +47,7 @@ Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五�
 
 ## 每日统计与 Token 速度
 
-1.3.2 的手动测速默认使用 GPT-6.2 Sol（gpt-6.2-sol）。打开「统计与测速」，可直接编辑「测速模型」，也可点「可用模型」从当前 CLI 读取列表。输入 6.2sol 可识别为默认 ID。gpt-6-sol 会作为独立的型号使用。点「默认」会填回原值，点「保存」记住选择，不发送模型请求。确认测速也会保存当前选择。改变选择会取消此前的待确认请求。
+1.4.0 的手动测速默认使用 GPT-6.2 Sol（gpt-6.2-sol）。打开「统计与测速」，可直接编辑「测速模型」，也可点「可用模型」从当前 CLI 读取列表。输入 6.2sol 可识别为默认 ID。gpt-6-sol 会作为独立的型号使用。点「默认」会填回原值，点「保存」记住选择，不发送模型请求。确认测速也会保存当前选择。改变选择会取消此前的待确认请求。
 
 「推理强度」默认为「跟随 Codex」，兼容旧版已有设置。GPT-6.2 Sol 提供 Low、Medium、High、XHigh、Max 和 Ultra。点击「可用模型」可按当前 CLI 的列表更新各模型的档位。若切换模型后不支持原档位，界面会提示并回到「跟随 Codex」。点「保存」同时保存模型与强度。点「默认」填入 GPT-6.2 Sol 和「跟随 Codex」。改变任意一项后都要重新确认测速。
 
@@ -79,7 +91,7 @@ codex plugin marketplace remove autopilot-local
 .\build.ps1 -Test -Package
 ~~~
 
-- release/1.3.2 包含免安装版、安装器、桥接程序、MCPB、两份中文说明和 SHA256SUMS.txt。-Package 会在根目录生成 Windows 包和源码包。编译时间、程序集标识和归档时间可能使重新构建后的哈希不同。
+- release/1.4.0 包含免安装版、安装器、桥接程序、MCPB、三语快速入门、两份中文说明、GPL 许可和 SHA256SUMS.txt。-Package 会在根目录生成 Windows 包和源码包。编译时间、程序集标识和归档时间可能使重新构建后的哈希不同。
 - -Test 使用离线模拟检查账号、额度、队列、轮次、去重、审批、迁移、统计、测速、Telegram、界面和 MCP 协议。不要将 build 目录加入 PATH 或在面板选择其中的模拟 codex.exe。测试截图可能包含本机路径，请勿分发 build 目录。
 - 可选的 .\build.ps1 -Smoke 会短暂打开离线演示，验证托盘、唤起、模拟续跑、队列、速度和历史后退出。运行前请关闭其他离线演示。
 - tests/InstallerTest.cs 和 tests/probe_plugin.py 可在隔离目录验证官方 CLI 安装、升级和工具发现。tests/synthetic_history.py 和 tests/HistoryTest.cs 使用合成历史只核对末轮和恢复条件。tests/CheckCli.cs 需登录，仅供手动核对真实接口，默认测试不会运行。

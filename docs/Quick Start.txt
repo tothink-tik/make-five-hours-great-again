@@ -1,0 +1,24 @@
+让五小时再次伟大  ·  讓五小時再次偉大  ·  Make Five Hours Great Again
+
+简体中文
+
+完整解压后双击「让五小时再次伟大.exe」。点击标题栏的地球图标，选好语言后保存。首次使用建议先试离线演示。自动续跑会消耗真实额度，也可能修改项目文件。只勾选信任的对话。详细步骤见「先看这里.txt」。
+
+繁體中文
+
+1. 在 Windows 10 或 11 上解壓縮所有檔案。請先安裝官方 Codex CLI，執行 codex login，以 ChatGPT 登入。執行程式需要 .NET Framework 4.8。
+2. 按兩下「让五小时再次伟大.exe」啟動。按標題列的地球圖示，選擇「繁體中文」並儲存。先試「離線示範」可避免傳送實際請求。
+3. 選擇「額度續跑」和「選取與排序」，勾選可信任的對話，儲存優先順序與續跑提示詞後，才啟用自動續跑。請保持電腦連線且不要進入睡眠。
+4. 續跑會消耗實際額度，並可能執行命令或修改檔案。右鍵按一下系統匣圖示即可停止自動操作和手機通知。更新前先結束舊版。
+5. 需要 Codex 外掛程式才使用「让五小时再次伟大-一键安装.exe」。安裝程式使用 Windows 顯示語言。
+
+English
+
+1. Extract the entire Windows ZIP. Use Windows 10 or 11, .NET Framework 4.8 and the official Codex CLI. Run codex login and sign in with ChatGPT.
+2. Run 让五小时再次伟大.exe for the portable app. Select the globe in the title bar, choose English and save. To preview offline without signing in, run .\让五小时再次伟大.exe --demo --lang=en from PowerShell.
+3. Open Resume, choose Prioritize, select trusted chats and save their priorities and a shared prompt. Enable auto-resume only after checking the selection. Keep the app running and the computer awake.
+4. Auto-resume uses real quota and may execute commands or change project files. Right-click the tray icon to stop automatic actions and phone alerts. Exit the previous version before upgrading.
+5. Only use 让五小时再次伟大-一键安装.exe if you want the optional Codex plugin. The installer uses the Windows display language.
+
+This is independent community software. The Windows binaries are unsigned.
+https://github.com/tothink-tik/make-five-hours-great-again

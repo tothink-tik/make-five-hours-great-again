@@ -35,8 +35,9 @@ Write-PilotArchive (Join-Path $release $bundle) ([ordered]@{
     'server/CodexBridge.exe' = Join-Path $release 'CodexBridge.exe'
     "server/$product.exe" = Join-Path $release "$product.exe"
 })
-$docs = @(Get-ChildItem -LiteralPath (Join-Path $root 'docs') -File -Filter '*.txt' | Sort-Object Name)
-if($docs.Count -ne 2) {throw 'Missing usage documents.'}
+$docs = @('先看这里.txt','Agent 接入.txt','Quick Start.txt') | ForEach-Object {
+    Get-Item -LiteralPath (Join-Path $root "docs\$_")
+}
 foreach ($doc in $docs) {
     $body = [IO.File]::ReadAllText($doc.FullName,[Text.Encoding]::UTF8) -replace "\r?\n","`r`n"
     [IO.File]::WriteAllText((Join-Path $release $doc.Name),$body,[Text.UTF8Encoding]::new($true))
@@ -57,11 +58,14 @@ if ($Package) {
         $windows[$name] = Join-Path $release $name
     }
     $source = [ordered]@{}
-    foreach ($name in @('LICENSE','NOTICE.md','README.md','README.en.md','CONTRIBUTING.md','.gitattributes','.gitignore',
-                       'docs/images/dashboard.png','docs/images/queue.png','docs/images/speed.png','build.ps1','pack.ps1','plugin/manifest.json','plugin/codex-compat.json','plugin/marketplace.json')) {
+    foreach ($name in @('LICENSE','NOTICE.md','README.md','README.en.md','README.zh-TW.md','CONTRIBUTING.md','.gitattributes','.gitignore',
+                       'docs/images/dashboard.png','docs/images/queue.png','docs/images/speed.png','docs/images/en-home.png','docs/images/en-queue.png','docs/images/en-stats.png','docs/images/zh-TW-home.png','docs/images/zh-TW-queue.png','docs/images/zh-TW-stats.png','build.ps1','pack.ps1','plugin/manifest.json','plugin/codex-compat.json','plugin/marketplace.json')) {
         $source[$name] = Join-Path $root $name
     }
     foreach ($doc in $docs) { $source["docs/$($doc.Name)"] = $doc.FullName }
+    foreach ($locale in @('zh-CN','zh-TW','en')) {
+        $source["locales/$locale.json"] = Join-Path $root "locales/$locale.json"
+    }
     foreach ($name in @('src','tests')) {
         foreach ($file in (Get-ChildItem -LiteralPath (Join-Path $root $name) -File | Sort-Object Name)) {
             if ($file.Extension -in @('.cs','.ps1','.py','.xaml','.manifest')) {

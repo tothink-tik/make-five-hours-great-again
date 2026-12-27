@@ -25,7 +25,7 @@ internal static class ReleaseSmoke {
     }
     [STAThread]
     static int Main(string[] args) {
-        string exe=Path.GetFullPath(args.Length==0?@"release\1.3.2\让五小时再次伟大.exe":args[0]);
+        string exe=Path.GetFullPath(args.Length==0?@"release\1.4.0\让五小时再次伟大.exe":args[0]);
         var built=Assembly.LoadFrom(exe);
         string eventName=@"Local\CodexAutoPilot-"+WindowsIdentity.GetCurrent().User.Value+"-demo";
         EventWaitHandle existing;
@@ -39,6 +39,17 @@ internal static class ReleaseSmoke {
                     if(window==null||!window.IsLoaded)return;
                     Require(window.Title=="让五小时再次伟大"&&((TextBlock)window.FindName("ProductName")).Text==window.Title,"renamed application title");
                     Require(((TextBlock)window.FindName("ModeText")).Text=="离线演示","standalone demo started");
+                    Click("LanguageButton");
+                    phase=3;
+                } else if(phase==3) {
+                    var picker=(ComboBox)window.FindName("LanguagePicker");
+                    Require(picker.Items.Count==4&&picker.IsVisible&&picker.IsDropDownOpen,"globe shows three languages and system default (count="+picker.Items.Count+", visible="+picker.IsVisible+", open="+picker.IsDropDownOpen+")");
+                    picker.IsDropDownOpen=false;picker.SelectedValue="en";Click("SaveConfig");
+                    Require(window.Title=="Make Five Hours Great Again"&&((Button)window.FindName("Settings")).Content.ToString()=="Settings","live switch to English");
+                    Click("Settings");picker.SelectedValue="zh-TW";Click("SaveConfig");
+                    Require(window.Title=="讓五小時再次偉大"&&((Button)window.FindName("Settings")).Content.ToString()=="設定","live switch to Traditional Chinese");
+                    Click("Settings");picker.SelectedValue="zh-CN";Click("SaveConfig");
+                    Require(window.Title=="让五小时再次伟大","switch back without restarting");
                     Click("Minimize");
                     Require(!window.IsVisible,"minimize to tray");
                     using(var signal=EventWaitHandle.OpenExisting(eventName)){signal.Set();}
@@ -73,7 +84,7 @@ internal static class ReleaseSmoke {
         };
         started=DateTime.Now;
         timer.Start();
-        int status=(int)built.EntryPoint.Invoke(null,new object[]{new[]{"--demo"}});
+        int status=(int)built.EntryPoint.Invoke(null,new object[]{new[]{"--demo","--lang=zh-CN"}});
         Console.WriteLine(result);
         return status==0 && result=="PASS"?0:1;
     }

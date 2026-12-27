@@ -22,7 +22,7 @@ def rpc(seq,m,params):
         return msg['result']
     raise RuntimeError('no response')
 try:
-    rpc(1,'initialize',{'clientInfo':{'name':'test_autopilot','title':'Smoke Test','version':'1.3.2'}})
+    rpc(1,'initialize',{'clientInfo':{'name':'test_autopilot','title':'Smoke Test','version':'1.4.0'}})
     rpc(0,'initialized',{})
     market=home.parent/'market'/'.agents'/'plugins'/'marketplace.json'
     if market.exists():

@@ -45,12 +45,12 @@ namespace AutoPilot {
     internal sealed partial class Controller {
         internal void ArmRecovery() {
             if(Busy||Faulted||State.Running||!RestoreRules.Armable(Latest,Now()))
-                throw new Notice("请先刷新并确认 Plus 的五小时和周额度。");
+                throw new Notice(L.T("confirmLimits"));
             if(!State.HasPicks(Latest.User)||!Options.ValidPrompt(State.ResumePrompt))
-                throw new Notice("先选择允许续跑的对话，保存提示词后再开启。");
+                throw new Notice(L.T("needSelection"));
             State.User=Latest.User;
             State.Recover=true;State.LimitedEnd=0;
-            State.Log("已开启额度续跑，仅检查已选的 "+State.Picks.Count+" 个对话。");
+            State.Log(L.F("enabledFor",State.Picks.Count));
             RememberWindow(Latest);KeepPhoneSchedule();
             if(Persist())Changed();
         }
@@ -59,9 +59,9 @@ namespace AutoPilot {
             Latest=q;
             if(State.Observe(q,Now())&&!Persist())return false;
             if(q.User!=State.User||q.Plan!="plus") {
-                Recent=null;SpeedNote="";State.Stop();State.Log("账号或套餐变更，已停止自动续跑。");
+                Recent=null;SpeedNote="";State.Stop();State.Log(L.T("resumeAccount"));
                 CheckAt=Now()+900;
-                if(Persist())Show("自动续跑已停止","请确认当前账号后再开启。");
+                if(Persist())Show(L.T("resumeOff"),L.T("confirmAccount"));
                 return false;
             }
             return true;
@@ -72,33 +72,33 @@ namespace AutoPilot {
             if(RestoreRules.Exhausted(q,now)) {
                 if(State.LimitedEnd!=q.Five.End) {
                     State.LimitedEnd=q.Five.End;
-                    State.Log("五小时额度耗尽，等待 "+Clock.Local(State.LimitedEnd,"MM-dd HH:mm:ss")+" 之后复查。");
+                    State.Log(L.F("checkAfter",Clock.Local(State.LimitedEnd,"MM-dd HH:mm:ss")));
                 }
                 CheckAt=Math.Min(now+600,State.LimitedEnd+Engine.Grace);
-                Show("额度耗尽，等待恢复","恢复后只向已选且因额度耗尽而失败的对话发送续跑提示词。");
+                Show(L.T("exhaustedWait"),L.T("quotaOnly"));
             } else if(State.LimitedEnd>0 && now>=State.LimitedEnd+Engine.Period) {
-                State.LimitedEnd=0;State.Log("已错过一整个窗口，不追发旧任务。");
-                Show("已跳过过期任务","继续监测下一次五小时额度耗尽。");
+                State.LimitedEnd=0;State.Log(L.T("missed"));
+                Show(L.T("staleSkipped"),L.T("watchNext"));
             } else if(q.Week==null||q.Week.Left==0||q.Five==null||q.Blocked||q.Allowed!=true) {
-                Show("暂时无法续跑","等待额度和服务端许可恢复，不会额外购买额度。");
+                Show(L.T("resumeBlocked"),L.T("awaitPermit"));
             } else if(State.LimitedEnd>0) {
                 CheckAt=now<State.LimitedEnd+Engine.Grace?Math.Min(CheckAt,State.LimitedEnd+Engine.Grace):now+45;
-                Show("等待确认新窗口","需要服务端许可、五小时余额和周余额均可用。");
+                Show(L.T("verifyWindow"),L.T("requireBoth"));
             } else {
-                Show("正在监测五小时额度","任务因额度耗尽失败后，将在额度恢复时自动继续。");
+                Show(L.T("watching"),L.T("resumeAfter"));
             }
         }
         async Task RecoveryCheck(Quota q,CancellationToken token) {
             if(!VerifyUser(q))return;
             var runner=client as IRecovery;
-            if(runner==null)throw new Notice("此连接不支持恢复会话。");
+            if(runner==null)throw new Notice(L.T("unsupportedResume"));
             if(!RestoreRules.Available(State,q,Now())) {
                 long old=State.LimitedEnd;
                 RememberWindow(q);if(old!=State.LimitedEnd)Persist();
                 return;
             }
             long boundary=State.LimitedEnd;
-            Show("正在核对中断原因","按优先级检查选中对话的最后一轮。");
+            Show(L.T("checkingCause"),L.T("checkingPriority"));
             var report=await Task.Run(()=>ScanSelected(client,State.User,true));
             token.ThrowIfCancellationRequested();
             ScannedAt=Now();Recent=report;
@@ -111,10 +111,10 @@ namespace AutoPilot {
                 if(!RestoreRules.Eligible(State,t))continue;
                 if(State.LimitedEnd!=boundary||Now()>=boundary+Engine.Period)break;
                 string label=t.Ref;
-                Show("正在核对原会话 "+label,"检查最新轮次、所在目录和权限。");
+                Show(L.T("checkingOriginal")+" "+label,L.T("verifying"));
                 try {
                     if(!await Task.Run(()=>runner.Reopen(t))) {
-                        State.Log(label+" 已变化、正在运行或权限不适合，跳过。");skipped++;continue;
+                        State.Log(label+" "+L.T("skipUnsafe"));skipped++;continue;
                     }
                     token.ThrowIfCancellationRequested();
                     var fresh=await Task.Run(()=>client.Read());
@@ -127,21 +127,21 @@ namespace AutoPilot {
                     string prompt=State.ResumePrompt;
                     State.Handled.Add(t.Ticket(State.User));
                     if(State.Handled.Count>256)State.Handled.RemoveAt(0);
-                    State.Log(label+" 已登记本次续跑，结果不明也不重复提交。");
+                    State.Log(label+" "+L.T("resumeRecorded"));
                     if(!Persist())return;
                     Reserved=true;
-                    Show("正在续跑原会话 "+label,"本轮可能修改原项目文件。关闭续跑会结束本机连接。");
+                    Show(L.T("continuing")+" "+label,L.T("fileRisk"));
                     bool accepted=await Task.Run(()=>{token.ThrowIfCancellationRequested();return runner.Continue(t,prompt);});
                     token.ThrowIfCancellationRequested();
                     if(!accepted) {
                         Reserved=false;skipped++;
-                        State.Log(label+" 会话已变化，未发送，已跳过。");
+                        State.Log(label+" "+L.T("skipChanged"));
                         if(!Persist())return;
                         continue;
                     }
                     completed++;
                     var speed=MarkTurn(client,State.User,"续跑");
-                    State.Log(label+" 原会话已收到续跑提示词，本轮执行结束。");
+                    State.Log(label+" "+L.T("resumeDone"));
                     Reserved=false;
                     if(!Persist())return;
                     if(speed!=null&&speed.Turn!="")await PhoneDone(t,speed.Turn,speed,token);
@@ -151,10 +151,10 @@ namespace AutoPilot {
                     token.ThrowIfCancellationRequested();
                     if(Reserved) {
                         uncertain++;
-                        State.Log(label+" "+Failure(e)+" 请检查原会话，不自动重发。");
+                        State.Log(label+" "+Failure(e)+" "+L.T("inspect"));
                         Reserved=false;
                     } else {
-                        skipped++;State.Log(label+" "+Failure(e)+" 未提交。");
+                        skipped++;State.Log(label+" "+Failure(e)+" "+L.T("notSent"));
                     }
                     // Stop this pass on connection or approval errors. Do not reuse a broken RPC stream.
                     deferred=true;CheckAt=Now()+180;break;
@@ -170,13 +170,13 @@ namespace AutoPilot {
                     if(!VerifyUser(after))return;
                     if(RestoreRules.Exhausted(after,Now()))RememberWindow(after);
                 } catch(OperationCanceledException){throw;}
-                catch{State.Log("本轮续跑完成，稍后重新读取余额。");}
+                catch{State.Log(L.T("resumeRefresh"));}
             }
-            string title=uncertain>0?"续跑结果待确认":deferred?"已暂停本次检查":completed>0?"原会话续跑完成":"本轮没有可自动续跑的任务";
-            string summary="完成 "+completed+" 个，未确认 "+uncertain+" 个，跳过 "+skipped+" 个。";
-            if(report.Unknown!=0)summary+="另有 "+report.Unknown+" 个状态未知。";
-            if(batch.Count==0) summary="手动中断、未勾选和已恢复的对话均跳过。";
-            if(report.Seen<State.Picks.Count)summary+=" "+(State.Picks.Count-report.Seen)+" 个已选对话不在列表中。";
+            string title=uncertain>0?L.T("unknownResult"):deferred?L.T("pausedCheck"):completed>0?L.T("resumed"):L.T("noneEligible");
+            string summary=L.F("totals",completed,uncertain,skipped);
+            if(report.Unknown!=0)summary+=" "+L.F("unknownCount",report.Unknown);
+            if(batch.Count==0) summary=L.T("skips");
+            if(report.Seen<State.Picks.Count)summary+=" "+L.F("absent",State.Picks.Count-report.Seen);
             State.Log(title+"。"+summary);
             if(!Persist())return;
             Show(title,summary);

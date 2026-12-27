@@ -1,0 +1,103 @@
+using System;
+using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Windows;
+using System.Windows.Controls;
+using AutoPilot;
+using D=System.Collections.Generic.Dictionary<string,object>;
+
+internal partial class Tests {
+    static void Localization(){
+        Assert(L.Languages.Select(a=>a.Key).SequenceEqual(new[]{"zh-CN","zh-TW","en"}),"unique embedded languages");
+        Assert(L.Resolve("","zh-Hant-HK")=="zh-TW"&&L.Resolve("","zh-SG")=="zh-CN"&&
+            L.Resolve("zh-CN","en-US")=="zh-CN"&&L.Resolve("../../en","no-NO")=="en"&&
+            L.Resolve("en","zh")=="en"&&L.Resolve("","zh-MO")=="zh-TW"&&L.Resolve("","en-GB")=="en"&&
+            L.Resolve("","zh-Hans-HK")=="zh-CN"&&L.Resolve("ja","zh_TW")=="zh-TW","display language mapping and safe fallback");
+        var old=new Options{Language="..\\state.json",Message="🧪 Do not change  ",ResumePrompt="請保留我的指示\nOK"};
+        old.LoadProfile();
+        Assert(old.Language==""&&old.Message.EndsWith("  ")&&old.ResumePrompt.Contains("\n"),"invalid locale does not discard profile");
+        var fixture=new NewFixture {At=Clock.Now};
+        var user=fixture.Read().User;
+        var store=new Store(Path.Combine(output,"i18n-"+Guid.NewGuid().ToString("N")));
+        var state=new Options {Language="zh-CN",Message="Keep this / 不变  ",ResumePrompt="Continue · 執行測試",SpeedEffort="high"};
+        var c=new Controller(state,s=>store.Save(s),t=>fixture){Now=()=>fixture.At,Latest=fixture.Read()};
+        var d=new Dashboard(c,false);d.Win.Width=660;d.Win.Height=798;
+        state.Select(user,new System.Collections.Generic.List<Pick>{Pick.For(user,"fake-a",3,fixture.At)},state.ResumePrompt);
+        state.Observe(c.Latest,fixture.At);
+        state.Finish(user,"续跑",new TurnSpeed{Output=192,Ms=4800},fixture.At);
+        c.View=Engine.Decide(state,c.Latest,fixture.At);
+        var canonical=L.Read("en");
+        int reads=fixture.Reads;
+        foreach(var choice in L.Languages){
+            var code=choice.Key;
+            var messages=L.Read(code);
+            bool complete=canonical.Count==messages.Count&&canonical.All(entry=>{
+                string value;
+                if(!messages.TryGetValue(entry.Key,out value)||string.IsNullOrWhiteSpace(value))return false;
+                var fields=new Regex(@"\{\d+\}");
+                return fields.Matches(value).Cast<Match>().Select(m=>m.Value).OrderBy(s=>s)
+                    .SequenceEqual(fields.Matches(entry.Value).Cast<Match>().Select(m=>m.Value).OrderBy(s=>s));
+            });
+            Assert(complete,"catalog and placeholders "+code);
+            d.Btn("Settings").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            if(d.LanguagePicker.Items.Count!=4)throw new Exception("missing languages");
+            d.LanguagePicker.SelectedValue=code;
+            d.Btn("SaveConfig").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            var saved=store.Load();
+            Assert(L.Code==code&&saved.Language==code&&saved.SpeedEffort=="high"&&saved.ResumePrompt=="Continue · 執行測試"&&
+                saved.Message==state.Message&&saved.Message=="Keep this / 不变  "&&saved.Picks[0].Rank==3&&saved.Days[0].Resumes==1&&
+                !d.SheetVisible()&&d.Btn("Settings").Content.ToString()==messages["settings"]&&
+                d.Btn("Toggle").Content.ToString()==messages["startResume"]&&
+                d.Txt("CounterLabel").Text==messages["countdown"],"switch and persist without changing tasks "+code);
+            int seen=0;
+            try {
+                Review.Get((method,args,timeout)=>{
+                    if(method=="thread/list")return new D{{"data",new[]{new D{{"id","a"}},new D{{"id","b"}}}}};
+                    seen++;
+                    throw new Notice(L.T("incompatible"),true);
+                });
+                throw new Exception("fatal CLI failure was swallowed");
+            } catch(Notice ex){
+                Assert(ex.StopsScan&&seen==1&&ex.Message==messages["incompatible"],"scan stops by error classification "+code);
+            }
+            var manual=new Candidate {Id="manual",Turn="old-manual",Status="interrupted",Code="usageLimitExceeded"};
+            var exhausted=new Candidate {Id="quota",Turn="old-failed",Status="failed",Code="usageLimitExceeded"};
+            var incomplete=new Candidate {Id="missing-turn",Status="failed",Code="usageLimitExceeded"};
+            Assert(!incomplete.QuotaStop&&!manual.QuotaStop&&exhausted.QuotaStop&&manual.Description==messages["interrupted"]&&
+                exhausted.Description==messages["exhausted"]&&L.Kind("续跑")==messages["resumes"],
+                "language leaves eligibility and persisted categories intact "+code);
+            var name="ui-"+code+"-";
+            Capture(d,name+"home");
+            d.OpenStats();Capture(d,name+"stats");
+            if(d.Btn("RunSpeed").Content.ToString()!=messages["runTest"])throw new Exception("speed locale "+code);
+            d.CloseSheet();
+            d.OpenPhone();Capture(d,name+"alerts");d.CloseSheet();
+            d.OpenSheet("ConfigBox",L.T("settings"));
+            d.Txt("CliLocation").Text=@"C:\Tools\codex.exe";
+            Capture(d,name+"settings");
+            d.LanguagePicker.SelectedValue=code=="en"?"zh-CN":"en";
+            d.CloseSheet();
+            Assert(L.Code==code&&store.Load().Language==code,"dismiss does not save language "+code);
+            if(fixture.Reads!=reads||fixture.Sends!=0||fixture.Prepares!=0||fixture.Resumes!=0)throw new Exception("unexpected action on locale change");
+            d.BeginDemo();
+            WaitFor(d.OpenQueue());Capture(d,name+"queue");d.CloseSheet();
+            d.Btn("Settings").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            if(d.El<StackPanel>("LiveConfig").Visibility!=Visibility.Collapsed)throw new Exception("demo exposed live settings");
+            d.LanguagePicker.SelectedValue=code=="en"?"zh-CN":"en";
+            d.Btn("SaveConfig").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            if(L.Code==code||store.Load().Language!=code)throw new Exception("demo changed live preference");
+            d.EndDemo();
+            Assert(L.Code==code&&d.Prompt.Text=="Keep this / 不变  "&&d.Btn("ResumeTab").Content.ToString()==messages["resumeTab"],
+                "offline language preview is isolated "+code);
+        }
+        d.Prompt.Text="An unsaved draft";
+        d.OpenSheet("ConfigBox",L.T("settings"));
+        d.LanguagePicker.SelectedIndex=0;
+        d.Btn("SaveConfig").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+        Assert(store.Load().Language==""&&L.Preference=="","return to system default");
+        Assert(store.Load().Message=="Keep this / 不变  "&&d.Prompt.Text=="An unsaved draft",
+            "switching language preserves saved check-in and the unsaved draft separately");
+        L.Use("zh-CN");
+    }
+}

@@ -23,13 +23,13 @@ namespace AutoPilot {
             return chat!=null&&Regex.IsMatch(chat,@"\A[1-9][0-9]{0,17}\z")&&long.TryParse(chat,out n);
         }
         internal TelegramBot(string token,string chat){
-            if(!ValidKey(token)||!ValidChat(chat))throw new Notice("请填写有效的 Bot Token 和数字私聊 ID。");
+            if(!ValidKey(token)||!ValidChat(chat))throw new Notice(L.T("botInput"));
             Token=token;Chat=chat;
         }
         internal string Protect(){
             byte[] bytes=Encoding.UTF8.GetBytes(Token+"\n"+Chat);
             try{return Convert.ToBase64String(ProtectedData.Protect(bytes,Context,DataProtectionScope.CurrentUser));}
-            catch{throw new Notice("Windows 无法加密通知配置，未启用。");}
+            catch{throw new Notice(L.T("encryptError"));}
             finally{Array.Clear(bytes,0,bytes.Length);}
         }
         internal static TelegramBot Open(string secret){
@@ -39,12 +39,12 @@ namespace AutoPilot {
                 var p=Encoding.UTF8.GetString(data).Split('\n');
                 if(p.Length!=2)throw new InvalidDataException();
                 return new TelegramBot(p[0],p[1]);
-            } catch{throw new Notice("无法读取已保存的机器人，请重新配置 Telegram。");}
+            } catch{throw new Notice(L.T("botReadError"));}
             finally{if(data!=null)Array.Clear(data,0,data.Length);}
         }
         internal delegate Map Transport(string token,string method,object data);
         internal static Map Post(string token,string method,object data) {
-            if(!ValidKey(token)||(method!="sendMessage"&&method!="getUpdates"))throw new Notice("机器人参数无效。");
+            if(!ValidKey(token)||(method!="sendMessage"&&method!="getUpdates"))throw new Notice(L.T("botInvalid"));
             try{
                 var req=(HttpWebRequest)WebRequest.Create("https://api.telegram.org/bot"+token+"/"+method);
                 req.Method="POST";req.AllowAutoRedirect=false;req.ContentType="application/json; charset=utf-8";
@@ -68,17 +68,17 @@ namespace AutoPilot {
                 var response=e.Response as HttpWebResponse;
                 int code=response==null?0:(int)response.StatusCode;
                 if(response!=null)response.Close();
-                if(code==401||code==404)throw new Notice("Telegram 拒绝了 Bot Token，请检查后再试。");
-                if(code==403||code==400)throw new Notice("请在 Telegram 里先启动机器人，再检查私聊 ID。");
-                if(code==409)throw new Notice("机器人正在使用其他接收方式，请手动填写私聊 ID。");
-                throw new Notice("Telegram 暂时无法连接或请求受限，请检查网络。");
-            }catch{throw new Notice("Telegram 没有返回可确认的结果。");}
+                if(code==401||code==404)throw new Notice(L.T("tokenRejected"));
+                if(code==403||code==400)throw new Notice(L.T("startBot"));
+                if(code==409)throw new Notice(L.T("botBusy"));
+                throw new Notice(L.T("botLimited"));
+            }catch{throw new Notice(L.T("botUnconfirmed"));}
         }
         internal static string Pair(string token,string code,Transport send){
-            if(!ValidKey(token)||string.IsNullOrEmpty(code))throw new Notice("请先填写正确的 Bot Token。");
+            if(!ValidKey(token)||string.IsNullOrEmpty(code))throw new Notice(L.T("needToken"));
             var response=send(token,"getUpdates",new{limit=100,timeout=0});
             var list=Json.At(response,"result") as IList;
-            if(!object.Equals(Json.At(response,"ok"),true)||list==null)throw new Notice("无法获取机器人私聊，请检查网络。");
+            if(!object.Equals(Json.At(response,"ok"),true)||list==null)throw new Notice(L.T("chatsError"));
             var matches=new HashSet<string>();
             foreach(var item in list.OfType<Map>()){
                 var message=Json.Child(item,"message");
@@ -87,7 +87,7 @@ namespace AutoPilot {
                 string value=Json.Num(chat,"id",0).ToString();
                 if(ValidChat(value))matches.Add(value);
             }
-            if(matches.Count!=1)throw new Notice("没有匹配到唯一私聊，请先把当前绑定码发给机器人。");
+            if(matches.Count!=1)throw new Notice(L.T("noMatch"));
             return matches.First();
         }
         internal void Send(string text,Transport send){
@@ -95,7 +95,7 @@ namespace AutoPilot {
             var result=Json.Child(answer,"result");
             if(!object.Equals(Json.At(answer,"ok"),true)||Json.Num(result,"message_id",-1)<0||
                 Json.Num(Json.Child(result,"chat"),"id",0).ToString()!=Chat)
-                throw new Notice("Telegram 未确认送达，请检查机器人和私聊 ID。");
+                throw new Notice(L.T("botDelivery"));
         }
     }
     internal sealed partial class Controller {
@@ -119,17 +119,17 @@ namespace AutoPilot {
             token.ThrowIfCancellationRequested();
             State.Notified.Add(ticket);if(State.Notified.Count>256)State.Notified.RemoveAt(0);
             if(!Persist())return;
-            string text=Brand.Name+"\n"+(speed==null?"已选对话本轮完成":"自动续跑本轮完成")+
+            string text=L.Name+"\n"+(speed==null?L.T("turnDone"):L.T("resumedTurnDone"))+
                 " · "+t.Ref+"\n"+Clock.Local(speed==null?t.Finished:Now(),"MM-dd HH:mm");
             if(speed!=null&&speed.Measured)text+=" · "+speed.Display;
             var encrypted=State.PhoneSecret;
             try{
                 await Task.Run(()=>{token.ThrowIfCancellationRequested();TelegramBot.Open(encrypted).Send(text,PhoneTransport);});
-                State.Log("Telegram 已确认通知 · "+t.Ref+"。");
+                State.Log(L.T("telegramOk")+" · "+t.Ref);
             } catch(OperationCanceledException){throw;}
             catch(Exception e){
-                State.Log("Telegram 通知未确认 · "+t.Ref+"。"+(e is Notice?e.Message:"请检查网络和通知设置。"));
-                if(State.Notifications)Alert("手机通知未确认，请查看本机记录。");
+                State.Log(L.T("telegramFail")+" · "+t.Ref+" · "+(e is Notice?e.Message:L.T("networkHint")));
+                if(State.Notifications)Alert(L.T("alertLog"));
             }
             Persist();
         }
@@ -137,7 +137,7 @@ namespace AutoPilot {
             if(!State.PhoneEnabled||Latest==null||client==null||Faulted||token.IsCancellationRequested)return;
             if(Latest.User!=State.PhoneOwner||!State.HasPicks(Latest.User)){
                 State.PhoneEnabled=false;
-                State.Log("账号或对话选择已变化，手机通知已停止。");Persist();return;
+                State.Log(L.T("botStopped"));Persist();return;
             }
             if(NextPhone<=Now()){
                 NextPhone=Now()+120;
@@ -151,7 +151,7 @@ namespace AutoPilot {
                         await PhoneDone(t,t.Turn,null,token);
                     }
                 }catch(OperationCanceledException){return;}
-                catch{State.Log("暂时无法检查手机通知，稍后再查。");Persist();}
+                catch{State.Log(L.T("alertRetry"));Persist();}
             }
             KeepPhoneSchedule();
         }

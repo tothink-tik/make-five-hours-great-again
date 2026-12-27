@@ -15,8 +15,8 @@ namespace AutoPilot {
         internal bool QuotaStop {get{return Status=="failed" && Code=="usageLimitExceeded" && !string.IsNullOrEmpty(Turn);}}
         internal string Ticket(string owner){return Json.Fingerprint(owner+"\n"+Id+"\n"+Turn);}
         internal string ShortId {get{return Id.Substring(0,Math.Min(Id.Length,8));}}
-        internal string Description {get{return QuotaStop?"额度耗尽":Status=="interrupted"?"中断":Status=="completed"?"已完成":
-            Status=="inProgress"?"进行中":Status=="older"?"未检查":Status=="failed"?"失败":Status=="empty"?"尚无记录":"未确认";}}
+        internal string Description {get{return QuotaStop?L.T("exhausted"):Status=="interrupted"?L.T("interrupted"):Status=="completed"?L.T("completed"):
+            Status=="inProgress"?L.T("running"):Status=="older"?L.T("unchecked"):Status=="failed"?L.T("failed"):Status=="empty"?L.T("empty"):L.T("uncertain");}}
         internal string Ref {get{return Json.Fingerprint(Id).Substring(0,10);}}
     }
     internal sealed class Review {
@@ -27,8 +27,8 @@ namespace AutoPilot {
         internal int Failed {get{return Tasks.Count-Interrupted;}}
         internal int Exhausted {get{return Tasks.Count(t=>t.QuotaStop);}}
         internal string Summary {
-            get {return string.Format("最近 {0} 个会话，{1} 个中断，{2} 个失败{3}",Seen,Interrupted,Failed,
-                Unknown==0?"":"，"+Unknown+" 个未确认");}
+            get {return string.Format(L.T("scanSummary"),Seen,Interrupted,Failed,
+                Unknown==0?"":L.F("unknownTurns",Unknown));}
         }
         static string Clean(string title) {
             var b=new StringBuilder();
@@ -48,7 +48,7 @@ namespace AutoPilot {
                 var list=call("thread/list",new {limit=20,sortKey="updated_at",sortDirection="desc",cursor=cursor,
                     archived=false,useStateDbOnly=true,modelProviders=new[]{"openai"}},20);
                 var data=Json.At(list,"data") as IList;
-                if(data==null)throw new Notice("当前 CLI 无法列出本地会话，请更新后再试。");
+                if(data==null)throw new Notice(L.T("listError"));
                 foreach(var row in data.OfType<D>().Take(20)){
                     string id=Json.Str(row,"id");
                     if(object.Equals(Json.At(row,"ephemeral"),true)||Json.Str(row,"parentThreadId")!=""||
@@ -90,20 +90,20 @@ namespace AutoPilot {
                 }catch(Notice e) {
                     // One unreadable thread must never be reported as successfully completed.
                     result.Unknown++;
-                    if(e.Message.Contains("超时")||e.Message.Contains("不兼容")||e.Message.Contains("退出"))throw;
+                    if(e.StopsScan)throw;
                 }
             }
-            if(!expand&&result.Seen>0&&result.Unknown==result.Seen)throw new Notice("无法确认最近轮次，请检查 Codex CLI 版本或登录状态。");
+            if(!expand&&result.Seen>0&&result.Unknown==result.Seen)throw new Notice(L.T("statusError"));
             return result;
         }
         internal static Review Sample(long now) {
             var r=new Review{Seen=6};
-            r.Tasks.Add(new Candidate{Id="demo-001",Title="演示 · 整理测试报告",Status="interrupted",Updated=now-3100});
-            r.Tasks.Add(new Candidate{Id="demo-002",Title="演示 · 检查导出功能",Status="failed",Updated=now-40,
+            r.Tasks.Add(new Candidate{Id="demo-001",Title=L.T("sampleReport"),Status="interrupted",Updated=now-3100});
+            r.Tasks.Add(new Candidate{Id="demo-002",Title=L.T("sampleExport"),Status="failed",Updated=now-40,
                 Finished=now-40,Turn="quota-demo",Code="usageLimitExceeded"});
             r.Dialogs.AddRange(r.Tasks);
-            r.Dialogs.Add(new Candidate{Id="demo-003",Title="演示 · 首页加载性能",Status="inProgress",Updated=now-61});
-            r.Dialogs.Add(new Candidate{Id="demo-004",Title="演示 · 汇总接口文档",Status="completed",Updated=now-500});
+            r.Dialogs.Add(new Candidate{Id="demo-003",Title=L.T("sampleHome"),Status="inProgress",Updated=now-61});
+            r.Dialogs.Add(new Candidate{Id="demo-004",Title=L.T("sampleApi"),Status="completed",Updated=now-500});
             return r;
         }
     }

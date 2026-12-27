@@ -1,8 +1,20 @@
 # Make Five Hours Great Again
 
-[简体中文](README.md) · [Download for Windows](https://github.com/tothink-tik/make-five-hours-great-again/releases/latest) · [GPL-3.0-only](LICENSE)
+[简体中文](README.md) · [繁體中文](README.zh-TW.md) · [Download for Windows](https://github.com/tothink-tik/make-five-hours-great-again/releases/latest) · [GPL-3.0-only](LICENSE)
 
 A Windows tray app and local Codex plugin for monitoring usage and resuming selected conversations after a five-hour quota reset. It runs locally using the official Codex CLI. No additional agent is required. This independent project is unaffiliated with OpenAI.
+
+| Quota and timer | Selected chats | Speed tests |
+| :---: | :---: | :---: |
+| ![Dashboard](docs/images/en-home.png) | ![Priority queue](docs/images/en-queue.png) | ![Speed test](docs/images/en-stats.png) |
+
+The screenshots use synthetic data, including a bilingual user prompt.
+
+## Display language
+
+Select the globe in the title bar or go to **Settings → Display language**. Choose English, 简体中文 or 繁體中文 and save. The interface updates immediately. The system default follows the Windows display language, falling back to English. Language packs work offline. Changing the display language preserves saved prompts, chat content and past activity entries. The installer and MCP tool descriptions use the Windows language.
+
+Run `.\让五小时再次伟大.exe --demo --lang=en` from the extracted folder to try English without signing in. Changes in the demo are temporary.
 
 ## Get started
 

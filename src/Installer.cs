@@ -28,8 +28,8 @@ namespace AutoPilot {
             using(var p=Process.Start(info)) {
                 var error=p.StandardError.ReadToEndAsync();
                 var output=p.StandardOutput.ReadToEndAsync();
-                if(!p.WaitForExit(60000)){try{p.Kill();}catch{}throw new Notice("本机 Codex CLI 安装超时。请检查版本后再试。");}
-                if(p.ExitCode!=0)throw new Notice("官方 CLI 未能安装插件。请检查 CLI 版本、插件权限及同名本地市场。");
+                if(!p.WaitForExit(60000)){try{p.Kill();}catch{}throw new Notice(L.T("installTimeout"));}
+                if(p.ExitCode!=0)throw new Notice(L.T("installError"));
                 error.GetAwaiter().GetResult();
                 return output.GetAwaiter().GetResult();
             }
@@ -58,23 +58,24 @@ namespace AutoPilot {
             if(added.StartsWith(@"\\?\")) added=added.Substring(4);
             if(Json.Str(result,"marketplaceName")!="autopilot-local"||
                 !string.Equals(added.TrimEnd('\\'),market.TrimEnd('\\'),StringComparison.OrdinalIgnoreCase))
-                throw new Notice("本地插件市场与预期不符，未继续安装。");
+                throw new Notice(L.T("marketMismatch"));
             var installed=j.Deserialize<System.Collections.Generic.Dictionary<string,object>>(
                 Run(cli,"plugin add "+Plugin+" --json",root));
             if(Json.Str(installed,"pluginId")!=Plugin||Json.Str(installed,"version")!=Brand.Version)
-                throw new Notice("CLI 没有确认插件版本，请在插件列表中查看。");
+                throw new Notice(L.T("versionUnknown"));
             return app;
         }
         [STAThread]
         static int Main() {
+            L.Use("");
             try {
                 string home=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),Brand.DataFolder);
                 string app=Install(home);
                 Process.Start(new ProcessStartInfo(app){UseShellExecute=false,WorkingDirectory=Path.GetDirectoryName(app)});
                 return 0;
             }catch(Exception e) {
-                MessageBox.Show(e is Notice?e.Message:"安装未完成，请关闭旧版后重试。也可以直接使用免安装版。",
-                    Brand.Name+" · 插件安装",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                MessageBox.Show(e is Notice?e.Message:L.T("installerFallback"),
+                    L.Name+L.T("installTitle"),MessageBoxButtons.OK,MessageBoxIcon.Warning);
                 return 1;
             }
         }

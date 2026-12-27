@@ -27,7 +27,7 @@ namespace AutoPilot {
         }
         internal static string EffortName(string id){
             switch(id){
-                case "":return "跟随 Codex";
+                case "":return L.T("inherit");
                 case "none":return "None";
                 case "minimal":return "Minimal";
                 case "low":return "Low";
@@ -58,7 +58,7 @@ namespace AutoPilot {
             for(int page=0;page<6;page++){
                 var reply=call("model/list",new{limit=100,includeHidden=false,cursor=cursor},25);
                 var rows=Json.At(reply,"data") as IList;
-                if(rows==null)throw new Notice("无法读取模型列表，可直接填写模型 ID。");
+                if(rows==null)throw new Notice(L.T("modelListError"));
                 foreach(var item in rows.OfType<Map>().Take(100)){
                     if(object.Equals(Json.At(item,"hidden"),true))continue;
                     string id=Json.Str(item,"model");
@@ -71,7 +71,7 @@ namespace AutoPilot {
                 cursor=Json.Str(reply,"nextCursor");
                 if(cursor==""||!seen.Add(cursor))break;
             }
-            if(result.Count==0)throw new Notice("未找到可选模型。请确认 CLI 版本或直接输入模型 ID。");
+            if(result.Count==0)throw new Notice(L.T("noModels"));
             return result;
         }
     }
@@ -100,19 +100,19 @@ namespace AutoPilot {
         internal Func<CancellationToken,ISession> ConnectSpeed=null;
         ISession SpeedSession(CancellationToken ct){return (ConnectSpeed??Connect)(ct);}
         internal async Task<List<SpeedModelInfo>> ReadSpeedModels(){
-            if(Busy||Faulted||State.Running)throw new Notice("请等待当前操作完成或先关闭自动模式。");
+            if(Busy||Faulted||State.Running)throw new Notice(L.T("busyAuto"));
             Busy=true;cancel=new CancellationTokenSource();
             var token=cancel.Token;
             Changed();
             try{
                 using(var session=await Task.Run(()=>SpeedSession(token))){
                     var api=session as IBenchmark;
-                    if(api==null)throw new Notice("当前连接不支持列出模型。");
+                    if(api==null)throw new Notice(L.T("listUnsupported"));
                     var result=await Task.Run(()=>api.ListSpeedModels());
                     token.ThrowIfCancellationRequested();return result;
                 }
             }catch(Notice){throw;}
-            catch{throw new Notice("无法获取 CLI 列表，可直接输入模型 ID。");}
+            catch{throw new Notice(L.T("noCliList"));}
             finally{Busy=false;cancel.Dispose();cancel=null;Changed();}
         }
     }

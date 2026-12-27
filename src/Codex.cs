@@ -44,11 +44,11 @@ namespace AutoPilot {
             if(!string.IsNullOrEmpty(manual)) {
                 if(manual.Length<3||manual[1]!=':'||manual[2]!='\\'||!File.Exists(manual)||
                     !string.Equals(Path.GetFileName(manual),"codex.exe",StringComparison.OrdinalIgnoreCase))
-                    throw new Notice("找不到指定的 codex.exe，请在设置中重新选择。");
+                    throw new Notice(L.T("pathMissing"));
                 return Path.GetFullPath(manual);
             }
             foreach(var file in Candidates()) if(File.Exists(file)) return Path.GetFullPath(file);
-            throw new Notice("找不到 Codex CLI，请在设置中选择官方 codex.exe。");
+            throw new Notice(L.T("selectCli"));
         }
     }
     internal interface ISession:IDisposable {
@@ -101,27 +101,27 @@ namespace AutoPilot {
         Map ReadFrame(Stopwatch clock,int seconds) {
             while(true) {
                 int left=seconds==0?Timeout.Infinite:seconds*1000-(int)clock.ElapsedMilliseconds;
-                if(seconds!=0&&left<=0) throw new Notice("Codex 响应超时，请检查网络或稍后重试。");
+                if(seconds!=0&&left<=0) throw new Notice(L.T("timeout"),true);
                 Task<string> read=proc.StandardOutput.ReadLineAsync();
-                if(!read.Wait(left,stop)) throw new Notice("Codex 响应超时，请检查网络或稍后重试。");
+                if(!read.Wait(left,stop)) throw new Notice(L.T("timeout"),true);
                 string line=read.GetAwaiter().GetResult();
-                if(line==null) throw new Notice("Codex CLI 已退出，请检查登录状态和 CLI 版本。");
+                if(line==null) throw new Notice(L.T("cliExited"),true);
                 if(string.IsNullOrWhiteSpace(line)) continue;
                 Map frame=json.Deserialize<Map>(line);
-                if(frame==null) throw new Notice("Codex CLI 返回了无法识别的数据。");
+                if(frame==null) throw new Notice(L.T("invalidCli"));
                 if(meter!=null&&Json.Str(frame,"method")=="thread/tokenUsage/updated")meter.Add(Json.Child(frame,"params"));
                 if(benchmarkModel!=""&&Json.Str(frame,"method")=="model/rerouted"){
                     var routing=Json.Child(frame,"params");
                     if(Json.Str(routing,"threadId")==thread&&Json.Str(routing,"toModel")!=benchmarkModel)
-                        throw new Notice("服务端切换了模型，本轮不计入测速。");
+                        throw new Notice(L.T("rerouted"));
                 }
                 if(frame.ContainsKey("method") && frame.ContainsKey("id")) {
                     // This utility never approves a tool, permission or remote authentication request.
                     Write(new {id=frame["id"],error=new {code=-32601,message="Interactive requests are not supported"}});
-                    throw new Notice(recovery?"续跑需要人工授权或输入，已停止自动处理。":"临时会话要求额外授权，已停止。");
+                    throw new Notice(recovery?L.T("approval"):L.T("tempApproval"));
                 }
                 if(Json.Str(frame,"method")=="account/updated" && serial>=3)
-                    throw new Notice("登录状态发生变化，请刷新额度。");
+                    throw new Notice(L.T("loginChanged"));
                 return frame;
             }
         }
@@ -137,25 +137,25 @@ namespace AutoPilot {
                 if(error!=null) {
                     var details=Json.Str(error,"message").ToLowerInvariant();
                     if(details.Contains("unauthorized")||details.Contains("401")||details.Contains("token expired")||details.Contains("not logged"))
-                        throw new Notice("登录已失效，请用 codex login 重新登录。");
+                        throw new Notice(L.T("expired"));
                     if(Json.Num(error,"code",0)==-32601||Json.Num(error,"code",0)==-32602)
-                        throw new Notice("CLI 接口版本不兼容，请更新官方 Codex CLI。");
-                    if(method=="account/rateLimits/read")throw new Notice("读取额度失败，请检查网络或重新登录 Codex。");
-                    if(method=="thread/start"&&benchmarkModel!="")throw new Notice("无法建立所选模型的临时会话，请检查可用模型。");
-                    if(method=="thread/start")throw new Notice("无法建立只读会话，请检查 CLI 配置。");
-                    if(method=="thread/resume")throw new Notice("原会话无法恢复，请检查本机项目和登录。");
-                    if(method=="turn/start"&&benchmarkModel!="")throw new Notice("测速请求未被接受，请确认模型和额度。");
-                    if(method=="turn/start")throw new Notice("Codex 没有接受本次消息。");
-                    throw new Notice("Codex 连接失败，请检查 CLI 版本和登录状态。");
+                        throw new Notice(L.T("incompatible"),true);
+                    if(method=="account/rateLimits/read")throw new Notice(L.T("quotaRead"));
+                    if(method=="thread/start"&&benchmarkModel!="")throw new Notice(L.T("modelUnavailable"));
+                    if(method=="thread/start")throw new Notice(L.T("readOnlyError"));
+                    if(method=="thread/resume")throw new Notice(L.T("reopenFailed"));
+                    if(method=="turn/start"&&benchmarkModel!="")throw new Notice(L.T("testRejected"));
+                    if(method=="turn/start")throw new Notice(L.T("rejected"));
+                    throw new Notice(L.T("offline"));
                 }
                 var r=Json.Child(frame,"result");
-                if(r==null)throw new Notice("CLI 没有返回有效结果，请更新后重试。");
+                if(r==null)throw new Notice(L.T("invalidResult"));
                 return r;
             }
         }
         public Quota Read() {
             var a=Json.Child(Call("account/read",new { refreshToken=false },25),"account");
-            if(Json.Str(a,"type")!="chatgpt")throw new Notice("请先运行 codex login，选择 ChatGPT 账号登录。");
+            if(Json.Str(a,"type")!="chatgpt")throw new Notice(L.T("needLogin"));
             var r=Call("account/rateLimits/read",new {excludeResetCreditDetails=true},50);
             return Quota.Parse(a,r,Clock.Now);
         }
@@ -176,10 +176,10 @@ namespace AutoPilot {
             }
             var r=Call("thread/start",args,45);
             if(model!=""&&Json.Str(r,"model")!=model)
-                throw new Notice("CLI 没有确认所选模型，未发出测速请求。请读取可用模型。");
+                throw new Notice(L.T("modelNotConfirmed"));
             if(model!=""){
                 string returned=Json.Str(r,"reasoningEffort");
-                if(effort!=""&&returned!=effort)throw new Notice("CLI 未确认所选推理强度，未发出测速请求。");
+                if(effort!=""&&returned!=effort)throw new Notice(L.T("effortNotConfirmed"));
                 if(SpeedModels.ValidEffort(returned))confirmedEffort=returned;
             }
             var th=Json.Child(r,"thread");
@@ -187,7 +187,7 @@ namespace AutoPilot {
             if(Json.Str(r,"modelProvider")!="openai" || Json.Str(r,"approvalPolicy")!="never" ||
                Json.Str(box,"type")!="readOnly" || object.Equals(Json.At(box,"networkAccess"),true) ||
                !object.Equals(Json.At(th,"ephemeral"),true) || Json.Str(th,"id")=="")
-                throw new Notice("无法确认 OpenAI 只读临时会话，已取消发送。");
+                throw new Notice(L.T("unsafeSession"));
             thread=Json.Str(th,"id");
         }
         public void Send(string text) {
@@ -204,19 +204,19 @@ namespace AutoPilot {
         void AwaitTurn(Map r,string target,bool original) {
             var turn=Json.Child(r,"turn");
             var turnId=Json.Str(turn,"id");
-            if(turnId=="")throw new Notice("本轮没有返回消息编号。");
+            if(turnId=="")throw new Notice(L.T("noTurn"));
             var timer=Stopwatch.StartNew();
             while(true) {
                 string status=Json.Str(turn,"status");
                 if(status=="completed"){CompleteTurn(turn);return;}
-                if(status=="failed"||status=="interrupted")throw new Notice("Codex 返回失败或中断。");
+                if(status=="failed"||status=="interrupted")throw new Notice(L.T("interruptedTurn"));
                 var frame=early.Count!=0?early.Dequeue():ReadFrame(timer,original?0:100);
                 var p=Json.Child(frame,"params");
                 if(Json.Str(p,"threadId")!=target) continue;
                 string method=Json.Str(frame,"method");
                 if(method=="turn/completed" && Json.Str(Json.Child(p,"turn"),"id")==turnId) {
                     turn=Json.Child(p,"turn");
-                    if(Json.Str(turn,"status")!="completed")throw new Notice(benchmarkModel==""?"本轮未成功完成。":"所选模型未完成测速，请检查模型可用性及网络。");
+                    if(Json.Str(turn,"status")!="completed")throw new Notice(benchmarkModel==""?L.T("incomplete"):L.T("testFailed"));
                     CompleteTurn(turn);
                     return;
                 }

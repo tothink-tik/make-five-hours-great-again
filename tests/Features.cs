@@ -155,7 +155,7 @@ internal partial class Tests {
         Assert(box.Text=="gpt-6.2-sol"&&f.Sends==0,"default restored with no charge");
         Assert(strength.SelectedIndex==0&&strength.Items.Count==7,"reset restores the Sol effort list and inherit");
         strength.SelectedValue="ultra";
-        WaitFor(d.SpeedClick());Capture(d,"ultraConfirm132");
+        WaitFor(d.SpeedClick());Capture(d,"ultraConfirm140");
         Assert(d.Txt("SpeedNote").Text.Contains("Ultra")&&d.Txt("SpeedNote").Text.Contains("XHigh")&&f.Sends==0,"Ultra confirmation distinguishes CLI mode from single-request strength");
         box.Text="gpt-6.3-astra";
         Assert(strength.SelectedIndex==0&&strength.Items.Count==4&&d.Txt("SpeedNote").Text.Contains("不支持"),"unsupported choice visibly reset when switching models");
@@ -165,9 +165,9 @@ internal partial class Tests {
         Assert(d.Txt("SpeedNote").Text.Contains("Low"),"confirmation includes low effort");
         strength.SelectedValue="xhigh";
         Assert(!d.Btn("RunSpeed").Content.ToString().Contains("确认")&&f.Sends==0,"switching effort invalidates confirmation");
-        WaitFor(d.SpeedClick());Capture(d,"modelConfirm132");
+        WaitFor(d.SpeedClick());Capture(d,"modelConfirm140");
         Assert(f.Sends==0,"selection still needs two clicks");
-        WaitFor(d.SpeedClick());Capture(d,"modelResult132");
+        WaitFor(d.SpeedClick());Capture(d,"modelResult140");
         Assert(s.SpeedModel=="gpt-6.2-sol"&&f.Chosen=="gpt-6.2-sol"&&f.Sends==1&&
             d.Txt("SpeedDetail").Text.Contains("gpt-6.2-sol"),"confirmed model used and labeled in latest sample");
         Assert(s.SpeedEffort=="xhigh"&&f.Strength=="xhigh"&&d.Txt("SpeedDetail").Text.Contains("XHigh"),"confirmed choice saved and applied to the correct sample");
@@ -344,7 +344,7 @@ internal partial class Tests {
         priority.SelectedIndex=0;
         ((CheckBox)mid.Children[0]).IsChecked=true;
         d.Btn("UseTemplate").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-        Capture(d,"queue132");
+        Capture(d,"queue140");
         var filter=d.El<TextBox>("PickFilter");
         filter.Text="移动端";
         Assert(rows.Children.Cast<UIElement>().Count(r=>r.Visibility==Visibility.Visible)==1&&rows.Children[1].Visibility==Visibility.Visible,"filter by title locally");
@@ -373,8 +373,8 @@ internal partial class Tests {
                 if(i%2==0)s.Finish(owner,"打卡",null,at);
             }
         }
-        d.Render();Capture(d,"home132");
-        d.OpenStats();Capture(d,"stats132");
+        d.Render();Capture(d,"home140");
+        d.OpenStats();Capture(d,"stats140");
         Assert(d.El<StackPanel>("DayRows").Children.Count==8&&d.Txt("RecentSpeed").Text=="40.0 tok/s","seven-day table and headline");
         d.Btn("StatsEarlier").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Assert(d.Btn("StatsLater").IsEnabled,"browse daily history");
@@ -382,7 +382,7 @@ internal partial class Tests {
         Assert(f.Sends==0&&d.Btn("RunSpeed").Content.ToString().Contains("确认"),"benchmark requires explicit confirmation");
         CheckModelUI(d,s,f);
         d.CloseSheet();
-        d.OpenPhone();Capture(d,"phone132");
+        d.OpenPhone();Capture(d,"phone140");
         Assert(d.Txt("PairCode").Text.StartsWith("FIVE-")&&!s.PhoneEnabled,"phone off by default");
         d.El<PasswordBox>("BotKey").Password=FakeToken;
         d.El<TextBox>("ChatId").Text=FakeChat;
@@ -392,6 +392,6 @@ internal partial class Tests {
         d.OpenPhone();
         d.Btn("ForgetPhone").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
         Assert(!s.PhoneEnabled&&s.PhoneSecret=="","can forget phone secrets");
-        d.Win.Width=530;d.Win.Height=630;WaitFor(d.OpenQueue());Capture(d,"queueSmall132");d.CloseSheet();
+        d.Win.Width=530;d.Win.Height=630;WaitFor(d.OpenQueue());Capture(d,"queueSmall140");d.CloseSheet();
     }
 }

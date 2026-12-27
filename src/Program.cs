@@ -13,6 +13,9 @@ namespace AutoPilot {
         [STAThread]
         public static int Main(string[] args) {
             bool demo=Array.Exists(args,a=>a=="--demo");
+            L.Use("");  // System language for startup errors and brand-new profiles.
+            if(demo)foreach(string arg in args)if(arg.StartsWith("--lang=",StringComparison.OrdinalIgnoreCase))
+                L.Use(arg.Substring(7));
             string ident=WindowsIdentity.GetCurrent().User.Value;
             string key=@"Local\CodexAutoPilot-"+ident+(demo?"-demo":"");
             try {
@@ -26,9 +29,9 @@ namespace AutoPilot {
                         return Launch(signal,new Store(home));
                 }
             } catch(IOException) {
-                MessageBox.Show("无法取得本机记录的独占访问权。请确认没有另一份程序在运行，且本地应用数据目录可写。",Brand.Name);
+                MessageBox.Show(L.T("fileLock"),L.Name);
             } catch(Exception) {
-                MessageBox.Show("无法打开程序。请确认已启用 .NET Framework 4.8，并允许程序写入本地应用数据目录。",Brand.Name);
+                MessageBox.Show(L.T("startupError"),L.Name);
             }
             return 1;
         }
@@ -38,12 +41,14 @@ namespace AutoPilot {
             Options state;
             try{state=demo?new Options():store.Load();}
             catch {
-                if(MessageBox.Show("本机记录损坏，自动操作和手机通知已停止。要保留损坏文件并恢复默认设置吗？",Brand.Name,
+                if(MessageBox.Show(L.T("corrupt"),L.Name,
                    MessageBoxButton.YesNo,MessageBoxImage.Warning,MessageBoxResult.No)!=MessageBoxResult.Yes)return 1;
                 File.Move(store.FileName,store.FileName+".invalid-"+Guid.NewGuid().ToString("N"));
                 state=new Options {LastAttempt=Clock.Now};
-                state.Log("已恢复默认设置，防重复保护暂时开启。");store.Save(state);
+                state.Log(L.T("resetConfig"));store.Save(state);
             }
+            if(demo)state.Language=L.Preference;
+            else L.Use(state.Language);
             var c=new Controller(state,o=>{if(!demo)store.Save(o);},token=>{
                 if(demo)throw new InvalidOperationException();
                 return new CodexSession(state.Cli,Path.Combine(store.Folder,"empty"),token,state.Recover);

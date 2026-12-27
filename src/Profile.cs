@@ -40,7 +40,8 @@ namespace AutoPilot {
     public sealed partial class Options {
         public string PickOwner="";
         public List<Pick> Picks=new List<Pick>();
-        public string ResumePrompt="继续";
+        public string ResumePrompt=L.T("continuePrompt");
+        public string Language="";
         public string SpeedModel=SpeedModels.Default,SpeedEffort="";
         public List<Daily> Days=new List<Daily>();
         public bool PhoneEnabled;
@@ -66,13 +67,14 @@ namespace AutoPilot {
         }
         internal void Select(string owner,List<Pick> picks,string prompt) {
             if(string.IsNullOrEmpty(owner)||!ValidPrompt(prompt)||!ValidPicks(owner,picks))
-                throw new Notice("请检查当前账号、选中的对话和续跑提示词。");
+                throw new Notice(L.T("invalidChoice"));
             if(Recover&&(owner!=User||picks.Count==0)) Stop();
             if(owner!=PickOwner||picks.Count==0)PhoneEnabled=false;
             PickOwner=owner;Picks=picks;ResumePrompt=prompt.Trim();
         }
         internal bool LoadProfile(){
             // Older settings have no benchmark model. Only reset a malformed model, never discard the queue.
+            Language=L.Normalize(Language);
             SpeedModel=SpeedModels.Normalize(SpeedModel);
             if(SpeedModel==""){SpeedModel=SpeedModels.Default;SpeedEffort="";}
             if(!SpeedModels.ValidEffort(SpeedEffort))SpeedEffort="";
@@ -83,7 +85,7 @@ namespace AutoPilot {
             bool upgraded=Version==1;
             if(upgraded){
                 Version=2;
-                if(Recover){Stop();Log("已升级到指定对话续跑，请勾选需要继续的对话后再开启。");}
+                if(Recover){Stop();Log(L.T("migrated"));}
             }
             if(Version!=2||!ValidPicks(PickOwner,Picks)||!ValidPrompt(ResumePrompt)||
                (Recover&&!HasPicks(User))||Days==null||Days.Count>128||Days.Any(d=>d==null||!d.Sound())||

@@ -62,11 +62,11 @@ namespace AutoPilot {
         public TurnSpeed Result {get;private set;}
         public List<SpeedModelInfo> ListSpeedModels(){return SpeedModels.Read(Call);}
         public void PrepareBenchmark(string model,string effort=""){
-            if(string.IsNullOrEmpty(model)||SpeedModels.Normalize(model)!=model)throw new Notice("测速模型 ID 无效。");
+            if(string.IsNullOrEmpty(model)||SpeedModels.Normalize(model)!=model)throw new Notice(L.T("invalidModel"));
             if(effort!=""){
-                if(!SpeedModels.ValidEffort(effort))throw new Notice("请选择有效的推理强度。");
+                if(!SpeedModels.ValidEffort(effort))throw new Notice(L.T("invalidEffort"));
                 var info=ListSpeedModels().FirstOrDefault(m=>m.Id==model);
-                if(info!=null&&!info.Supports(effort))throw new Notice("该模型不支持所选强度，请刷新可用模型。未发送请求。");
+                if(info!=null&&!info.Supports(effort))throw new Notice(L.T("unsupportedEffort"));
             }
             PreparePrivate(model,effort);
         }
@@ -87,42 +87,42 @@ namespace AutoPilot {
             var source=session as IMeasured;
             var speed=source==null?null:source.Result;
             State.Finish(owner,kind,speed,Now());
-            if(speed!=null&&speed.Measured)State.Log(kind+(speed.Model==""?"":" · "+speed.Label+" · ")+"输出 "+speed.Output+" tokens，整轮均速 "+speed.Display+"。");
+            if(speed!=null&&speed.Measured)State.Log(L.Kind(kind)+(speed.Model==""?"":" · "+speed.Label)+" · "+speed.Output+" tokens · "+speed.Display);
             return speed;
         }
         internal async Task Benchmark(){
             if(Faulted||Busy||State.Running||!TestAllowed(Latest))return;
             string owner=Latest.User;
             string model=SpeedModels.Normalize(State.SpeedModel);
-            if(model==""){SpeedNote="请先填写有效的测速模型 ID。";Changed();return;}
+            if(model==""){SpeedNote=L.T("missingModel");Changed();return;}
             string effort=State.SpeedEffort;
-            if(effort!=""&&!SpeedModels.ValidEffort(effort)){SpeedNote="请选择有效的推理强度。";Changed();return;}
+            if(effort!=""&&!SpeedModels.ValidEffort(effort)){SpeedNote=L.T("invalidEffort");Changed();return;}
             Busy=true;Testing=true;
-            SpeedNote="正在测速 · "+model+" · "+SpeedModels.EffortName(effort)+"，等待只读回复…";
+            SpeedNote=L.T("testing")+" · "+model+" · "+SpeedModels.EffortName(effort)+"…";
             cancel=new CancellationTokenSource();
             var token=cancel.Token;
             Changed();
             try{
                 using(var source=await Task.Run(()=>SpeedSession(token))){
                     var bench=source as IBenchmark;
-                    if(bench==null)throw new Notice("当前连接不支持测速。");
+                    if(bench==null)throw new Notice(L.T("testUnavailable"));
                     var q=await Task.Run(()=>source.Read());
                     token.ThrowIfCancellationRequested();
-                    if(!TestAllowed(q)||q.User!=owner)throw new Notice("账号或额度已变化，本次未发送。");
+                    if(!TestAllowed(q)||q.User!=owner)throw new Notice(L.T("changed"));
                     await Task.Run(()=>bench.PrepareBenchmark(model,effort));
                     var fresh=await Task.Run(()=>source.Read());
                     token.ThrowIfCancellationRequested();
-                    if(!TestAllowed(fresh)||fresh.User!=owner)throw new Notice("账号或额度已变化，本次未发送。");
+                    if(!TestAllowed(fresh)||fresh.User!=owner)throw new Notice(L.T("changed"));
                     Latest=fresh;State.Observe(fresh,Now());
                     await Task.Run(()=>{token.ThrowIfCancellationRequested();source.Send(SpeedPrompt);});
                     token.ThrowIfCancellationRequested();
                     var measured=source as IMeasured;
                     if(measured!=null&&measured.Result!=null&&(measured.Result.Model!=model||
                        (effort!=""&&measured.Result.Effort!=effort)))
-                        throw new Notice("模型或推理强度与选择不一致，未计入统计。");
+                        throw new Notice(L.T("testMismatch"));
                     var speed=MarkTurn(source,owner,"测速");
-                    SpeedNote=speed!=null&&speed.Measured?"本次 "+speed.Label+" · "+speed.Display+"　·　"+speed.Output+" tokens / "+(speed.Ms/1000.0).ToString("0.000")+" 秒":
-                        "本次未收到完整输出用量，无法计算速度。";
+                    SpeedNote=speed!=null&&speed.Measured?speed.Label+" · "+speed.Display+"　·　"+speed.Output+" tokens / "+(speed.Ms/1000.0).ToString("0.000")+" "+L.T("durationSec"):
+                        L.T("missingUsage");
                     if(speed==null||!speed.Measured)State.Log(SpeedNote);
                     if(!Persist())return;
                     try{
@@ -132,10 +132,10 @@ namespace AutoPilot {
                     }catch(OperationCanceledException){throw;}
                     catch{CheckAt=Now()+60;}
                 }
-            } catch(OperationCanceledException){SpeedNote="已停止等待。已经提交的请求可能仍会占用额度。";}
+            } catch(OperationCanceledException){SpeedNote=L.T("waitStopped");}
             catch(Exception ex){
-                SpeedNote=Failure(ex)+" 本次不重试。";CheckAt=Now()+30;
-                State.Log("测速 · "+model+" · "+SpeedModels.EffortName(effort)+" · "+SpeedNote);Persist();
+                SpeedNote=Failure(ex)+" "+L.T("noRetry");CheckAt=Now()+30;
+                State.Log(L.T("tests")+" · "+model+" · "+SpeedModels.EffortName(effort)+" · "+SpeedNote);Persist();
             }
             finally{
                 Busy=false;Testing=false;cancel.Dispose();cancel=null;
