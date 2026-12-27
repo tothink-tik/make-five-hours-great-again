@@ -21,7 +21,7 @@
   "resumeTab": "Reanudar",
   "pingTab": "Mensaje",
   "hourlyTab": "Cada hora",
-  "onceHint": "Un envío por periodo · Consume cuota",
+  "onceHint": "1 por periodo · Usa cuota",
   "selectQueue": "Prioridades  ›",
   "queueTip": "Elige chats, prioridades e instrucciones de reanudación",
   "alsoScan": "Revisar también los últimos 20 chats locales en busca de turnos fallidos o interrumpidos",

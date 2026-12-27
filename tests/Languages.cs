@@ -49,6 +49,13 @@ internal partial class Tests {
             L.Resolve("","es-Latn-ES")=="es-ES"&&L.Resolve("","es-ES-u-nu-latn")=="es-ES"&&L.Resolve("","es")=="es-ES"&&
             L.Resolve("es-419","es-ES")=="es-419"&&L.Resolve("","es-GQ")=="es-ES"&&
             L.Resolve("","pt-PT")=="pt-BR"&&L.Resolve("","pt")=="pt-BR","regional variants and explicit override");
+        var windowsCodes=new[]{"en-AU","ja-JP","ko-KR","de-AT","fr-CA","it-CH","nl-BE","pl-PL","cs-CZ",
+            "ru-RU","uk-UA","ro-MD","sv-FI","fi-FI","tr-TR","kk-KZ","uz-Latn-UZ","th-TH","fil-PH",
+            "bn-BD","hi-IN","si-LK","id-ID","ms-MY","vi-VN"};
+        Assert(windowsCodes.All(culture=>{
+            var primary=culture.Split('-')[0];
+            return L.Resolve("",culture)==(ids.Contains(primary)?primary:"en");
+        }),"Windows regional display languages map to their supported base language");
         var old=new Options{Language="..\\state.json",Message="🧪 Do not change  ",ResumePrompt="請保留我的指示\nOK"};
         old.LoadProfile();
         Assert(old.Language==""&&old.Message.EndsWith("  ")&&old.ResumePrompt.Contains("\n"),"invalid locale does not discard profile");

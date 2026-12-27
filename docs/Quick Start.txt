@@ -79,5 +79,17 @@ Rozpakuj całe archiwum i otwórz 让五小时再次伟大.exe. Kliknij globus n
 
 Rozbalte celý archiv a otevřete 让五小时再次伟大.exe. Klikněte na glóbus v záhlaví, vyberte Čeština a uložte. Pro ukázku offline spusťte v PowerShellu .\让五小时再次伟大.exe --demo --lang=cs. Automatické pokračování čerpá limit a může měnit soubory. Vyberte jen důvěryhodné chaty.
 
+Română
+
+Extrage toată arhiva și deschide 让五小时再次伟大.exe. Apasă globul din bara de titlu, alege Română și salvează. Pentru o probă offline rulează .\让五小时再次伟大.exe --demo --lang=ro în PowerShell. Reluarea automată consumă cotă și poate schimba fișiere. Alege doar conversații de încredere.
+
+Svenska
+
+Packa upp hela ZIP-filen och öppna 让五小时再次伟大.exe. Klicka på jordgloben i namnlisten, välj Svenska och spara. För en demo offline kör du .\让五小时再次伟大.exe --demo --lang=sv i PowerShell. Automatisk fortsättning använder kvot och kan ändra filer. Välj bara chattar du litar på.
+
+Suomi
+
+Pura koko ZIP-arkisto ja avaa 让五小时再次伟大.exe. Napsauta otsikkorivin maapalloa, valitse Suomi ja tallenna. Kokeile esittelyä ilman verkkoyhteyttä komennolla .\让五小时再次伟大.exe --demo --lang=fi PowerShellissä. Automaattinen jatko käyttää kiintiötä ja voi muuttaa tiedostoja. Valitse vain luotettavia keskusteluja.
+
 This is independent community software. The Windows binaries are unsigned.
 https://github.com/tothink-tik/make-five-hours-great-again
