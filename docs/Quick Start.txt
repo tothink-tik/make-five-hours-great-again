@@ -71,5 +71,13 @@ Pak het hele ZIP-bestand uit en open 让五小时再次伟大.exe. Klik op de we
 
 Розпакуйте архів і відкрийте 让五小时再次伟大.exe. Натисніть глобус у заголовку, виберіть «Українська» та збережіть налаштування. Для демо без мережі виконайте .\让五小时再次伟大.exe --demo --lang=uk у PowerShell. Автовідновлення витрачає квоту й може змінювати файли. Вибирайте лише довірені чати.
 
+Polski
+
+Rozpakuj całe archiwum i otwórz 让五小时再次伟大.exe. Kliknij globus na pasku tytułu, wybierz Polski i zapisz. Aby uruchomić demo offline, wpisz .\让五小时再次伟大.exe --demo --lang=pl w PowerShell. Wznawianie zużywa limit i może zmieniać pliki. Wybieraj tylko zaufane czaty.
+
+Čeština
+
+Rozbalte celý archiv a otevřete 让五小时再次伟大.exe. Klikněte na glóbus v záhlaví, vyberte Čeština a uložte. Pro ukázku offline spusťte v PowerShellu .\让五小时再次伟大.exe --demo --lang=cs. Automatické pokračování čerpá limit a může měnit soubory. Vyberte jen důvěryhodné chaty.
+
 This is independent community software. The Windows binaries are unsigned.
 https://github.com/tothink-tik/make-five-hours-great-again

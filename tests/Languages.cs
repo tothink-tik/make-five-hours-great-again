@@ -8,6 +8,31 @@ using AutoPilot;
 using D=System.Collections.Generic.Dictionary<string,object>;
 
 internal partial class Tests {
+    // Inspect only translated labels. Never log prompt text, paths or chat titles.
+    static bool MissingGlyph(System.Windows.Media.Drawing drawing){
+        var group=drawing as System.Windows.Media.DrawingGroup;
+        if(group!=null)return group.Children.Any(MissingGlyph);
+        var run=drawing as System.Windows.Media.GlyphRunDrawing;
+        return run!=null&&run.GlyphRun!=null&&run.GlyphRun.GlyphIndices.Contains((ushort)0);
+    }
+    static void InspectLabels(DependencyObject element,FrameworkElement root,
+        System.Collections.Generic.Dictionary<string,string> labels,string page){
+        var ui=element as UIElement;
+        if(ui!=null&&ui.Visibility!=Visibility.Visible)return;
+        var part=element as TextBlock;
+        string id;
+        if(part!=null&&part.ActualWidth>0&&part.ActualHeight>0&&labels.TryGetValue(part.Text,out id)){
+            var origin=part.TransformToAncestor(root);
+            double size=origin.Transform(new Point(0,part.FontSize)).Y-origin.Transform(new Point(0,0)).Y;
+            bool missing=MissingGlyph(System.Windows.Media.VisualTreeHelper.GetDrawing(part));
+            var clip=System.Windows.Controls.Primitives.LayoutInformation.GetLayoutClip(part);
+            bool clipped=clip!=null&&(clip.Bounds.Width<part.ActualWidth-2||clip.Bounds.Height<part.ActualHeight-2);
+            if(missing||clipped||size<10)
+                Console.WriteLine("Layout {0} {1} {2} {3:F1} px",page,id,missing?"missing glyph":clipped?"clip":"small",size);
+        }
+        for(int i=0;i<System.Windows.Media.VisualTreeHelper.GetChildrenCount(element);i++)
+            InspectLabels(System.Windows.Media.VisualTreeHelper.GetChild(element,i),root,labels,page);
+    }
     static void Localization(){
         var ids=L.Languages.Select(a=>a.Key).ToArray();
         var embedded=typeof(L).Assembly.GetManifestResourceNames().Where(k=>k.StartsWith("loc.")).Select(k=>k.Substring(4));
@@ -82,37 +107,43 @@ internal partial class Tests {
                 exhausted.Description==messages["exhausted"]&&L.Kind("续跑")==messages["resumes"],
                 "language leaves eligibility and persisted categories intact "+code);
             var name="ui-"+code+"-";
-            Capture(d,name+"home");
+            var labels=messages.GroupBy(p=>p.Value).ToDictionary(g=>g.Key,g=>g.First().Key);
+            Action<string> preview=page=>{
+                Capture(d,name+page);
+                var root=(FrameworkElement)d.Win.Content;
+                InspectLabels(root,root,labels,code+"/"+page);
+            };
+            preview("home");
             d.Btn("WatchTab").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Capture(d,name+"hourly");
+            preview("hourly");
             var scan=(TextBlock)d.El<CheckBox>("ScanOption").Content;
             Assert(scan.Text==messages["alsoScan"]&&d.Txt("ModeHint").Text==messages["watchHint"]&&
                 d.Btn("Toggle").Content.ToString()==messages["startHourly"],"hourly mode labels "+code);
             d.Btn("AutoTab").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Capture(d,name+"checkin");
+            preview("checkin");
             Assert(d.Txt("ModeHint").Text==messages["onceHint"]&&d.Prompt.Text==state.Message&&
                 d.Btn("Toggle").Content.ToString()==messages["startPing"],"check-in labels preserve user message "+code);
             d.Btn("ResumeTab").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             d.Btn("Tasks").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            Capture(d,name+"tasks");
+            preview("tasks");
             Assert(d.Txt("SheetTitle").Text==messages["interruptedTitle"],"interrupted task panel "+code);
             d.CloseSheet();
-            d.OpenStats();Capture(d,name+"stats");
+            d.OpenStats();preview("stats");
             if(d.Btn("RunSpeed").Content.ToString()!=messages["runTest"])throw new Exception("speed locale "+code);
             d.CloseSheet();
-            d.OpenPhone();Capture(d,name+"alerts");
+            d.OpenPhone();preview("alerts");
             Assert(System.Windows.Automation.AutomationProperties.GetName(d.El<PasswordBox>("BotKey"))==messages["botToken"]&&
                 ((TextBlock)d.El<CheckBox>("PhoneOn").Content).Text==messages["phoneOn"],"notification and screen reader labels "+code);
             d.CloseSheet();
             d.OpenSheet("ConfigBox",L.T("settings"));
             d.Txt("CliLocation").Text=@"C:\Tools\codex.exe";
-            Capture(d,name+"settings");
+            preview("settings");
             d.LanguagePicker.SelectedValue=code=="en"?"zh-CN":"en";
             d.CloseSheet();
             Assert(L.Code==code&&store.Load().Language==code,"dismiss does not save language "+code);
             if(fixture.Reads!=reads||fixture.Sends!=0||fixture.Prepares!=0||fixture.Resumes!=0)throw new Exception("unexpected action on locale change");
             d.BeginDemo();
-            WaitFor(d.OpenQueue());Capture(d,name+"queue");d.CloseSheet();
+            WaitFor(d.OpenQueue());preview("queue");d.CloseSheet();
             d.Btn("Settings").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             if(d.El<StackPanel>("LiveConfig").Visibility!=Visibility.Collapsed)throw new Exception("demo exposed live settings");
             d.LanguagePicker.SelectedValue=code=="en"?"zh-CN":"en";
