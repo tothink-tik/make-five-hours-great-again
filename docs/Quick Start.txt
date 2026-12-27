@@ -111,5 +111,13 @@ Filipino
 
 I-extract ang buong ZIP at buksan ang 让五小时再次伟大.exe. I-click ang globo sa itaas, piliin ang Filipino at i-save. Sa PowerShell, patakbuhin ang .\让五小时再次伟大.exe --demo --lang=fil para sa offline na demo. Gumagamit ng quota at maaaring magbago ng mga file ang awtomatikong pagtuloy. Piliin lang ang mga chat na pinagkakatiwalaan mo.
 
+ไทย
+
+แตกไฟล์ ZIP ทั้งหมด แล้วเปิด 让五小时再次伟大.exe คลิกไอคอนลูกโลกบนแถบชื่อเรื่อง เลือก ไทย แล้วบันทึก หากต้องการทดลองแบบออฟไลน์ ให้เรียกใช้ .\让五小时再次伟大.exe --demo --lang=th ใน PowerShell การทำต่ออัตโนมัติจะใช้โควตาและอาจแก้ไขไฟล์ เลือกเฉพาะแชตที่เชื่อถือได้
+
+हिन्दी
+
+पूरी ZIP फ़ाइल निकालें और 让五小时再次伟大.exe खोलें। शीर्षक पट्टी में ग्लोब पर क्लिक करके हिन्दी चुनें और सहेजें। ऑफ़लाइन डेमो के लिए PowerShell में .\让五小时再次伟大.exe --demo --lang=hi चलाएँ। अपने आप फिर शुरू करने पर कोटा खर्च होगा और फ़ाइलें बदल सकती हैं। केवल भरोसेमंद चैट चुनें।
+
 This is independent community software. The Windows binaries are unsigned.
 https://github.com/tothink-tik/make-five-hours-great-again

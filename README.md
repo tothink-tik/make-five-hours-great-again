@@ -14,7 +14,7 @@ Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五�
 
 ## 显示语言
 
-简体中文 · 繁體中文 · English · 日本語 · 한국어 · Bahasa Indonesia · Bahasa Melayu · Deutsch · Español (España) · Español (Latinoamérica) · Filipino · Français · Italiano · Nederlands · Polski · Português (Brasil) · Română · Suomi · Svenska · Tiếng Việt · Türkçe · Čeština · Русский · Українська
+简体中文 · 繁體中文 · English · 日本語 · 한국어 · Bahasa Indonesia · Bahasa Melayu · Deutsch · Español (España) · Español (Latinoamérica) · Filipino · Français · Italiano · Nederlands · Polski · Português (Brasil) · Română · Suomi · Svenska · Tiếng Việt · Türkçe · Čeština · Русский · Українська · हिन्दी · ไทย
 
 点击标题栏的地球图标，或打开「设置 → 界面语言」，选择[支持的显示语言](docs/Languages.md)，保存后立即生效。默认跟随 Windows 的显示语言，其他语种回退到英文。语言包都内置在程序中，离线可用。旧的活动记录、已保存的提示词和对话原文保持不变。MCP 工具说明使用系统语言。
 
