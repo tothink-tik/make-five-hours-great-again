@@ -32,5 +32,7 @@ Preview mode leaves your normal profile untouched and sends no requests. MCP too
 | Italiano | it | Impostazioni | Lingua dell’interfaccia | Salva impostazioni |
 | Nederlands | nl | Instellingen | Weergavetaal | Instellingen opslaan |
 | Português (Brasil) | pt-BR | Configurações | Idioma da interface | Salvar configurações |
+| Русский | ru | Настройки | Язык интерфейса | Сохранить настройки |
+| Українська | uk | Налаштування | Мова інтерфейсу | Зберегти налаштування |
 
 [简体中文](../README.md) · [繁體中文](../README.zh-TW.md) · [English](../README.en.md)

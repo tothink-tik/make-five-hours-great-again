@@ -83,10 +83,27 @@ internal partial class Tests {
                 "language leaves eligibility and persisted categories intact "+code);
             var name="ui-"+code+"-";
             Capture(d,name+"home");
+            d.Btn("WatchTab").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Capture(d,name+"hourly");
+            var scan=(TextBlock)d.El<CheckBox>("ScanOption").Content;
+            Assert(scan.Text==messages["alsoScan"]&&d.Txt("ModeHint").Text==messages["watchHint"]&&
+                d.Btn("Toggle").Content.ToString()==messages["startHourly"],"hourly mode labels "+code);
+            d.Btn("AutoTab").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Capture(d,name+"checkin");
+            Assert(d.Txt("ModeHint").Text==messages["onceHint"]&&d.Prompt.Text==state.Message&&
+                d.Btn("Toggle").Content.ToString()==messages["startPing"],"check-in labels preserve user message "+code);
+            d.Btn("ResumeTab").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            d.Btn("Tasks").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Capture(d,name+"tasks");
+            Assert(d.Txt("SheetTitle").Text==messages["interruptedTitle"],"interrupted task panel "+code);
+            d.CloseSheet();
             d.OpenStats();Capture(d,name+"stats");
             if(d.Btn("RunSpeed").Content.ToString()!=messages["runTest"])throw new Exception("speed locale "+code);
             d.CloseSheet();
-            d.OpenPhone();Capture(d,name+"alerts");d.CloseSheet();
+            d.OpenPhone();Capture(d,name+"alerts");
+            Assert(System.Windows.Automation.AutomationProperties.GetName(d.El<PasswordBox>("BotKey"))==messages["botToken"]&&
+                ((TextBlock)d.El<CheckBox>("PhoneOn").Content).Text==messages["phoneOn"],"notification and screen reader labels "+code);
+            d.CloseSheet();
             d.OpenSheet("ConfigBox",L.T("settings"));
             d.Txt("CliLocation").Text=@"C:\Tools\codex.exe";
             Capture(d,name+"settings");

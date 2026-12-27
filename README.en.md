@@ -12,7 +12,7 @@ The screenshots use synthetic data, including a bilingual user prompt.
 
 ## Display language
 
-简体中文 · 繁體中文 · English · 日本語 · 한국어 · Deutsch · Español (España) · Español (Latinoamérica) · Français · Italiano · Nederlands · Português (Brasil)
+简体中文 · 繁體中文 · English · 日本語 · 한국어 · Deutsch · Español (España) · Español (Latinoamérica) · Français · Italiano · Nederlands · Português (Brasil) · Русский · Українська
 
 Select the globe in the title bar or go to **Settings → Display language**. Select a [supported language](docs/Languages.md) and save. The interface updates immediately. The system default follows the Windows display language, falling back to English. Language packs work offline. Changing the display language preserves saved prompts, chat content and past activity entries. MCP tool descriptions use the Windows language.
 

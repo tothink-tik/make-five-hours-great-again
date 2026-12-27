@@ -63,5 +63,13 @@ Nederlands
 
 Pak het hele ZIP-bestand uit en open 让五小时再次伟大.exe. Klik op de wereldbol in de titelbalk, kies Nederlands en sla op. Probeer .\让五小时再次伟大.exe --demo --lang=nl in PowerShell voor een offline demo. Automatisch hervatten kost tegoed en kan bestanden wijzigen. Kies alleen vertrouwde chats.
 
+Русский
+
+Распакуйте весь архив и откройте 让五小时再次伟大.exe. Нажмите значок глобуса в заголовке, выберите «Русский» и сохраните настройки. Для демо без сети выполните .\让五小时再次伟大.exe --demo --lang=ru в PowerShell. Автопродолжение расходует лимит и может изменять файлы. Выбирайте только доверенные чаты.
+
+Українська
+
+Розпакуйте архів і відкрийте 让五小时再次伟大.exe. Натисніть глобус у заголовку, виберіть «Українська» та збережіть налаштування. Для демо без мережі виконайте .\让五小时再次伟大.exe --demo --lang=uk у PowerShell. Автовідновлення витрачає квоту й може змінювати файли. Вибирайте лише довірені чати.
+
 This is independent community software. The Windows binaries are unsigned.
 https://github.com/tothink-tik/make-five-hours-great-again
