@@ -1,4 +1,4 @@
-让五小时再次伟大 1.4.2   |   Windows 本地插件   |   非官方工具
+让五小时再次伟大 1.5.0   |   Windows 本地插件   |   非官方工具
 
 切换语言  ·  語言  ·  Language
 
@@ -11,7 +11,7 @@
   • 双击 让五小时再次伟大.exe 可以直接用托盘版。无需另一个 Agent，也无需安装插件。
   • 如需 Codex 插件，请检查解压目录的 market 文件夹并按照“Agent 接入.txt”操作。旧版安装器已移除。
     若 Codex 正在运行，请在新会话里试试“打开「让五小时再次伟大」控制面板”。必要时重启客户端。
-  • 其他支持本地二进制 MCPB 的 Windows 客户端可导入 让五小时再次伟大-1.4.2.mcpb，详见“Agent 接入.txt”。
+  • 其他支持本地二进制 MCPB 的 Windows 客户端可导入 让五小时再次伟大-1.5.0.mcpb，详见“Agent 接入.txt”。
     CodexBridge.exe 是配套程序，无需单独双击。
 
   运行需要 Windows 10 / 11、.NET Framework 4.8、官方 Codex CLI 和通过 ChatGPT 登录的账号。

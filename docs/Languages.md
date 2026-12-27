@@ -25,8 +25,12 @@ Preview mode leaves your normal profile untouched and sends no requests. MCP too
 | English | en | Settings | Display language | Save settings |
 | 日本語 | ja | 設定 | 表示言語 | 設定を保存 |
 | 한국어 | ko | 설정 | 표시 언어 | 설정 저장 |
+| Deutsch | de | Einstellungen | Anzeigesprache | Einstellungen speichern |
 | Español (España) | es-ES | Ajustes | Idioma de la interfaz | Guardar ajustes |
 | Español (Latinoamérica) | es-419 | Configuración | Idioma de la interfaz | Guardar configuración |
+| Français | fr | Paramètres | Langue d’affichage | Enregistrer les paramètres |
+| Italiano | it | Impostazioni | Lingua dell’interfaccia | Salva impostazioni |
+| Nederlands | nl | Instellingen | Weergavetaal | Instellingen opslaan |
 | Português (Brasil) | pt-BR | Configurações | Idioma da interface | Salvar configurações |
 
 [简体中文](../README.md) · [繁體中文](../README.zh-TW.md) · [English](../README.en.md)

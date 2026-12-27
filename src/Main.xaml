@@ -57,7 +57,7 @@
    <Grid>
     <Grid.RowDefinitions><RowDefinition Height="72"/><RowDefinition/><RowDefinition Height="63"/></Grid.RowDefinitions>
     <Grid Name="DragBar" Background="Transparent" Margin="26,0,15,0">
-     <Grid.ColumnDefinitions><ColumnDefinition Width="240"/><ColumnDefinition/></Grid.ColumnDefinitions>
+     <Grid.ColumnDefinitions><ColumnDefinition Width="211"/><ColumnDefinition/></Grid.ColumnDefinitions>
      <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
      <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
       <Border Background="#103A3B" CornerRadius="11" Width="37" Height="37">
@@ -72,9 +72,9 @@
      </Viewbox>
      <Viewbox Grid.Column="1" StretchDirection="DownOnly" HorizontalAlignment="Right">
      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Height="34">
-      <Button Name="Tasks" ToolTip="{DynamicResource loc.tasksTip}" FontSize="13" Content="{DynamicResource loc.tasks}"/>
-      <Button Name="Phone" ToolTip="{DynamicResource loc.phoneTip}" FontSize="13" Content="{DynamicResource loc.alerts}"/>
-      <Button Name="History" ToolTip="{DynamicResource loc.logTip}" FontSize="13" Content="{DynamicResource loc.log}"/>
+      <Button Name="Tasks" Padding="7,5" ToolTip="{DynamicResource loc.tasksTip}" FontSize="13" Content="{DynamicResource loc.tasks}"/>
+      <Button Name="Phone" Padding="7,5" ToolTip="{DynamicResource loc.phoneTip}" FontSize="13" Content="{DynamicResource loc.alerts}"/>
+      <Button Name="History" Padding="7,5" ToolTip="{DynamicResource loc.logTip}" FontSize="13" Content="{DynamicResource loc.log}"/>
       <Button Name="LanguageButton" Width="32" Height="32" Padding="6" ToolTip="{DynamicResource loc.language}" AutomationProperties.Name="{DynamicResource loc.language}">
        <Canvas Width="17" Height="17">
         <Ellipse Width="16" Height="16" Stroke="#007667" StrokeThickness="1.4"/>
@@ -82,7 +82,7 @@
         <Path Stroke="#007667" StrokeThickness="1.15" Data="M0,8 L16,8"/>
        </Canvas>
       </Button>
-      <Button Name="Settings" Content="{DynamicResource loc.settings}" FontSize="13"/>
+      <Button Name="Settings" Padding="7,5" Content="{DynamicResource loc.settings}" FontSize="13"/>
       <Rectangle Fill="#D9E3E4" Width="1" Height="15" Margin="6,0,8,0"/>
       <Button Name="Minimize" ToolTip="{DynamicResource loc.hide}" Width="36" AutomationProperties.Name="{DynamicResource loc.hide}">
        <Path Stroke="#486063" StrokeThickness="1.6" Data="M0 6 L12 6" Width="12" Height="12"/>
@@ -142,25 +142,31 @@
       <Border CornerRadius="15" Background="White" BorderThickness="1" BorderBrush="#DFE8E8" Padding="18,14">
        <StackPanel>
         <Grid>
-         <TextBlock Text="{DynamicResource loc.leftFive}" Foreground="#3F5B60" FontSize="14" VerticalAlignment="Center"/>
-         <TextBlock Name="FiveLeft" Text="—" FontWeight="SemiBold" FontSize="23" HorizontalAlignment="Right"/>
+         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,0,6,0">
+          <TextBlock Text="{DynamicResource loc.leftFive}" Foreground="#3F5B60" FontSize="14" VerticalAlignment="Center"/>
+         </Viewbox>
+         <TextBlock Grid.Column="1" Name="FiveLeft" Text="—" FontWeight="SemiBold" FontSize="23" HorizontalAlignment="Right"/>
         </Grid>
         <Grid Height="7" Margin="0,12,0,10">
          <Border Background="#E8F0F0" CornerRadius="4"/><Border Name="FiveBar" HorizontalAlignment="Left" Width="0" Background="#11A18A" CornerRadius="4"/>
         </Grid>
-        <TextBlock Name="FiveText" Foreground="{StaticResource Muted}" Text="{DynamicResource loc.syncing}" FontSize="12.5"/>
+        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left"><TextBlock Name="FiveText" Foreground="{StaticResource Muted}" Text="{DynamicResource loc.syncing}" FontSize="12.5"/></Viewbox>
        </StackPanel>
       </Border>
       <Border Grid.Column="2" CornerRadius="15" Background="White" BorderThickness="1" BorderBrush="#DFE8E8" Padding="18,14">
        <StackPanel>
         <Grid>
-         <TextBlock Text="{DynamicResource loc.leftWeek}" Foreground="#3F5B60" FontSize="14" VerticalAlignment="Center"/>
-         <TextBlock Name="WeekLeft" Text="—" FontWeight="SemiBold" FontSize="23" HorizontalAlignment="Right"/>
+         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+         <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Margin="0,0,6,0">
+          <TextBlock Text="{DynamicResource loc.leftWeek}" Foreground="#3F5B60" FontSize="14" VerticalAlignment="Center"/>
+         </Viewbox>
+         <TextBlock Grid.Column="1" Name="WeekLeft" Text="—" FontWeight="SemiBold" FontSize="23" HorizontalAlignment="Right"/>
         </Grid>
         <Grid Height="7" Margin="0,12,0,10">
          <Border Background="#E8F0F0" CornerRadius="4"/><Border Name="WeekBar" HorizontalAlignment="Left" Width="0" Background="#5876CB" CornerRadius="4"/>
         </Grid>
-        <TextBlock Name="WeekText" Foreground="{StaticResource Muted}" Text="{DynamicResource loc.syncing}" FontSize="12.5"/>
+        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left"><TextBlock Name="WeekText" Foreground="{StaticResource Muted}" Text="{DynamicResource loc.syncing}" FontSize="12.5"/></Viewbox>
        </StackPanel>
       </Border>
      </Grid>
@@ -195,7 +201,7 @@
        </StackPanel>
        </Viewbox>
         <Viewbox Grid.Column="1" StretchDirection="DownOnly" HorizontalAlignment="Right">
-       <TextBlock Name="ModeHint" Text="{DynamicResource loc.onceHint}" Foreground="{StaticResource Muted}" FontSize="12.5" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+       <TextBlock Name="ModeHint" ToolTip="{Binding RelativeSource={RelativeSource Self}, Path=Text}" Text="{DynamicResource loc.onceHint}" Foreground="{StaticResource Muted}" FontSize="12.5" VerticalAlignment="Center" HorizontalAlignment="Right"/>
        </Viewbox></Grid>
        <Border Name="ResumeBox" Grid.Row="2" CornerRadius="8" Background="#EEF7F5" Padding="11,0" Visibility="Collapsed">
         <Grid>
@@ -205,7 +211,9 @@
         </Grid>
        </Border>
        <Border Name="WatchBox" Grid.Row="2" CornerRadius="8" Background="#F2F7F7" Padding="11,0" Visibility="Collapsed">
-        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left"><CheckBox Name="ScanOption" Content="{DynamicResource loc.alsoScan}" VerticalContentAlignment="Center" VerticalAlignment="Center" FontSize="13.5"/></Viewbox>
+        <CheckBox Name="ScanOption" AutomationProperties.Name="{DynamicResource loc.alsoScan}" VerticalContentAlignment="Center" VerticalAlignment="Center" FontSize="13.5">
+         <TextBlock Text="{DynamicResource loc.alsoScan}" TextWrapping="Wrap"/>
+        </CheckBox>
        </Border>
        <TextBox Name="Prompt" Grid.Row="2" MaxLength="80" AutomationProperties.Name="{DynamicResource loc.shortMessage}" Text="" ToolTip="{DynamicResource loc.messageHint}"/>
        <StackPanel Grid.Row="3" VerticalAlignment="Center">
@@ -242,7 +250,7 @@
         <Grid Margin="0,0,0,9">
          <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="109"/></Grid.ColumnDefinitions>
          <TextBox Name="PickFilter" MaxLength="150" Height="36" FontSize="13" Padding="11,6" AutomationProperties.Name="{DynamicResource loc.filter}"/>
-         <TextBlock Name="FilterHint" TextTrimming="CharacterEllipsis" Text="{DynamicResource loc.filterHint}" FontSize="13" Margin="12,0" Foreground="{StaticResource Muted}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+         <TextBlock Name="FilterHint" ToolTip="{DynamicResource loc.filterHint}" TextTrimming="CharacterEllipsis" Text="{DynamicResource loc.filterHint}" FontSize="13" Margin="12,0" Foreground="{StaticResource Muted}" VerticalAlignment="Center" IsHitTestVisible="False"/>
          <Button Name="MorePicks" Content="{DynamicResource loc.more}" Grid.Column="1" Background="#EEF7F5" Foreground="{StaticResource Teal}" FontSize="13" Height="36" Margin="8,0,0,0"/>
         </Grid>
         <Border CornerRadius="10" BorderBrush="#D9E6E5" BorderThickness="1" Padding="4">
@@ -311,14 +319,16 @@
         <Button Name="RunSpeed" Style="{StaticResource Solid}" Content="{DynamicResource loc.runTest}" Margin="0,12,0,0"/>
        </StackPanel>
        <StackPanel Name="PhoneBox" Visibility="Collapsed" Margin="0,13,0,0">
-        <CheckBox Name="PhoneOn" Content="{DynamicResource loc.phoneOn}" FontWeight="SemiBold" VerticalContentAlignment="Center"/>
+        <CheckBox Name="PhoneOn" AutomationProperties.Name="{DynamicResource loc.phoneOn}" FontWeight="SemiBold" VerticalContentAlignment="Center">
+         <TextBlock Text="{DynamicResource loc.phoneOn}" TextWrapping="Wrap"/>
+        </CheckBox>
         <TextBlock Margin="0,9,0,10" Text="{DynamicResource loc.phoneHint}"
           TextWrapping="Wrap" Foreground="{StaticResource Muted}" LineHeight="21" FontSize="13"/>
         <Grid>
-         <TextBlock Text="Bot Token" VerticalAlignment="Center" FontWeight="SemiBold"/>
+         <TextBlock Text="{DynamicResource loc.botToken}" VerticalAlignment="Center" FontWeight="SemiBold"/>
          <Button Name="BotHelp" Content="{DynamicResource loc.botLink}" HorizontalAlignment="Right" Foreground="{StaticResource Teal}" FontSize="13"/>
         </Grid>
-        <PasswordBox Name="BotKey" Padding="10,6" Height="38" MaxLength="182" VerticalContentAlignment="Center" BorderBrush="#CDDADA" Background="#F6F9FA" AutomationProperties.Name="Telegram Bot Token"/>
+        <PasswordBox Name="BotKey" Padding="10,6" Height="38" MaxLength="182" VerticalContentAlignment="Center" BorderBrush="#CDDADA" Background="#F6F9FA" AutomationProperties.Name="{DynamicResource loc.botToken}"/>
         <TextBlock Name="BotHint" Margin="0,5,0,10" FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
         <TextBlock Text="{DynamicResource loc.chatId}" FontWeight="SemiBold" Margin="0,4,0,8"/>
         <Grid>
@@ -347,7 +357,7 @@
             <TextBlock Text="{DynamicResource loc.language}" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="#0C483F"/>
             <TextBlock Name="LanguageHint" Text="Language" FontSize="12" Foreground="#496865"/>
            </StackPanel>
-           <ComboBox Name="LanguagePicker" Grid.Column="1" DisplayMemberPath="Value" SelectedValuePath="Key" Padding="9,6" Height="37" IsTextSearchEnabled="True" TextSearch.TextPath="Value" MaxDropDownHeight="325" VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource loc.language}"/>
+           <ComboBox Name="LanguagePicker" FontFamily="Segoe UI, Microsoft YaHei UI, Yu Gothic UI, Malgun Gothic, Nirmala UI, Leelawadee UI" Grid.Column="1" DisplayMemberPath="Value" SelectedValuePath="Key" Padding="9,6" Height="37" IsTextSearchEnabled="True" TextSearch.TextPath="Value" MaxDropDownHeight="325" VerticalContentAlignment="Center" AutomationProperties.Name="{DynamicResource loc.language}"/>
           </Grid>
           <TextBlock Text="{DynamicResource loc.uiOnly}" Foreground="#496865" FontSize="12.5" TextWrapping="Wrap" LineHeight="20" Margin="0,7,0,0"/>
          </StackPanel>
@@ -362,7 +372,9 @@
         </StackPanel>
         <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,16,0,12" LineHeight="22"
          Text="{DynamicResource loc.cliHint}"/>
-        <CheckBox Name="Notify" Content="{DynamicResource loc.trayAlert}" VerticalContentAlignment="Center"/>
+        <CheckBox Name="Notify" AutomationProperties.Name="{DynamicResource loc.trayAlert}" VerticalContentAlignment="Center">
+         <TextBlock Text="{DynamicResource loc.trayAlert}" TextWrapping="Wrap"/>
+        </CheckBox>
         <TextBlock TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,16,0,18" LineHeight="22"
          Text="{DynamicResource loc.trayHint}"/>
         <Button Name="McpCopy" Content="{DynamicResource loc.copyMcp}" BorderBrush="#BCD4D2" Margin="0,0,0,12"/>

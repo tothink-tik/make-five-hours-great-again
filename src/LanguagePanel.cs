@@ -62,6 +62,7 @@ namespace AutoPilot {
             Win.Language=XmlLanguage.GetLanguage(L.Code);
             Win.FontFamily=new System.Windows.Media.FontFamily(L.Code=="ja"?"Yu Gothic UI, Meiryo, Segoe UI":
                 L.Code=="ko"?"Malgun Gothic, Segoe UI":L.Code=="zh-TW"?"Microsoft JhengHei UI, Segoe UI":
+                L.Code=="th"?"Leelawadee UI, Segoe UI":L.Code=="bn"||L.Code=="hi"||L.Code=="si"?"Nirmala UI, Segoe UI":
                 "Segoe UI, Microsoft YaHei UI, Microsoft JhengHei UI");
             Txt("LanguageHint").Text=L.Code=="en"?"Language · 语言":"Language";
             Btn("LanguageButton").ToolTip=L.T("language")+(L.Code=="en"?" · 语言":" · Language");

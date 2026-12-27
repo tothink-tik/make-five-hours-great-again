@@ -25,7 +25,7 @@ internal static class ReleaseSmoke {
     }
     [STAThread]
     static int Main(string[] args) {
-        string exe=Path.GetFullPath(args.Length==0?@"release\1.4.2\让五小时再次伟大.exe":args[0]);
+        string exe=Path.GetFullPath(args.Length==0?@"release\1.5.0\让五小时再次伟大.exe":args[0]);
         var built=Assembly.LoadFrom(exe);
         string eventName=@"Local\CodexAutoPilot-"+WindowsIdentity.GetCurrent().User.Value+"-demo";
         EventWaitHandle existing;

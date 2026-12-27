@@ -501,5 +501,6 @@
   "bridgeQuota": "Read Codex 5-hour and weekly balances. Null means unavailable. A positive balance alone does not authorize usage.",
   "bridgeTasks": "List failed and interrupted local tasks. usageLimitExceeded indicates a usage limit failure. This tool cannot resume tasks.",
   "bridgeOpen": "Open the Windows panel only on explicit request. Saved modes resume. This tool cannot change settings or send messages.",
-  "bridgeRun": "This file is for an agent host. To open the app, double-click {0}."
+  "bridgeRun": "This file is for an agent host. To open the app, double-click {0}.",
+  "botToken": "Bot token"
 }

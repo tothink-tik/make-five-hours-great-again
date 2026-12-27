@@ -501,5 +501,6 @@
   "bridgeQuota": "读取 Codex 五小时和每周余额。空值表示不可用，有余额不代表获准使用。",
   "bridgeTasks": "列出本地失败和中断任务。usageLimitExceeded 表示额度耗尽，不会续跑任务。",
   "bridgeOpen": "仅在用户明确要求时打开 Windows 控制面板。已保存的模式会恢复，工具不能修改设置或发送消息。",
-  "bridgeRun": "此文件由 Agent 调用。要打开界面，请双击 {0}。"
+  "bridgeRun": "此文件由 Agent 调用。要打开界面，请双击 {0}。",
+  "botToken": "机器人令牌"
 }

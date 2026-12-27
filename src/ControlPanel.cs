@@ -326,24 +326,24 @@ namespace AutoPilot {
         static TextBlock StatText(string value,double width,bool header,bool bold=false){
             return new TextBlock{Text=value,Width=width,FontSize=header?11.5:13,FontWeight=bold?FontWeights.SemiBold:FontWeights.Normal,
                 Foreground=Paint(header?"#667A7C":bold?"#006B5F":"#314D50"),VerticalAlignment=VerticalAlignment.Center,
-                TextAlignment=TextAlignment.Center,TextTrimming=TextTrimming.CharacterEllipsis,ToolTip=value};
+                TextAlignment=TextAlignment.Center,TextWrapping=TextWrapping.Wrap,ToolTip=value};
         }
         void DayRow(string date,Daily day,bool today,bool heading=false){
-            var row=new StackPanel{Orientation=Orientation.Horizontal,Height=heading?26:30};
-            row.Children.Add(StatText(date,62,heading,today));
-            var bar=new Grid{Width=45,Height=6,VerticalAlignment=VerticalAlignment.Center};
+            var row=new StackPanel{Orientation=Orientation.Horizontal,MinHeight=heading?26:30};
+            row.Children.Add(StatText(date,83,heading,today));
+            var bar=new Grid{Width=31,Height=6,VerticalAlignment=VerticalAlignment.Center};
             if(day!=null&&day.HasWindow){
                 bar.Children.Add(new Border{Background=Paint("#DEEBE8"),CornerRadius=new CornerRadius(3)});
                 bar.Children.Add(new Border{Background=Paint("#16A68F"),CornerRadius=new CornerRadius(3),
-                    Width=45.0*Math.Min(5,day.Ends.Count)/5,HorizontalAlignment=HorizontalAlignment.Left});
+                    Width=31.0*Math.Min(5,day.Ends.Count)/5,HorizontalAlignment=HorizontalAlignment.Left});
                 bar.ToolTip=L.F("windowsCount",day.Ends.Count);
             }
             row.Children.Add(bar);
-            row.Children.Add(StatText(heading?L.T("windows"):day==null||!day.HasWindow?"—":day.Ends.Count.ToString(),65,heading,today));
-            row.Children.Add(StatText(heading?L.T("resumes"):day==null?"—":day.Resumes.ToString(),72,heading));
-            row.Children.Add(StatText(heading?L.T("ping"):day==null?"—":day.Checkins.ToString(),72,heading));
-            row.Children.Add(StatText(heading?L.T("tests"):day==null?"—":day.Tests.ToString(),65,heading));
-            row.Children.Add(StatText(heading?L.T("average"):day==null||day.Samples==0?"—":day.Rate.ToString("0.0",CultureInfo.InvariantCulture),107,heading));
+            row.Children.Add(StatText(heading?L.T("windows"):day==null||!day.HasWindow?"—":day.Ends.Count.ToString(),69,heading,today));
+            row.Children.Add(StatText(heading?L.T("resumes"):day==null?"—":day.Resumes.ToString(),92,heading));
+            row.Children.Add(StatText(heading?L.T("ping"):day==null?"—":day.Checkins.ToString(),64,heading));
+            row.Children.Add(StatText(heading?L.T("tests"):day==null?"—":day.Tests.ToString(),60,heading));
+            row.Children.Add(StatText(heading?L.T("average"):day==null||day.Samples==0?"—":day.Rate.ToString("0.0",CultureInfo.InvariantCulture),89,heading));
             El<StackPanel>("DayRows").Children.Add(new Border{Background=Paint(today?"#EAF7F3":heading?"#F3F6F6":"#FFFFFF"),CornerRadius=new CornerRadius(7),Child=row});
         }
         void PaintStats(){

@@ -9,6 +9,12 @@ function Get-LanguageResources {
     $ids = @($base.PSObject.Properties.Name)
     $locales = Get-Content -Raw -LiteralPath (Join-Path $source 'index.json') -Encoding UTF8 | ConvertFrom-Json
     $seen = @{}
+    $literals = 'codex.exe','CodexBridge.exe','codex login','usageLimitExceeded','XHigh','gpt-6.2-sol','@BotFather','4.8'
+    $constants = @{}
+    foreach ($key in $ids) {
+        $original = $base.$key
+        $constants[$key] = @($literals | Where-Object { $original.Contains($_) })
+    }
     foreach ($row in $locales) {
         $locale = $row[0]
         if ($row.Count -ne 2 -or $locale -cnotmatch '^[a-z]{2,3}(-[A-Z]{2}|-419)?$' -or
@@ -20,6 +26,10 @@ function Get-LanguageResources {
         foreach ($id in $ids) {
             $value = $messages.$id
             if ($value -isnot [string] -or [string]::IsNullOrWhiteSpace($value)) {throw "Missing text for $id in $file"}
+            foreach ($literal in $constants[$id]) {
+                if (!$value.Contains($literal)) { throw "Missing $literal in $id in $file" }
+            }
+            if (!$value.Contains('{') -and !$value.Contains('}') -and !$base.$id.Contains('{')) { continue }
             $wanted = ([regex]::Matches($base.$id, '\{\d+\}').Value | Sort-Object) -join ','
             $actual = ([regex]::Matches($value, '\{\d+\}').Value | Sort-Object) -join ','
             if ($actual -ne $wanted -or ($value -replace '\{\d+\}', '') -match '[{}]') {throw "Format mismatch for $id in $file"}

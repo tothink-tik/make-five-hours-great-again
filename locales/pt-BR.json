@@ -501,5 +501,6 @@
   "bridgeQuota": "Consulta os saldos de 5 horas e semanal do Codex. Um valor nulo indica falta de dados. Saldo positivo, por si só, não autoriza o uso.",
   "bridgeTasks": "Lista tarefas locais com falha ou interrupção. usageLimitExceeded indica falha por limite de uso. Esta ferramenta não pode retomar tarefas.",
   "bridgeOpen": "Abre o painel do Windows apenas mediante pedido explícito. Os modos salvos são reativados. Esta ferramenta não pode mudar configurações nem enviar mensagens.",
-  "bridgeRun": "Este arquivo se destina a um aplicativo de agentes. Para abrir o painel, clique duas vezes em {0}."
+  "bridgeRun": "Este arquivo se destina a um aplicativo de agentes. Para abrir o painel, clique duas vezes em {0}.",
+  "botToken": "Token do bot"
 }

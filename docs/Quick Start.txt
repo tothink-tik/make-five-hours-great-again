@@ -47,5 +47,21 @@ Português (Brasil)
 
 Extraia todo o ZIP e abra 让五小时再次伟大.exe. Clique no globo na barra de título, escolha Português (Brasil) e salve. Para testar offline, execute .\让五小时再次伟大.exe --demo --lang=pt-BR no PowerShell. A retomada automática consome cota e pode modificar arquivos. Escolha apenas chats confiáveis.
 
+Français
+
+Décompressez toute l’archive et ouvrez 让五小时再次伟大.exe. Cliquez sur le globe dans la barre de titre, choisissez Français et enregistrez. Pour essayer hors ligne, lancez .\让五小时再次伟大.exe --demo --lang=fr dans PowerShell. La reprise automatique consomme du quota et peut modifier des fichiers. Ne sélectionnez que des discussions de confiance.
+
+Deutsch
+
+ZIP vollständig entpacken und 让五小时再次伟大.exe öffnen. In der Titelleiste auf die Weltkugel klicken, Deutsch wählen und speichern. Für eine Offline-Demo .\让五小时再次伟大.exe --demo --lang=de in PowerShell ausführen. Das automatische Fortsetzen nutzt Kontingent und kann Dateien ändern. Nur vertrauenswürdige Chats auswählen.
+
+Italiano
+
+Estrai tutto il file ZIP e apri 让五小时再次伟大.exe. Fai clic sul globo nella barra del titolo, scegli Italiano e salva. Per una prova offline, esegui .\让五小时再次伟大.exe --demo --lang=it in PowerShell. La ripresa automatica consuma quota e può modificare file. Scegli solo chat affidabili.
+
+Nederlands
+
+Pak het hele ZIP-bestand uit en open 让五小时再次伟大.exe. Klik op de wereldbol in de titelbalk, kies Nederlands en sla op. Probeer .\让五小时再次伟大.exe --demo --lang=nl in PowerShell voor een offline demo. Automatisch hervatten kost tegoed en kan bestanden wijzigen. Kies alleen vertrouwde chats.
+
 This is independent community software. The Windows binaries are unsigned.
 https://github.com/tothink-tik/make-five-hours-great-again
