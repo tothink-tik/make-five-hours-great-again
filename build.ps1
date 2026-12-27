@@ -55,10 +55,17 @@ $ui = @('/r:System.Drawing.dll', '/r:System.Windows.Forms.dll', '/r:System.Xaml.
     "/r:$fx\WPF\WindowsBase.dll", "/r:$fx\WPF\PresentationCore.dll", "/r:$fx\WPF\PresentationFramework.dll",
     '/resource:src\Main.xaml,main.xaml','/win32manifest:src\app.manifest','/win32icon:build\AutoPilot.ico', 'src\Dashboard.cs','src\ControlPanel.cs','src\LanguagePanel.cs')
 Invoke-Compilation (@('/target:winexe', "/out:$release\$product.exe",'src\Program.cs') + $core + $ui)
-Invoke-Compilation (@('/target:winexe',"/out:$release\$product-一键安装.exe",'/r:System.Windows.Forms.dll',
-    '/resource:plugin\codex-compat.json,plugin','/resource:plugin\marketplace.json,marketplace',
-    "/resource:$release\$product.exe,dashboard","/resource:$release\CodexBridge.exe,bridge",
-    '/win32manifest:src\app.manifest','/win32icon:build\AutoPilot.ico','src\Installer.cs') + $core)
+# The optional Codex plugin is a declarative local marketplace in the ZIP.
+
+# Check compiler output before tests and ensure packaging uses the same files.
+$products = @("$product.exe",'CodexBridge.exe')
+$compiled = @{}
+foreach ($name in $products) {
+    $file = Join-Path $release $name
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "Compiler output missing: $file" }
+    $compiled[$name] = (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash
+    Write-Verbose "Compiled $name $($compiled[$name])"
+}
 
 if ($Test) {
     Invoke-Compilation @('/target:exe','/out:build\codex.exe','/r:System.Web.Extensions.dll','tests\FakeCli.cs')
@@ -73,6 +80,13 @@ if ($Smoke) {
         'tests\ReleaseSmoke.cs')
     & .\build\ReleaseSmoke.exe (Join-Path $release "$product.exe")
     if ($LASTEXITCODE -ne 0) { throw 'GUI smoke test error.' }
+}
+foreach ($name in $products) {
+    $file = Join-Path $release $name
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { throw "File missing after build: $file" }
+    if ($compiled[$name] -ne (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash) {
+        throw "File changed after build: $file"
+    }
 }
 & .\pack.ps1 -Package:$Package
 Get-Content -LiteralPath (Join-Path $release 'SHA256SUMS.txt') -Encoding UTF8

@@ -18,6 +18,12 @@ internal partial class Tests {
             L.Resolve("en","zh")=="en"&&L.Resolve("","zh-MO")=="zh-TW"&&L.Resolve("","en-GB")=="en"&&
             L.Resolve("","zh-Hans-HK")=="zh-CN"&&L.Resolve("not-a-language","zh_TW")=="zh-TW"&&
             L.Resolve("","ja-JP")=="ja"&&L.Resolve("","ko-KR")=="ko","display language mapping and safe fallback");
+        Assert(ids.All(id=>L.Resolve("",id)==id&&L.Resolve(id.ToUpperInvariant(),"en-US")==id),
+            "all supported Windows cultures and explicit preferences round-trip");
+        Assert(L.Resolve("","es-MX")=="es-419"&&L.Resolve("","es_US")=="es-419"&&L.Resolve("","es-AR")=="es-419"&&
+            L.Resolve("","es-Latn-ES")=="es-ES"&&L.Resolve("","es-ES-u-nu-latn")=="es-ES"&&L.Resolve("","es")=="es-ES"&&
+            L.Resolve("es-419","es-ES")=="es-419"&&L.Resolve("","es-GQ")=="es-ES"&&
+            L.Resolve("","pt-PT")=="pt-BR"&&L.Resolve("","pt")=="pt-BR","regional variants and explicit override");
         var old=new Options{Language="..\\state.json",Message="🧪 Do not change  ",ResumePrompt="請保留我的指示\nOK"};
         old.LoadProfile();
         Assert(old.Language==""&&old.Message.EndsWith("  ")&&old.ResumePrompt.Contains("\n"),"invalid locale does not discard profile");
@@ -54,6 +60,10 @@ internal partial class Tests {
                 !d.SheetVisible()&&d.Btn("Settings").Content.ToString()==messages["settings"]&&
                 d.Btn("Toggle").Content.ToString()==messages["startResume"]&&
                 d.Txt("CounterLabel").Text==messages["countdown"],"switch and persist without changing tasks "+code);
+            Assert(SpeedModels.EffortName("high")==messages["effortHigh"]&&
+                SpeedModels.EffortName("none")==messages["effortNone"]&&
+                SpeedModels.EffortName("xhigh")=="XHigh"&&SpeedModels.EffortName("ultra")=="Ultra"&&
+                saved.SpeedEffort=="high","translated effort labels keep protocol IDs "+code);
             int seen=0;
             try {
                 Review.Get((method,args,timeout)=>{

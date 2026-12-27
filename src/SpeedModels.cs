@@ -28,13 +28,13 @@ namespace AutoPilot {
         internal static string EffortName(string id){
             switch(id){
                 case "":return L.T("inherit");
-                case "none":return "None";
-                case "minimal":return "Minimal";
-                case "low":return "Low";
-                case "medium":return "Medium";
-                case "high":return "High";
+                case "none":return L.T("effortNone");
+                case "minimal":return L.T("effortMinimal");
+                case "low":return L.T("effortLow");
+                case "medium":return L.T("effortMedium");
+                case "high":return L.T("effortHigh");
                 case "xhigh":return "XHigh";
-                case "max":return "Max";
+                case "max":return L.T("effortMax");
                 case "ultra":return "Ultra";
                 default:return id;
             }

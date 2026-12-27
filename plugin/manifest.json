@@ -1,6 +1,6 @@
 {
  "manifest_version":"0.3","name":"codex-autopilot","display_name":"让五小时再次伟大",
- "version":"1.4.1","description":"多语言界面 · 非官方 Windows 本地插件。检查 Codex 额度，按优先级续跑已选对话，支持自定义提示词、每日统计、按模型和推理强度测速及 Telegram 完成通知。",
+ "version":"1.4.2","description":"多语言界面 · 非官方 Windows 本地插件。检查 Codex 额度，按优先级续跑已选对话，支持自定义提示词、每日统计、按模型和推理强度测速及 Telegram 完成通知。",
  "author":{"name":"让五小时再次伟大"},
  "server":{"type":"binary","entry_point":"server/CodexBridge.exe",
   "mcp_config":{"command":"${__dirname}/server/CodexBridge.exe","args":["--mcp","--plugin"]}},

@@ -162,7 +162,7 @@ internal partial class Tests {
         box.Text=SpeedModels.Default;
         strength.SelectedValue="low";
         WaitFor(d.SpeedClick());
-        Assert(d.Txt("SpeedNote").Text.Contains("Low"),"confirmation includes low effort");
+        Assert(d.Txt("SpeedNote").Text.Contains(L.T("effortLow")),"confirmation includes low effort");
         strength.SelectedValue="xhigh";
         Assert(!d.Btn("RunSpeed").Content.ToString().Contains("确认")&&f.Sends==0,"switching effort invalidates confirmation");
         WaitFor(d.SpeedClick());Capture(d,"modelConfirm140");

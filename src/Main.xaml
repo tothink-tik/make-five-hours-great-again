@@ -354,7 +354,7 @@
         </Border>
         <StackPanel Name="LiveConfig">
         <TextBlock Text="{DynamicResource loc.cliPath}" FontWeight="SemiBold"/>
-        <TextBlock Name="CliLocation" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,6,0,10" FontSize="13"/>
+        <TextBlock Name="CliLocation" FontFamily="Segoe UI, Consolas, Microsoft YaHei UI" TextWrapping="Wrap" Foreground="{StaticResource Muted}" Margin="0,6,0,10" FontSize="13"/>
         <StackPanel Orientation="Horizontal">
          <Button Name="Pick" Content="{DynamicResource loc.chooseCli}" BorderBrush="#BCD4D2"/>
          <Button Name="AutoFind" Content="{DynamicResource loc.detect}" Margin="8,0,0,0"/>

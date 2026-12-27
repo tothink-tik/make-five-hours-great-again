@@ -1,0 +1,10 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "codex_autopilot": {
+      "type": "stdio",
+      "command": "./server/CodexBridge.exe",
+      "args": ["--mcp", "--plugin"]
+    }
+  }
+}

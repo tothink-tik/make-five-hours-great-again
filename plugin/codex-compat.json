@@ -1,7 +1,0 @@
-{
- "name":"codex-autopilot","version":"1.4.1",
- "description":"多语言界面 · 查看 Codex 额度和日统计，自选模型及推理强度测速，按优先级续跑已选对话，支持自定义提示词和 Telegram 通知。",
- "author":{"name":"让五小时再次伟大"},
- "mcpServers":"./.mcp.json",
- "interface":{"displayName":"让五小时再次伟大","shortDescription":"查看额度与速度，按优先级续跑已选对话。","category":"Productivity"}
-}

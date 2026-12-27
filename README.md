@@ -14,9 +14,9 @@ Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五�
 
 ## 显示语言
 
-简体中文 · 繁體中文 · English · 日本語 · 한국어
+简体中文 · 繁體中文 · English · 日本語 · 한국어 · Español (España) · Español (Latinoamérica) · Português (Brasil)
 
-点击标题栏的地球图标，或打开「设置 → 界面语言」，选择[支持的显示语言](docs/Languages.md)，保存后立即生效。默认跟随 Windows 的显示语言，其他语种回退到英文。语言包都内置在程序中，离线可用。旧的活动记录、已保存的提示词和对话原文保持不变。安装器与 MCP 工具说明使用系统语言。
+点击标题栏的地球图标，或打开「设置 → 界面语言」，选择[支持的显示语言](docs/Languages.md)，保存后立即生效。默认跟随 Windows 的显示语言，其他语种回退到英文。语言包都内置在程序中，离线可用。旧的活动记录、已保存的提示词和对话原文保持不变。MCP 工具说明使用系统语言。
 
 无需登录即可预览。请先关闭其他离线演示，再从解压目录运行以下任一命令。演示中的语言变动不会写入日常配置。
 
@@ -31,11 +31,22 @@ Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五�
 从 [Releases](https://github.com/tothink-tik/make-five-hours-great-again/releases) 下载文件名以 `-Windows.zip` 结尾的包并完整解压。GitHub 的「Source code」压缩包仅用于自行编译。
 
 1. 使用 Windows 10 / 11、.NET Framework 4.8 和官方 Codex CLI。尚未登录时先执行 codex login，选择 ChatGPT 账号。升级前请先退出旧版。
-2. 直接运行「让五小时再次伟大.exe」，或双击「让五小时再次伟大-一键安装.exe」安装插件并打开面板。两者共用本机数据。首次运行只查询额度。
+2. 直接运行「让五小时再次伟大.exe」。首次运行只查询额度。
 3. 在「额度续跑 → 选择与排序」勾选对话、选择优先级和续跑提示词，保存后再点击「开启自动续跑」。修改队列前请先关闭续跑。升级会保留旧版设置与去重记录，并停用过去没有限定对话范围的续跑。其他已开启模式保留。
 4. 只想试用时，点「离线演示」或运行 让五小时再次伟大.exe --demo。演示不发送网络请求。无五小时窗口的 Pro 用户可以体验演示、设置任务通知，也可以在普通用量可用时手动测速。
 
 更多用法见 [中文使用指南](docs/先看这里.txt) 和 [Agent 接入](docs/Agent%20接入.txt)。MCPB 适用于支持 Windows 本地二进制扩展的客户端。版本包未做代码签名，不附带 Codex、证书或登录数据。
+
+## 可选的 Codex 插件
+
+日常使用只需打开免安装版。需要在 Codex 中调用工具时，可按[官方本地插件说明](https://developers.openai.com/plugins/build/plugins)安装。请完整解压到固定目录，检查 market 下的清单，在解压目录依次运行以下命令。第一条成功后再执行第二条。重新打开 Codex，在新对话里试「查看五小时额度」。如果同名市场指向旧路径，先按照下文的卸载步骤移除旧插件和旧市场，保留本机设置。
+
+~~~powershell
+codex plugin marketplace add ./market
+codex plugin add codex-autopilot@autopilot-local
+~~~
+
+> 安全提示：卡巴斯基曾在本地测试构建中拦截旧式自解压安装器。原因尚未确认。本版不提供该安装器。请勿恢复隔离文件、添加排除项或运行旧安装器。遇到拦截时请停止使用相关文件并保留告警。
 
 ## 指定对话与优先级
 
@@ -49,7 +60,7 @@ Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五�
 
 ## 每日统计与 Token 速度
 
-1.4.1 的手动测速默认使用 GPT-6.2 Sol（gpt-6.2-sol）。打开「统计与测速」，可直接编辑「测速模型」，也可点「可用模型」从当前 CLI 读取列表。输入 6.2sol 可识别为默认 ID。gpt-6-sol 会作为独立的型号使用。点「默认」会填回原值，点「保存」记住选择，不发送模型请求。确认测速也会保存当前选择。改变选择会取消此前的待确认请求。
+1.4.2 的手动测速默认使用 GPT-6.2 Sol（gpt-6.2-sol）。打开「统计与测速」，可直接编辑「测速模型」，也可点「可用模型」从当前 CLI 读取列表。输入 6.2sol 可识别为默认 ID。gpt-6-sol 会作为独立的型号使用。点「默认」会填回原值，点「保存」记住选择，不发送模型请求。确认测速也会保存当前选择。改变选择会取消此前的待确认请求。
 
 「推理强度」默认为「跟随 Codex」，兼容旧版已有设置。GPT-6.2 Sol 提供 Low、Medium、High、XHigh、Max 和 Ultra。点击「可用模型」可按当前 CLI 的列表更新各模型的档位。若切换模型后不支持原档位，界面会提示并回到「跟随 Codex」。点「保存」同时保存模型与强度。点「默认」填入 GPT-6.2 Sol 和「跟随 Codex」。改变任意一项后都要重新确认测速。
 
@@ -78,7 +89,7 @@ Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五�
 - 普通 MCP 模式只公开 codex_quota 和 codex_interrupted_tasks。插件模式多一个 codex_open_autopilot，只能打开面板。工具均不接受参数，默认隐藏正文、标题、原始 ID、邮箱和路径。宿主可能将结果传给模型。插件未开放保存设置、选择对话、发信、读取机器人凭据等命令。
 - %LOCALAPPDATA%\CodexAutoPilot\state.json 保存设置、两类提示词原文、账号和对话的匹配摘要、优先级、日统计、近期记录和去重信息。Bot Token 及私聊 ID 使用 Windows DPAPI 的 CurrentUser 范围一起加密。请不要分享配置文件或将密钥放在提示词里。删除配置会失去本机去重记录。Codex 仍管理自己的历史和登录。
 - 已启用任一模式或手机通知时，关闭窗口会收至托盘。右键托盘可以停止全部自动操作和手机通知。退出、休眠或关机时停止检查。重开会加载保存的模式。程序没有安装服务、计划任务或开机启动项。
-- 卸载前先停用并退出。安装目录为 %LOCALAPPDATA%\CodexAutoPilot\market。MCPB 用户从宿主卸载。Codex 本地插件可运行以下命令。
+- 卸载前先停用并退出。本地市场位于解压目录的 market 文件夹。MCPB 用户从宿主卸载。Codex 本地插件可运行以下命令。
 
 ~~~powershell
 codex plugin remove codex-autopilot@autopilot-local
@@ -93,10 +104,10 @@ codex plugin marketplace remove autopilot-local
 .\build.ps1 -Test -Package
 ~~~
 
-- release/1.4.1 包含免安装版、安装器、桥接程序、MCPB、快速入门、两份中文说明、GPL 许可和 SHA256SUMS.txt。-Package 会在根目录生成 Windows 包和源码包。编译时间、程序集标识和归档时间可能使重新构建后的哈希不同。
+- release/1.4.2 包含免安装版、插件目录、桥接程序、MCPB、快速入门、两份中文说明、GPL 许可和 SHA256SUMS.txt。-Package 会在根目录生成 Windows 包和源码包。编译时间、程序集标识和归档时间可能使重新构建后的哈希不同。
 - -Test 使用离线模拟检查账号、额度、队列、轮次、去重、审批、迁移、统计、测速、Telegram、界面和 MCP 协议。不要将 build 目录加入 PATH 或在面板选择其中的模拟 codex.exe。测试截图可能包含本机路径，请勿分发 build 目录。
 - 可选的 .\build.ps1 -Smoke 会短暂打开离线演示，验证托盘、唤起、模拟续跑、队列、速度和历史后退出。运行前请关闭其他离线演示。
-- tests/InstallerTest.cs 和 tests/probe_plugin.py 可在隔离目录验证官方 CLI 安装、升级和工具发现。tests/synthetic_history.py 和 tests/HistoryTest.cs 使用合成历史只核对末轮和恢复条件。tests/CheckCli.cs 需登录，仅供手动核对真实接口，默认测试不会运行。
+- 可选的 python tests/marketplace.py 需要 Python 3.10+ 和官方 Codex CLI。它在隔离目录从 Windows 压缩包验证安装、重复安装、三个工具发现和卸载。tests/synthetic_history.py 和 tests/HistoryTest.cs 使用合成历史只核对末轮和恢复条件。tests/CheckCli.cs 需登录，仅供手动核对真实接口，默认测试不会运行。
 - 构建测试使用隔离账号数据和本地模拟的限额与模型响应，覆盖新旧设置、模型选择、强度匹配、拒绝、切换与结果标注。未让真实 Plus 账号耗尽五小时额度，未使用真实 Telegram 凭据测试手机送达，也未逐个验证第三方宿主。
 
 相关资料见 [Codex CLI](https://developers.openai.com/codex/cli/)、[Codex 插件](https://developers.openai.com/plugins/build/plugins) 和 [MCP Bundles](https://github.com/modelcontextprotocol/mcpb)。

@@ -14,9 +14,9 @@ Exit any other offline demo. From the extracted directory, run the following com
 .\让五小时再次伟大.exe --demo --lang=en
 ~~~
 
-预览不读写日常配置，也不发起真实请求。安装器和 MCP 工具说明采用系统语言。插件的注册标识、模型 ID 和 Windows 文件名保持不变。
+预览不读写日常配置，也不发起真实请求。MCP 工具说明采用系统语言。插件的注册标识、模型 ID 和 Windows 文件名保持不变。
 
-Preview mode leaves your normal profile untouched and sends no requests. The installer and MCP tool descriptions use the system language. Plugin identifiers, model IDs and Windows filenames stay fixed.
+Preview mode leaves your normal profile untouched and sends no requests. MCP tool descriptions use the system language. Plugin identifiers, model IDs and Windows filenames stay fixed.
 
 | Language | Code | Settings | Display language | Save settings |
 | --- | --- | --- | --- | --- |
@@ -25,5 +25,8 @@ Preview mode leaves your normal profile untouched and sends no requests. The ins
 | English | en | Settings | Display language | Save settings |
 | 日本語 | ja | 設定 | 表示言語 | 設定を保存 |
 | 한국어 | ko | 설정 | 표시 언어 | 설정 저장 |
+| Español (España) | es-ES | Ajustes | Idioma de la interfaz | Guardar ajustes |
+| Español (Latinoamérica) | es-419 | Configuración | Idioma de la interfaz | Guardar configuración |
+| Português (Brasil) | pt-BR | Configurações | Idioma da interface | Salvar configurações |
 
 [简体中文](../README.md) · [繁體中文](../README.zh-TW.md) · [English](../README.en.md)

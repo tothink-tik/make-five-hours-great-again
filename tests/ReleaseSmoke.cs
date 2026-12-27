@@ -25,7 +25,7 @@ internal static class ReleaseSmoke {
     }
     [STAThread]
     static int Main(string[] args) {
-        string exe=Path.GetFullPath(args.Length==0?@"release\1.4.1\让五小时再次伟大.exe":args[0]);
+        string exe=Path.GetFullPath(args.Length==0?@"release\1.4.2\让五小时再次伟大.exe":args[0]);
         var built=Assembly.LoadFrom(exe);
         string eventName=@"Local\CodexAutoPilot-"+WindowsIdentity.GetCurrent().User.Value+"-demo";
         EventWaitHandle existing;
@@ -53,6 +53,13 @@ internal static class ReleaseSmoke {
                             ((Button)window.FindName("History")).Content.ToString()=="履歴","live switch to Japanese");
                     Click("Settings");picker.SelectedValue="ko";Click("SaveConfig");
                     Require(((Button)window.FindName("Settings")).Content.ToString()=="설정","live switch to Korean");
+                    foreach(string code in built.GetManifestResourceNames().Where(n=>n.StartsWith("loc.")).Select(n=>n.Substring(4))
+                            .Except(new[]{"zh-CN","zh-TW","en","ja","ko"}).OrderBy(n=>n)){
+                        Click("Settings");picker.SelectedValue=code;Click("SaveConfig");
+                        Require(string.Equals(window.Language.IetfLanguageTag,code,StringComparison.OrdinalIgnoreCase)&&
+                            ((Button)window.FindName("Settings")).Content.ToString()==(string)window.Resources["loc.settings"],
+                            "live switch to "+code);
+                    }
                     Click("Settings");picker.SelectedValue="zh-CN";Click("SaveConfig");
                     Require(window.Title=="让五小时再次伟大","switch back without restarting");
                     Click("Minimize");

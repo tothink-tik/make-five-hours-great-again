@@ -51,7 +51,16 @@ namespace AutoPilot {
                 bool trad=parts.Contains("hant")||parts.Contains("cht")||
                     (!parts.Contains("hans")&&parts.Any(p=>p=="tw"||p=="hk"||p=="mo"));
                 id=Normalize(trad?"zh-TW":"zh-CN");
-            } else id=Normalize(lang);
+            } else if(lang=="es") {
+                // Spanish as used in Spain or Equatorial Guinea. The other regional
+                // presets supplied by Windows, including es-US, use Latin American Spanish.
+                var region=raw.Split('-').Skip(1).TakeWhile(p=>p.Length>1)
+                    .FirstOrDefault(p=>p.Length==2||p=="419");
+                id=Normalize(region==null||region=="es"||region=="gq"?"es-ES":"es-419");
+            } else if(lang=="pt")id=Normalize("pt-BR");
+            else if(lang=="tl")id=Normalize("fil");
+            else if(lang=="in")id=Normalize("id");
+            else id=Normalize(lang);
             return id==""?"en":id;
         }
         internal static void Use(string choice) {

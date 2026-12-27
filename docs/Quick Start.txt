@@ -10,7 +10,7 @@
 2. 按兩下「让五小时再次伟大.exe」啟動。按標題列的地球圖示，選擇「繁體中文」並儲存。先試「離線示範」可避免傳送實際請求。
 3. 選擇「額度續跑」和「選取與排序」，勾選可信任的對話，儲存優先順序與續跑提示詞後，才啟用自動續跑。請保持電腦連線且不要進入睡眠。
 4. 續跑會消耗實際額度，並可能執行命令或修改檔案。右鍵按一下系統匣圖示即可停止自動操作和手機通知。更新前先結束舊版。
-5. 需要 Codex 外掛程式才使用「让五小时再次伟大-一键安装.exe」。安裝程式使用 Windows 顯示語言。
+5. 如需 Codex 外掛程式，請參閱下方的本機市集指令。
 
 English
 
@@ -18,7 +18,14 @@ English
 2. Run 让五小时再次伟大.exe for the portable app. Select the globe in the title bar, choose English and save. To preview offline without signing in, run .\让五小时再次伟大.exe --demo --lang=en from PowerShell.
 3. Open Resume, choose Prioritize, select trusted chats and save their priorities and a shared prompt. Enable auto-resume only after checking the selection. Keep the app running and the computer awake.
 4. Auto-resume uses real quota and may execute commands or change project files. Right-click the tray icon to stop automatic actions and phone alerts. Exit the previous version before upgrading.
-5. Only use 让五小时再次伟大-一键安装.exe if you want the optional Codex plugin. The installer uses the Windows display language.
+5. Optional Codex plugin · 選用的 Codex 外掛程式 · 可选插件
+
+Extract to a permanent folder. Inspect market and run these commands from the extracted folder in order. Stop on error. Restart Codex and open a new chat.
+
+codex plugin marketplace add ./market
+codex plugin add codex-autopilot@autopilot-local
+
+If security software flags a file, keep it quarantined. Do not add exclusions or run old installers.
 
 日本語
 
@@ -27,6 +34,18 @@ ZIP をすべて展開し、让五小时再次伟大.exe を起動します。�
 한국어
 
 ZIP 전체를 압축 해제하고 让五小时再次伟大.exe를 실행하세요. 제목 표시줄에서 지구본을 누르고 한국어를 선택한 후 저장하세요. 오프라인 미리 보기는 PowerShell에서 .\让五小时再次伟大.exe --demo --lang=ko 를 실행합니다. 자동 재개 기능은 실제 사용량을 차감하고 파일을 수정할 수 있습니다. 신뢰할 수 있는 대화만 선택하세요.
+
+Español (España)
+
+Descomprime todo el ZIP y abre 让五小时再次伟大.exe. Pulsa el globo de la barra de título, elige «Español (España)» y guarda los ajustes. Para probar sin conexión, ejecuta .\让五小时再次伟大.exe --demo --lang=es-ES en PowerShell. La reanudación automática consume cuota y puede modificar archivos. Elige solo chats de confianza.
+
+Español (Latinoamérica)
+
+Extrae todo el ZIP y abre 让五小时再次伟大.exe. Haz clic en el globo de la barra de título, selecciona «Español (Latinoamérica)» y guarda la configuración. Para probar sin conexión, ejecuta .\让五小时再次伟大.exe --demo --lang=es-419 en PowerShell. Retomar tareas usa cuota y puede modificar archivos. Selecciona solo chats de confianza.
+
+Português (Brasil)
+
+Extraia todo o ZIP e abra 让五小时再次伟大.exe. Clique no globo na barra de título, escolha Português (Brasil) e salve. Para testar offline, execute .\让五小时再次伟大.exe --demo --lang=pt-BR no PowerShell. A retomada automática consome cota e pode modificar arquivos. Escolha apenas chats confiáveis.
 
 This is independent community software. The Windows binaries are unsigned.
 https://github.com/tothink-tik/make-five-hours-great-again

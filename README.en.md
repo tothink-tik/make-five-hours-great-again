@@ -12,20 +12,31 @@ The screenshots use synthetic data, including a bilingual user prompt.
 
 ## Display language
 
-简体中文 · 繁體中文 · English · 日本語 · 한국어
+简体中文 · 繁體中文 · English · 日本語 · 한국어 · Español (España) · Español (Latinoamérica) · Português (Brasil)
 
-Select the globe in the title bar or go to **Settings → Display language**. Select a [supported language](docs/Languages.md) and save. The interface updates immediately. The system default follows the Windows display language, falling back to English. Language packs work offline. Changing the display language preserves saved prompts, chat content and past activity entries. The installer and MCP tool descriptions use the Windows language.
+Select the globe in the title bar or go to **Settings → Display language**. Select a [supported language](docs/Languages.md) and save. The interface updates immediately. The system default follows the Windows display language, falling back to English. Language packs work offline. Changing the display language preserves saved prompts, chat content and past activity entries. MCP tool descriptions use the Windows language.
 
 Run `.\让五小时再次伟大.exe --demo --lang=en` from the extracted folder to try English without signing in. Changes in the demo are temporary.
 
 ## Get started
 
 1. On Windows 10 or 11, use .NET Framework 4.8 and the [official Codex CLI](https://developers.openai.com/codex/cli/). Run `codex login` and sign in with ChatGPT.
-2. Download the **-Windows.zip** asset from [Releases](https://github.com/tothink-tik/make-five-hours-great-again/releases), extract the entire archive and run `让五小时再次伟大.exe`. The file ending in `-一键安装.exe` installs the optional Codex plugin. Compatible clients can import the MCPB bundle. Binaries are unsigned.
+2. Download the **-Windows.zip** asset from [Releases](https://github.com/tothink-tik/make-five-hours-great-again/releases), extract the entire archive and run `让五小时再次伟大.exe`. Compatible clients can import the MCPB bundle. Binaries are unsigned.
 3. Try `.\让五小时再次伟大.exe --demo` for an offline simulation. A fresh installation only checks usage. To enable recovery, choose the conversations you trust, set priorities and a shared prompt, save the queue, then explicitly enable recovery.
 4. Keep the tray app running. Sleep, shutdown and quitting pause checks. The tray menu can stop automatic actions and phone notifications.
 
 **Resuming a turn uses real quota and can run commands or modify files in the original project.** Only select trusted projects. A completed turn does not certify that the task is finished. Review results before relying on them.
+
+## Optional Codex plugin
+
+The portable app works on its own. To use tools inside Codex, extract everything to a permanent folder and inspect the manifests in market. Follow the [local marketplace guide](https://developers.openai.com/plugins/build/plugins). In that folder run the commands below in order, stopping on error. Then restart Codex and use a new chat. If the marketplace points to an older path, remove the old plugin and marketplace first as described below. Keep your settings.
+
+~~~powershell
+codex plugin marketplace add ./market
+codex plugin add codex-autopilot@autopilot-local
+~~~
+
+> Kaspersky flagged the former self-extracting installer in a local test build. The cause remains unconfirmed. Current packages omit the installer. Leave quarantined files alone and keep protection enabled. Avoid running the old installer.
 
 ## How it works
 
