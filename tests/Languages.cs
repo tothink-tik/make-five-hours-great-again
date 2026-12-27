@@ -58,6 +58,8 @@ internal partial class Tests {
         }),"Windows regional display languages map to their supported base language");
         Assert(L.Resolve("","in-ID")=="id"&&L.Resolve("","id-ID")=="id"&&L.Resolve("","ms-BN")=="ms"&&
             L.Resolve("ms","id-ID")=="ms"&&L.Resolve("","tr-TR")=="tr","Indonesian alias, Malay and Turkish");
+        Assert(L.Resolve("","tl-PH")=="fil"&&L.Resolve("","fil-PH")=="fil"&&L.Resolve("","vi-VN")=="vi",
+            "Filipino, Tagalog and Vietnamese regional identifiers");
         var old=new Options{Language="..\\state.json",Message="🧪 Do not change  ",ResumePrompt="請保留我的指示\nOK"};
         old.LoadProfile();
         Assert(old.Language==""&&old.Message.EndsWith("  ")&&old.ResumePrompt.Contains("\n"),"invalid locale does not discard profile");

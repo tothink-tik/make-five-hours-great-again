@@ -103,5 +103,13 @@ Bahasa Melayu
 
 Ekstrak keseluruhan ZIP dan buka 让五小时再次伟大.exe. Klik ikon glob pada bar tajuk, pilih Bahasa Melayu dan simpan. Untuk demo luar talian, jalankan .\让五小时再次伟大.exe --demo --lang=ms dalam PowerShell. Sambungan automatik menggunakan kuota dan boleh mengubah fail. Pilih sembang yang dipercayai sahaja.
 
+Tiếng Việt
+
+Giải nén toàn bộ tệp ZIP rồi mở 让五小时再次伟大.exe. Bấm biểu tượng quả địa cầu trên thanh tiêu đề, chọn Tiếng Việt và lưu. Để dùng thử ngoại tuyến, chạy .\让五小时再次伟大.exe --demo --lang=vi trong PowerShell. Tự tiếp tục sẽ tiêu hao hạn mức và có thể sửa tệp. Chỉ chọn cuộc trò chuyện đáng tin cậy.
+
+Filipino
+
+I-extract ang buong ZIP at buksan ang 让五小时再次伟大.exe. I-click ang globo sa itaas, piliin ang Filipino at i-save. Sa PowerShell, patakbuhin ang .\让五小时再次伟大.exe --demo --lang=fil para sa offline na demo. Gumagamit ng quota at maaaring magbago ng mga file ang awtomatikong pagtuloy. Piliin lang ang mga chat na pinagkakatiwalaan mo.
+
 This is independent community software. The Windows binaries are unsigned.
 https://github.com/tothink-tik/make-five-hours-great-again
