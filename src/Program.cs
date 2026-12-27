@@ -6,16 +6,16 @@ using System.Threading;
 using System.Windows;
 using System.Windows.Threading;
 [assembly: AssemblyTitle(AutoPilot.Brand.Name)]
-[assembly: AssemblyDescription("Codex 五小时额度监测与自动续跑 · 非官方本地工具")]
+[assembly: AssemblyDescription("Monitor Codex usage and resume selected conversations on Windows. Independent community software.")]
 
 namespace AutoPilot {
     static class Program {
         [STAThread]
         public static int Main(string[] args) {
             bool demo=Array.Exists(args,a=>a=="--demo");
-            L.Use("");  // System language for startup errors and brand-new profiles.
+            L.Use(L.DefaultLanguage);  // Saved profiles can still opt into the Windows display language.
             if(demo)foreach(string arg in args)if(arg.StartsWith("--lang=",StringComparison.OrdinalIgnoreCase))
-                L.Use(arg.Substring(7));
+                L.Use(L.Normalize(arg.Substring(7))==""?L.DefaultLanguage:arg.Substring(7));
             string ident=WindowsIdentity.GetCurrent().User.Value;
             string key=@"Local\CodexAutoPilot-"+ident+(demo?"-demo":"");
             try {

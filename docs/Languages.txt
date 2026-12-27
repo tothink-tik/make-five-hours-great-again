@@ -1,0 +1,134 @@
+Make Five Hours Great Again  |  Display languages
+
+English
+
+The app starts in English on new profiles. Choose the globe in the title bar, pick a language and save.
+Select System default to follow Windows. Changing languages keeps your existing prompts and chats.
+To try English offline, open PowerShell in the extracted folder and run
+
+  .\MakeFiveHoursGreatAgain.exe --demo --lang=en
+
+See Quick Start.txt for live use and Plugin Guide.txt for the optional Codex plugin.
+
+简体中文
+
+完整解压后双击「MakeFiveHoursGreatAgain.exe」。点击标题栏的地球图标，选好语言后保存。首次使用建议在解压目录打开 PowerShell，运行 .\MakeFiveHoursGreatAgain.exe --demo --lang=zh-CN 体验离线演示。自动续跑会消耗真实额度，也可能修改项目文件。只勾选信任的对话。中文说明见 GitHub 仓库中的 README.zh-CN.md。
+
+繁體中文
+
+1. 在 Windows 10 或 11 上解壓縮所有檔案。請先安裝官方 Codex CLI，執行 codex login，以 ChatGPT 登入。執行程式需要 .NET Framework 4.8。
+2. 按兩下「MakeFiveHoursGreatAgain.exe」啟動。按標題列的地球圖示，選擇「繁體中文」並儲存。在解壓縮後的資料夾中開啟 PowerShell，執行 .\MakeFiveHoursGreatAgain.exe --demo --lang=zh-TW 可預覽離線示範，不會傳送實際請求。
+3. 選擇「額度續跑」和「選取與排序」，勾選可信任的對話，儲存優先順序與續跑提示詞後，才啟用自動續跑。請保持電腦連線且不要進入睡眠。
+4. 續跑會消耗實際額度，並可能執行命令或修改檔案。右鍵按一下系統匣圖示即可停止自動操作和手機通知。更新前先結束舊版。
+5. 如需 Codex 外掛程式，請參閱Plugin Guide.txt 中的本機市集指令。
+
+日本語
+
+ZIP をすべて展開し、MakeFiveHoursGreatAgain.exe を起動します。タイトルバーの地球アイコンから「日本語」を選択して保存します。オフラインで試す場合は PowerShell で .\MakeFiveHoursGreatAgain.exe --demo --lang=ja を実行します。自動再開は実際の利用枠を消費し、ファイルを変更する場合があります。信頼するチャットだけを選択してください。
+
+한국어
+
+ZIP 전체를 압축 해제하고 MakeFiveHoursGreatAgain.exe를 실행하세요. 제목 표시줄에서 지구본을 누르고 한국어를 선택한 후 저장하세요. 오프라인 미리 보기는 PowerShell에서 .\MakeFiveHoursGreatAgain.exe --demo --lang=ko 를 실행합니다. 자동 재개 기능은 실제 사용량을 차감하고 파일을 수정할 수 있습니다. 신뢰할 수 있는 대화만 선택하세요.
+
+Español (España)
+
+Descomprime todo el ZIP y abre MakeFiveHoursGreatAgain.exe. Pulsa el globo de la barra de título, elige «Español (España)» y guarda los ajustes. Para probar sin conexión, ejecuta .\MakeFiveHoursGreatAgain.exe --demo --lang=es-ES en PowerShell. La reanudación automática consume cuota y puede modificar archivos. Elige solo chats de confianza.
+
+Español (Latinoamérica)
+
+Extrae todo el ZIP y abre MakeFiveHoursGreatAgain.exe. Haz clic en el globo de la barra de título, selecciona «Español (Latinoamérica)» y guarda la configuración. Para probar sin conexión, ejecuta .\MakeFiveHoursGreatAgain.exe --demo --lang=es-419 en PowerShell. Retomar tareas usa cuota y puede modificar archivos. Selecciona solo chats de confianza.
+
+Português (Brasil)
+
+Extraia todo o ZIP e abra MakeFiveHoursGreatAgain.exe. Clique no globo na barra de título, escolha Português (Brasil) e salve. Para testar offline, execute .\MakeFiveHoursGreatAgain.exe --demo --lang=pt-BR no PowerShell. A retomada automática consome cota e pode modificar arquivos. Escolha apenas chats confiáveis.
+
+Français
+
+Décompressez toute l’archive et ouvrez MakeFiveHoursGreatAgain.exe. Cliquez sur le globe dans la barre de titre, choisissez Français et enregistrez. Pour essayer hors ligne, lancez .\MakeFiveHoursGreatAgain.exe --demo --lang=fr dans PowerShell. La reprise automatique consomme du quota et peut modifier des fichiers. Ne sélectionnez que des discussions de confiance.
+
+Deutsch
+
+ZIP vollständig entpacken und MakeFiveHoursGreatAgain.exe öffnen. In der Titelleiste auf die Weltkugel klicken, Deutsch wählen und speichern. Für eine Offline-Demo .\MakeFiveHoursGreatAgain.exe --demo --lang=de in PowerShell ausführen. Das automatische Fortsetzen nutzt Kontingent und kann Dateien ändern. Nur vertrauenswürdige Chats auswählen.
+
+Italiano
+
+Estrai tutto il file ZIP e apri MakeFiveHoursGreatAgain.exe. Fai clic sul globo nella barra del titolo, scegli Italiano e salva. Per una prova offline, esegui .\MakeFiveHoursGreatAgain.exe --demo --lang=it in PowerShell. La ripresa automatica consuma quota e può modificare file. Scegli solo chat affidabili.
+
+Nederlands
+
+Pak het hele ZIP-bestand uit en open MakeFiveHoursGreatAgain.exe. Klik op de wereldbol in de titelbalk, kies Nederlands en sla op. Probeer .\MakeFiveHoursGreatAgain.exe --demo --lang=nl in PowerShell voor een offline demo. Automatisch hervatten kost tegoed en kan bestanden wijzigen. Kies alleen vertrouwde chats.
+
+Русский
+
+Распакуйте весь архив и откройте MakeFiveHoursGreatAgain.exe. Нажмите значок глобуса в заголовке, выберите «Русский» и сохраните настройки. Для демо без сети выполните .\MakeFiveHoursGreatAgain.exe --demo --lang=ru в PowerShell. Автопродолжение расходует лимит и может изменять файлы. Выбирайте только доверенные чаты.
+
+Українська
+
+Розпакуйте архів і відкрийте MakeFiveHoursGreatAgain.exe. Натисніть глобус у заголовку, виберіть «Українська» та збережіть налаштування. Для демо без мережі виконайте .\MakeFiveHoursGreatAgain.exe --demo --lang=uk у PowerShell. Автовідновлення витрачає квоту й може змінювати файли. Вибирайте лише довірені чати.
+
+Polski
+
+Rozpakuj całe archiwum i otwórz MakeFiveHoursGreatAgain.exe. Kliknij globus na pasku tytułu, wybierz Polski i zapisz. Aby uruchomić demo offline, wpisz .\MakeFiveHoursGreatAgain.exe --demo --lang=pl w PowerShell. Wznawianie zużywa limit i może zmieniać pliki. Wybieraj tylko zaufane czaty.
+
+Čeština
+
+Rozbalte celý archiv a otevřete MakeFiveHoursGreatAgain.exe. Klikněte na glóbus v záhlaví, vyberte Čeština a uložte. Pro ukázku offline spusťte v PowerShellu .\MakeFiveHoursGreatAgain.exe --demo --lang=cs. Automatické pokračování čerpá limit a může měnit soubory. Vyberte jen důvěryhodné chaty.
+
+Română
+
+Extrage toată arhiva și deschide MakeFiveHoursGreatAgain.exe. Apasă globul din bara de titlu, alege Română și salvează. Pentru o probă offline rulează .\MakeFiveHoursGreatAgain.exe --demo --lang=ro în PowerShell. Reluarea automată consumă cotă și poate schimba fișiere. Alege doar conversații de încredere.
+
+Svenska
+
+Packa upp hela ZIP-filen och öppna MakeFiveHoursGreatAgain.exe. Klicka på jordgloben i namnlisten, välj Svenska och spara. För en demo offline kör du .\MakeFiveHoursGreatAgain.exe --demo --lang=sv i PowerShell. Automatisk fortsättning använder kvot och kan ändra filer. Välj bara chattar du litar på.
+
+Suomi
+
+Pura koko ZIP-arkisto ja avaa MakeFiveHoursGreatAgain.exe. Napsauta otsikkorivin maapalloa, valitse Suomi ja tallenna. Kokeile esittelyä ilman verkkoyhteyttä komennolla .\MakeFiveHoursGreatAgain.exe --demo --lang=fi PowerShellissä. Automaattinen jatko käyttää kiintiötä ja voi muuttaa tiedostoja. Valitse vain luotettavia keskusteluja.
+
+Türkçe
+
+ZIP dosyasının tamamını çıkarıp MakeFiveHoursGreatAgain.exe dosyasını açın. Başlık çubuğundaki küreye tıklayın, Türkçe’yi seçip kaydedin. Çevrimdışı denemek için PowerShell’de .\MakeFiveHoursGreatAgain.exe --demo --lang=tr çalıştırın. Otomatik sürdürme kota kullanır ve dosyaları değiştirebilir. Yalnızca güvendiğiniz sohbetleri seçin.
+
+Bahasa Indonesia
+
+Ekstrak seluruh ZIP dan buka MakeFiveHoursGreatAgain.exe. Klik ikon bola dunia di bilah judul, pilih Bahasa Indonesia dan simpan. Untuk demo luring, jalankan .\MakeFiveHoursGreatAgain.exe --demo --lang=id di PowerShell. Melanjutkan otomatis memakai kuota dan bisa mengubah berkas. Pilih hanya percakapan tepercaya.
+
+Bahasa Melayu
+
+Ekstrak keseluruhan ZIP dan buka MakeFiveHoursGreatAgain.exe. Klik ikon glob pada bar tajuk, pilih Bahasa Melayu dan simpan. Untuk demo luar talian, jalankan .\MakeFiveHoursGreatAgain.exe --demo --lang=ms dalam PowerShell. Sambungan automatik menggunakan kuota dan boleh mengubah fail. Pilih sembang yang dipercayai sahaja.
+
+Tiếng Việt
+
+Giải nén toàn bộ tệp ZIP rồi mở MakeFiveHoursGreatAgain.exe. Bấm biểu tượng quả địa cầu trên thanh tiêu đề, chọn Tiếng Việt và lưu. Để dùng thử ngoại tuyến, chạy .\MakeFiveHoursGreatAgain.exe --demo --lang=vi trong PowerShell. Tự tiếp tục sẽ tiêu hao hạn mức và có thể sửa tệp. Chỉ chọn cuộc trò chuyện đáng tin cậy.
+
+Filipino
+
+I-extract ang buong ZIP at buksan ang MakeFiveHoursGreatAgain.exe. I-click ang globo sa itaas, piliin ang Filipino at i-save. Sa PowerShell, patakbuhin ang .\MakeFiveHoursGreatAgain.exe --demo --lang=fil para sa offline na demo. Gumagamit ng quota at maaaring magbago ng mga file ang awtomatikong pagtuloy. Piliin lang ang mga chat na pinagkakatiwalaan mo.
+
+ไทย
+
+แตกไฟล์ ZIP ทั้งหมด แล้วเปิด MakeFiveHoursGreatAgain.exe คลิกไอคอนลูกโลกบนแถบชื่อเรื่อง เลือก ไทย แล้วบันทึก หากต้องการทดลองแบบออฟไลน์ ให้เรียกใช้ .\MakeFiveHoursGreatAgain.exe --demo --lang=th ใน PowerShell การทำต่ออัตโนมัติจะใช้โควตาและอาจแก้ไขไฟล์ เลือกเฉพาะแชตที่เชื่อถือได้
+
+हिन्दी
+
+पूरी ZIP फ़ाइल निकालें और MakeFiveHoursGreatAgain.exe खोलें। शीर्षक पट्टी में ग्लोब पर क्लिक करके हिन्दी चुनें और सहेजें। ऑफ़लाइन डेमो के लिए PowerShell में .\MakeFiveHoursGreatAgain.exe --demo --lang=hi चलाएँ। अपने आप फिर शुरू करने पर कोटा खर्च होगा और फ़ाइलें बदल सकती हैं। केवल भरोसेमंद चैट चुनें।
+
+বাংলা
+
+পুরো ZIP ফাইলটি আনজিপ করে MakeFiveHoursGreatAgain.exe খুলুন। শিরোনাম বারের গ্লোব আইকনে ক্লিক করে বাংলা বাছুন ও সংরক্ষণ করুন। অফলাইন ডেমোর জন্য PowerShell-এ .\MakeFiveHoursGreatAgain.exe --demo --lang=bn চালান। স্বয়ংক্রিয় পুনরারম্ভে কোটা খরচ হবে এবং ফাইল বদলাতে পারে। শুধু বিশ্বস্ত চ্যাট বাছুন।
+
+සිංහල
+
+ZIP ගොනුවේ සියල්ල උපුටාගෙන MakeFiveHoursGreatAgain.exe විවෘත කරන්න. මාතෘකා තීරුවේ ලෝක ගෝලය ක්ලික් කර සිංහල තෝරා සුරකින්න. නොබැඳි ආදර්ශයට PowerShell තුළ .\MakeFiveHoursGreatAgain.exe --demo --lang=si ධාවනය කරන්න. ස්වයංක්‍රීය යළි ඇරඹීමෙන් කෝටාව වැය වන අතර ගොනු වෙනස් විය හැක. විශ්වාසවන්ත කතාබහ පමණක් තෝරන්න.
+
+Қазақша
+
+ZIP архивін толық шығарып, MakeFiveHoursGreatAgain.exe файлын ашыңыз. Тақырып жолағындағы глобусты басып, Қазақша тілін таңдап, сақтаңыз. Офлайн демоны көру үшін PowerShell ішінде .\MakeFiveHoursGreatAgain.exe --demo --lang=kk пәрменін орындаңыз. Автоматты жалғастыру лимит жұмсайды әрі файлдарды өзгертуі мүмкін. Тек сенімді чаттарды таңдаңыз.
+
+O‘zbekcha
+
+ZIP arxivini to‘liq chiqaring va MakeFiveHoursGreatAgain.exe faylini oching. Sarlavha satrida globus belgisini bosib, O‘zbekcha tilini tanlang va saqlang. Oflayn demo uchun PowerShell da .\MakeFiveHoursGreatAgain.exe --demo --lang=uz buyrug‘ini bajaring. Avtomatik davom ettirish limit sarflaydi va fayllarni o‘zgartirishi mumkin. Faqat ishonchli chatlarni tanlang.
+
+This is independent community software. The Windows binaries are unsigned.
+https://github.com/tothink-tik/make-five-hours-great-again

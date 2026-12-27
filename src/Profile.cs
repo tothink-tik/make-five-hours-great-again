@@ -41,7 +41,8 @@ namespace AutoPilot {
         public string PickOwner="";
         public List<Pick> Picks=new List<Pick>();
         public string ResumePrompt=L.T("continuePrompt");
-        public string Language="";
+        // Empty is a saved opt-in to the system language. New profiles use the initial English selection.
+        public string Language=L.Preference;
         public string SpeedModel=SpeedModels.Default,SpeedEffort="";
         public List<Daily> Days=new List<Daily>();
         public bool PhoneEnabled;

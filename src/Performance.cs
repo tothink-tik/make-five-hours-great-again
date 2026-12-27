@@ -76,7 +76,7 @@ namespace AutoPilot {
         }
     }
     internal sealed partial class Controller {
-        internal const string SpeedPrompt="请按顺序输出 001 到 120 的全部数字，以空格分隔，不添加其他文字。";
+        internal const string SpeedPrompt="List 001 through 120 as three-digit numbers separated by spaces. Nothing else.";
         internal bool Testing;
         internal string SpeedNote="";
         internal static bool TestAllowed(Quota q){

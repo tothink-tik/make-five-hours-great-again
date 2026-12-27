@@ -24,12 +24,15 @@ internal partial class Tests {
     }
     sealed class NewFixture:ISession,IRecovery,IBenchmark,IMeasured {
         internal long At=T;
+        internal Quota Preview;
         internal int Reads,Sends,Prepares,Resumes;
         internal bool Block,Switch,Missing,Pro;
         internal readonly List<Candidate> Choices=new List<Candidate>();
         public TurnSpeed Result {get;private set;}
         public Quota Read(){
-            var q=Q(At);Reads++;q.Five.Used=62;
+            Reads++;
+            if(Preview!=null)return Preview;
+            var q=Q(At);q.Five.Used=62;
             if(Pro){q.Plan="pro";q.Five=null;}
             if(Block&&Reads>=2)q.Allowed=false;
             if(Switch&&Reads>=2)q.User=Json.Fingerprint("other");

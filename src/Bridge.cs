@@ -7,7 +7,7 @@ using System.Web.Script.Serialization;
 using System.Collections.Generic;
 using D=System.Collections.Generic.Dictionary<string,object>;
 
-[assembly: System.Reflection.AssemblyTitle(AutoPilot.Brand.Name + " · Agent 接口")]
+[assembly: System.Reflection.AssemblyTitle(AutoPilot.Brand.Name + " - MCP Bridge")]
 
 namespace AutoPilot {
     // Read-only stdio adapter. Never runs a user-provided command or accepts an executable path from a tool call.
@@ -113,6 +113,7 @@ namespace AutoPilot {
             }
         }
         public static int Main(string[] args) {
+            L.Use(L.DefaultLanguage); // Keep the plugin interface in English, independent of the desktop locale.
             Console.InputEncoding=new UTF8Encoding(false);Console.OutputEncoding=new UTF8Encoding(false);
             if(args.Length==0&&!Console.IsInputRedirected) {
                 Console.WriteLine(L.F("bridgeRun",Brand.Panel));

@@ -33,6 +33,77 @@ internal partial class Tests {
         for(int i=0;i<System.Windows.Media.VisualTreeHelper.GetChildrenCount(element);i++)
             InspectLabels(System.Windows.Media.VisualTreeHelper.GetChild(element,i),root,labels,page);
     }
+    static void EnglishDefaults(){
+        var thread=System.Threading.Thread.CurrentThread;
+        var previous=thread.CurrentUICulture;
+        try {
+            thread.CurrentUICulture=new System.Globalization.CultureInfo("zh-CN");
+            Assert(L.Code=="en"&&L.Preference=="en"&&L.Languages.First().Key=="en"&&L.Name==Brand.Name,
+                "fresh desktop and plugin default to English on a non-English OS");
+            Assert(Brand.Panel=="MakeFiveHoursGreatAgain.exe"&&Brand.DataFolder=="CodexAutoPilot"&&
+                Brand.Name=="Make Five Hours Great Again","stable data directory and English Windows identity");
+            Assert(Options.ValidMessage(Controller.SpeedPrompt)&&!Regex.IsMatch(Controller.SpeedPrompt,@"[\u4e00-\u9fff]")&&Controller.SpeedPrompt.Contains("001")&&
+                Controller.SpeedPrompt.Contains("120"),"English speed prompt keeps the benchmark range");
+            var store=new Store(Path.Combine(output,"first-start-"+Guid.NewGuid().ToString("N")));
+            var fresh=store.Load();
+            Assert(fresh.Language=="en"&&fresh.ResumePrompt=="Continue"&&fresh.Message=="Reply with OK only."&&
+                !fresh.Monitoring&&!File.Exists(store.FileName),"new profile uses English without arming or writing anything");
+            fresh.Language="";fresh.ResumePrompt="继续检查测试";fresh.Message="只回复 OK。";store.Save(fresh);
+            var previousSystem=store.Load();
+            L.Use(previousSystem.Language);
+            Assert(previousSystem.Language==""&&L.Code=="zh-CN"&&previousSystem.Message==fresh.Message&&
+                previousSystem.ResumePrompt==fresh.ResumePrompt,"upgrades keep explicit system language and custom prompts");
+            previousSystem.Language="de";store.Save(previousSystem);
+            L.Use(L.DefaultLanguage);
+            var previousManual=store.Load();
+            L.Use(previousManual.Language);
+            Assert(L.Code=="de"&&previousManual.ResumePrompt==fresh.ResumePrompt&&previousManual.Message==fresh.Message,
+                "upgrades keep explicit language and existing prompts");
+        } finally {thread.CurrentUICulture=previous;L.Use(L.DefaultLanguage);}
+    }
+    // Generate the English README images from the real UI using only synthetic local data.
+    static void EnglishScreenshots(){
+        L.Use("en");
+        try{
+            long now=Clock.Now;
+            var f=new NewFixture{At=now};
+            var data=f.Read();data.Five.End=now+8273;data.Five.Used=32;data.Week.Used=19;f.Preview=data;
+            var titles=new[]{"Fix CSV export and run the tests","Improve the mobile navigation","Review API documentation","Check search performance"};
+            for(int i=0;i<titles.Length;i++)
+                f.Choices.Add(new Candidate{Id="sample-"+i,Title=titles[i],Updated=now-570*(i+1),Turn="step-"+i,Finished=now-570*(i+1),
+                    Status=i==0?"failed":i==1?"inProgress":i==2?"completed":"interrupted",Code=i==0?"usageLimitExceeded":""});
+            var s=new Options{SpeedEffort="high"};
+            s.Select(data.User,new System.Collections.Generic.List<Pick>{
+                Pick.For(data.User,"sample-0",3,now),Pick.For(data.User,"sample-1",2,now)},L.T("examplePrompt"));
+            var windows=new[]{2,3,1,2,4,1,2};
+            for(int i=0;i<windows.Length;i++){
+                long t=now-86400*i;
+                var day=new Daily{Owner=data.User,Date=Daily.Stamp(t),HasWindow=true};
+                for(int j=0;j<windows[i];j++)day.Ends.Add((i==0?data.Five.End:t)-18000*j);
+                s.Days.Add(day);
+                s.Finish(data.User,"续跑",new TurnSpeed{Output=192+i*19,Ms=4800+i*283},t);
+                if(i==1||i==4)s.Finish(data.User,"打卡",null,t);
+                if(i==3||i==6)s.Finish(data.User,"测速",new TurnSpeed{Output=240,Ms=6280,Model=SpeedModels.Default,Effort="high"},t);
+            }
+            var c=new Controller(s,v=>{},t=>f){Now=()=>now,Latest=data};
+            var d=new Dashboard(c,false);d.Win.Width=660;d.Win.Height=798;
+            c.View=Engine.Decide(s,data,now);c.Changed();
+            Assert(d.Btn("Settings").Content.ToString()=="Settings"&&d.Txt("CounterLabel").Text==L.T("countdown")&&
+                d.Txt("FiveLeft").Text=="68%"&&d.Txt("RecentSpeed").Text=="40.0 tok/s"&&!s.Monitoring,"English panel uses sample balances and saved speed");
+            Capture(d,"en-home");
+            WaitFor(d.OpenQueue());
+            Assert(d.Txt("PickTotal").Text=="Selected 2 / 20"&&d.Custom.Text==L.T("examplePrompt")&&!d.Custom.IsReadOnly,
+                "English priority editor with two synthetic selections");
+            Capture(d,"en-queue");d.CloseSheet();
+            d.OpenStats();
+            Assert(d.El<StackPanel>("DayRows").Children.Count==8&&f.Prepares+f.Resumes+f.Sends==0,
+                "English weekly statistics use synthetic data without requests");
+            Assert(d.Txt("TodayCycles").Text=="2"&&d.Txt("PeriodTitle").Text.EndsWith("15 windows")&&
+                L.WindowSummary(1)=="1 window"&&d.Txt("LastRead").Text.StartsWith("Last check"),
+                "same observed window across English dashboard, queue refresh and weekly total");
+            Capture(d,"en-stats");d.CloseSheet();
+        }finally{L.Use("zh-CN");}
+    }
     static void Localization(){
         var ids=L.Languages.Select(a=>a.Key).ToArray();
         var embedded=typeof(L).Assembly.GetManifestResourceNames().Where(k=>k.StartsWith("loc.")).Select(k=>k.Substring(4));
@@ -74,13 +145,13 @@ internal partial class Tests {
         var fixture=new NewFixture {At=Clock.Now};
         var user=fixture.Read().User;
         var store=new Store(Path.Combine(output,"i18n-"+Guid.NewGuid().ToString("N")));
-        var state=new Options {Language="zh-CN",Message="Keep this / 不变  ",ResumePrompt="Continue · 執行測試",SpeedEffort="high"};
+        var state=new Options {Language="zh-CN",Message="Keep this / 不变  ",ResumePrompt="Continue and run the tests",SpeedEffort="high"};
         var c=new Controller(state,s=>store.Save(s),t=>fixture){Now=()=>fixture.At,Latest=fixture.Read()};
         var d=new Dashboard(c,false);d.Win.Width=660;d.Win.Height=798;
         state.Select(user,new System.Collections.Generic.List<Pick>{Pick.For(user,"fake-a",3,fixture.At)},state.ResumePrompt);
         state.Observe(c.Latest,fixture.At);
         state.Finish(user,"续跑",new TurnSpeed{Output=192,Ms=4800},fixture.At);
-        c.View=Engine.Decide(state,c.Latest,fixture.At);
+        c.View=Engine.Decide(state,c.Latest,fixture.At);c.Changed();
         var canonical=L.Read("en");
         int reads=fixture.Reads;
         foreach(var choice in L.Languages){
@@ -99,7 +170,7 @@ internal partial class Tests {
             d.LanguagePicker.SelectedValue=code;
             d.Btn("SaveConfig").RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var saved=store.Load();
-            Assert(L.Code==code&&saved.Language==code&&saved.SpeedEffort=="high"&&saved.ResumePrompt=="Continue · 執行測試"&&
+            Assert(L.Code==code&&saved.Language==code&&saved.SpeedEffort=="high"&&saved.ResumePrompt=="Continue and run the tests"&&
                 saved.Message==state.Message&&saved.Message=="Keep this / 不变  "&&saved.Picks[0].Rank==3&&saved.Days[0].Resumes==1&&
                 !d.SheetVisible()&&d.Btn("Settings").Content.ToString()==messages["settings"]&&
                 d.Btn("Toggle").Content.ToString()==messages["startResume"]&&

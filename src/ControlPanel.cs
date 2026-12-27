@@ -336,7 +336,7 @@ namespace AutoPilot {
                 bar.Children.Add(new Border{Background=Paint("#DEEBE8"),CornerRadius=new CornerRadius(3)});
                 bar.Children.Add(new Border{Background=Paint("#16A68F"),CornerRadius=new CornerRadius(3),
                     Width=31.0*Math.Min(5,day.Ends.Count)/5,HorizontalAlignment=HorizontalAlignment.Left});
-                bar.ToolTip=L.F("windowsCount",day.Ends.Count);
+                bar.ToolTip=L.WindowSummary(day.Ends.Count);
             }
             row.Children.Add(bar);
             row.Children.Add(StatText(heading?L.T("windows"):day==null||!day.HasWindow?"—":day.Ends.Count.ToString(),69,heading,today));
@@ -368,7 +368,7 @@ namespace AutoPilot {
                 DayRow(today?L.T("today"):date.ToString("MM-dd"),entry,today);
             }
             Txt("PeriodTitle").Text=(weekBack==0?L.T("sevenDays"):day.AddDays(1-count).ToString("MM-dd")+" – "+day.ToString("MM-dd"))+
-                (seen?"　·　"+L.F("windowsCount",windows):"　·　"+L.T("noneObserved"));
+                "　·　"+(seen?L.WindowSummary(windows):L.T("noneObserved"));
             Btn("StatsEarlier").IsEnabled=weekBack<4;Btn("StatsLater").IsEnabled=weekBack>0;
             PaintSpeed();
         }

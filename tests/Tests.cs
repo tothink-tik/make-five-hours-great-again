@@ -411,14 +411,14 @@ internal partial class Tests {
         Assert(!d.Btn("Toggle").IsEnabled,"disconnected UI cannot start");
         d.Win.Width=550;d.Win.Height=620;d.BeginDemo();Capture(d,"small",1.5);
         FeaturesUI();
+        EnglishScreenshots();
         Localization();
         app.Shutdown();
     }
     [STAThread]
     static int Main(){
-        L.Use("zh-CN");
         Console.OutputEncoding=new UTF8Encoding(false);
-        try{Rules();Integration();Watch();Protocol();EndToEnd();Recovery();Features();UI();Console.WriteLine("PASS "+passed);return 0;}
+        try{EnglishDefaults();L.Use("zh-CN");Rules();Integration();Watch();Protocol();EndToEnd();Recovery();Features();UI();Console.WriteLine("PASS "+passed);return 0;}
         catch(Exception e){Console.WriteLine(e);return 1;}
     }
 }

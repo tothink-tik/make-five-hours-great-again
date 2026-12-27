@@ -177,10 +177,10 @@ namespace AutoPilot {
             if(report.Unknown!=0)summary+=" "+L.F("unknownCount",report.Unknown);
             if(batch.Count==0) summary=L.T("skips");
             if(report.Seen<State.Picks.Count)summary+=" "+L.F("absent",State.Picks.Count-report.Seen);
-            State.Log(title+"。"+summary);
+            State.Log(title+(L.IsChinese?"。":" · ")+summary);
             if(!Persist())return;
             Show(title,summary);
-            if(State.Notifications&&(completed+uncertain+skipped>0))Alert(title+"。"+summary);
+            if(State.Notifications&&(completed+uncertain+skipped>0))Alert(title+(L.IsChinese?"。":" · ")+summary);
         }
     }
 }

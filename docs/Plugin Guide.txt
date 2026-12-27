@@ -1,0 +1,72 @@
+Make Five Hours Great Again  |  Plugin guide  |  v1.6.0
+
+For the standalone app, run MakeFiveHoursGreatAgain.exe. The plugin is optional.
+The tray app monitors quota and runs any modes you have enabled. It does not
+need an agent to poll it. Live use requires the official Codex CLI and a signed-in
+ChatGPT account. The panel and bridge must stay together.
+
+Codex local marketplace
+
+1. Extract the entire Windows ZIP to a permanent folder and inspect the manifests
+   in market. Open PowerShell in that folder. Use the same Codex profile as the app
+   in which you want to use the plugin.
+2. If upgrading an existing local plugin, quit the old tray app and follow the
+   removal steps below before registering the new location.
+3. Run each command in order. Stop if a command fails.
+
+   codex plugin marketplace add ./market
+   codex plugin add codex-autopilot@autopilot-local
+
+4. Restart Codex and use a new conversation. Try asking it to check your Codex quota,
+   list interrupted tasks, or open the Make Five Hours Great Again panel.
+
+Available tools
+
+   codex_quota
+       Reports remaining five-hour and weekly quotas. A null value means unavailable.
+       A positive balance alone does not prove usage is permitted.
+
+   codex_interrupted_tasks
+       Checks the last turn of up to 20 recent, unarchived local conversations.
+       usageLimitExceeded marks a quota failure. The code alone does not identify
+       which limit applied. The tool does not resume tasks.
+
+   codex_open_autopilot
+       Opens the Windows panel on explicit request. Previously enabled modes resume.
+       This tool cannot select a conversation, approve actions or submit a prompt.
+
+The tools accept no arguments. A host may send tool results to a model. Only enable
+tools in trusted clients. By default the bridge omits chat titles, raw conversation
+IDs, messages, project paths, email addresses, credentials and raw error details.
+
+Other Windows hosts
+
+   Import Make-Five-Hours-Great-Again-1.6.0-MCP.mcpb in a client that supports
+   local binary MCP bundles. The bundle is unsigned. Some hosts require a signature.
+   Leave your host's security settings in place.
+
+   For stdio, open Settings in the app and select Copy MCP configuration.
+   Merge it with the host's current configuration. The default bridge exposes
+   the two read-only tools. If using a form, specify the absolute path to
+   CodexBridge.exe and the --mcp argument. Add --plugin only if you want the
+   tool for opening the panel.
+
+Direct access in PowerShell
+
+   .\CodexBridge.exe --demo --quota
+   .\CodexBridge.exe --demo --tasks
+   .\CodexBridge.exe --quota
+   .\CodexBridge.exe --tasks
+
+The first two commands use local examples. The last two read the local Codex CLI.
+Output is UTF-8 JSON. Tool descriptions and bridge messages are in English.
+Use --codex "C:\Tools\codex.exe" to specify a trusted CLI path.
+Use --with-titles only if you are comfortable sharing chat titles with the host.
+
+Remove the optional Codex plugin
+
+   codex plugin remove codex-autopilot@autopilot-local
+   codex plugin marketplace remove autopilot-local
+
+These commands leave your app settings intact. Keep your state file private.
+For more information, see https://github.com/tothink-tik/make-five-hours-great-again

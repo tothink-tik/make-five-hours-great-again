@@ -1,12 +1,40 @@
 {
- "manifest_version":"0.3","name":"codex-autopilot","display_name":"让五小时再次伟大",
- "version":"1.5.0","description":"多语言界面 · 非官方 Windows 本地插件。检查 Codex 额度，按优先级续跑已选对话，支持自定义提示词、每日统计、按模型和推理强度测速及 Telegram 完成通知。",
- "author":{"name":"让五小时再次伟大"},
- "server":{"type":"binary","entry_point":"server/CodexBridge.exe",
-  "mcp_config":{"command":"${__dirname}/server/CodexBridge.exe","args":["--mcp","--plugin"]}},
- "tools":[
-  {"name":"codex_quota","description":"读取五小时与每周额度"},
-  {"name":"codex_interrupted_tasks","description":"检查中断和额度耗尽状态，不返回消息正文"},
-  {"name":"codex_open_autopilot","description":"打开「让五小时再次伟大」控制面板，不自动授权新的任务"}],
- "compatibility":{"platforms":["win32"]}
+  "manifest_version": "0.3",
+  "name": "codex-autopilot",
+  "display_name": "Make Five Hours Great Again",
+  "version": "1.6.0",
+  "description": "Monitor Codex usage on Windows, resume selected chats in priority order, measure token speed and get optional Telegram alerts.",
+  "author": {
+    "name": "tothink-tik and contributors"
+  },
+  "server": {
+    "type": "binary",
+    "entry_point": "server/CodexBridge.exe",
+    "mcp_config": {
+      "command": "${__dirname}/server/CodexBridge.exe",
+      "args": [
+        "--mcp",
+        "--plugin"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "codex_quota",
+      "description": "Read the remaining five-hour and weekly Codex quotas."
+    },
+    {
+      "name": "codex_interrupted_tasks",
+      "description": "Check for interrupted tasks and usage-limit failures without returning message content."
+    },
+    {
+      "name": "codex_open_autopilot",
+      "description": "Open the Windows panel on explicit request. This tool cannot authorize or submit a new task."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "win32"
+    ]
+  }
 }

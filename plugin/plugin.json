@@ -1,16 +1,18 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "codex-autopilot",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Read local Codex quota and interrupted tasks, or open the Windows panel on request.",
-  "author": {"name": "让五小时再次伟大"},
+  "author": {
+    "name": "tothink-tik and contributors"
+  },
   "license": "GPL-3.0-only",
   "repository": "https://github.com/tothink-tik/make-five-hours-great-again",
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "让五小时再次伟大",
-        "shortDescription": "查看本机额度和中断任务，按需打开多语言控制面板。",
+        "displayName": "Make Five Hours Great Again",
+        "shortDescription": "Check Codex usage, review interrupted tasks and open the Windows panel.",
         "category": "Productivity"
       }
     }

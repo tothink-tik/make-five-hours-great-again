@@ -14,8 +14,10 @@ build = root / "build"
 build.mkdir(exist_ok=True)
 manifest = json.loads((root / "plugin/manifest.json").read_text(encoding="utf-8-sig"))
 version = manifest["version"]
-panel = manifest["display_name"] + ".exe"
-archive = root / (manifest["display_name"] + "-" + version + "-Windows.zip")
+assert manifest["display_name"] == "Make Five Hours Great Again"
+panel = "MakeFiveHoursGreatAgain.exe"
+stem = "Make-Five-Hours-Great-Again-" + version
+archive = root / (stem + "-Windows.zip")
 cli_path = shutil.which("codex.exe")
 if not cli_path or build in Path(cli_path).resolve().parents:
     raise RuntimeError("Use the official Codex CLI on PATH, outside the build directory")
@@ -34,11 +36,17 @@ with tempfile.TemporaryDirectory(prefix="插件 验证-", dir=build) as folder:
         assert set(n for n in members if n.lower().endswith(".exe")) == {
             panel, "CodexBridge.exe", rel + "server/" + panel, rel + "server/CodexBridge.exe"
         }
-        guide = z.read("Quick Start.txt").decode("utf-8-sig")
+        assert all(name.isascii() for name in members)
+        for name in ("Quick Start.txt", "Plugin Guide.txt", "NOTICE.md"):
+            doc = z.read(name).decode("utf-8-sig")
+            assert not any("\u4e00" <= c <= "\u9fff" for c in doc), name
+        assert (".\\" + panel + " --demo") in z.read("Quick Start.txt").decode("utf-8-sig")
+        assert stem + "-MCP.mcpb" in members
+        guide = z.read("Languages.txt").decode("utf-8-sig")
         languages = json.loads((root / "locales/index.json").read_text(encoding="utf-8-sig"))
         for code, native in languages:
-            assert native in guide and ("--demo --lang=" + code) in guide, code
-        print("OK offline instructions in", len(languages), "languages")
+            assert native in guide and (".\\" + panel + " --demo --lang=" + code) in guide, code
+        print("OK English filenames, guides and offline instructions in", len(languages), "languages")
         for name in ("CodexBridge.exe", panel):
             assert z.read(name) == z.read(rel + "server/" + name)
         for line in z.read("SHA256SUMS.txt").decode("utf-8-sig").splitlines():

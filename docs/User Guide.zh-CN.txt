@@ -1,17 +1,17 @@
-让五小时再次伟大 1.5.0   |   Windows 本地插件   |   非官方工具
+让五小时再次伟大 1.6.0   |   Windows 本地插件   |   非官方工具
 
 切换语言  ·  語言  ·  Language
 
-  内置 30 种界面语言。点击标题栏的地球图标，选择语言并保存。默认跟随系统，未匹配时显示英文。
+  内置 30 种界面语言。点击标题栏的地球图标，选择语言并保存。首次启动显示英文，也可选择「跟随系统」。
   語言切換只影響介面，原對話和已儲存的提示詞不會改寫。按標題列的地球圖示選擇語言，然後儲存。
-  Click the globe, select a language and save. Quick Start.txt includes offline demo commands for all 30 languages.
+  Click the globe, select a language and save. Languages.txt includes offline demo commands for all 30 languages.
 
 先选一种用法
 
-  • 双击 让五小时再次伟大.exe 可以直接用托盘版。无需另一个 Agent，也无需安装插件。
-  • 如需 Codex 插件，请检查解压目录的 market 文件夹并按照“Agent 接入.txt”操作。旧版安装器已移除。
+  • 双击 MakeFiveHoursGreatAgain.exe 可以直接用托盘版。无需另一个 Agent，也无需安装插件。
+  • 如需 Codex 插件，请检查解压目录的 market 文件夹并按照“Plugin Guide.zh-CN.txt”操作。旧版安装器已移除。
     若 Codex 正在运行，请在新会话里试试“打开「让五小时再次伟大」控制面板”。必要时重启客户端。
-  • 其他支持本地二进制 MCPB 的 Windows 客户端可导入 让五小时再次伟大-1.5.0.mcpb，详见“Agent 接入.txt”。
+  • 其他支持本地二进制 MCPB 的 Windows 客户端可导入 Make-Five-Hours-Great-Again-1.6.0-MCP.mcpb，详见“Plugin Guide.zh-CN.txt”。
     CodexBridge.exe 是配套程序，无需单独双击。
 
   运行需要 Windows 10 / 11、.NET Framework 4.8、官方 Codex CLI 和通过 ChatGPT 登录的账号。
@@ -81,7 +81,7 @@
   “重置后打卡”在符合条件且新窗口尚未使用时，向只读临时会话发一行短消息，每轮最多一次。默认“请只回复 OK。”。
   是否启动下一次计时由服务端决定。“每小时提醒”开启时立即检查，之后每小时复查。有余量时通知，
   可同时检查最近的中断和失败任务。此模式不向 Codex 发消息。以上两种模式与自动续跑互斥。
-  点“离线演示”或运行 让五小时再次伟大.exe --demo 可体验模拟重置。演示不消耗额度，也不发送手机通知。
+  点“离线演示”或运行 MakeFiveHoursGreatAgain.exe --demo 可体验模拟重置。演示不消耗额度，也不发送手机通知。
   右键托盘图标可停止自动操作与手机通知。退出程序会保存开启状态，重开后复查。没有开机启动、服务或计划任务。
   卸载时先停用并退出面板。在 Codex 内移除插件，或在终端依次运行以下命令。
     codex plugin remove codex-autopilot@autopilot-local

@@ -64,8 +64,9 @@ namespace AutoPilot {
                 L.Code=="ko"?"Malgun Gothic, Segoe UI":L.Code=="zh-TW"?"Microsoft JhengHei UI, Segoe UI":
                 L.Code=="th"?"Leelawadee UI, Segoe UI":L.Code=="bn"||L.Code=="hi"||L.Code=="si"?"Nirmala UI, Segoe UI":
                 "Segoe UI, Microsoft YaHei UI, Microsoft JhengHei UI");
-            Txt("LanguageHint").Text=L.Code=="en"?"Language · 语言":"Language";
-            Btn("LanguageButton").ToolTip=L.T("language")+(L.Code=="en"?" · 语言":" · Language");
+            Txt("ProductName").ToolTip=L.Name;
+            Txt("LanguageHint").Visibility=L.Code=="en"?Visibility.Collapsed:Visibility.Visible;
+            Btn("LanguageButton").ToolTip=L.T("language")+(L.Code=="en"?"":" · Language");
         }
     }
 }

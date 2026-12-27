@@ -1,6 +1,20 @@
 {
- "name":"autopilot-local",
- "interface":{"displayName":"让五小时再次伟大 · 本地插件"},
- "plugins":[{"name":"codex-autopilot","source":{"source":"local","path":"./plugins/codex-autopilot"},
- "policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},"category":"Productivity"}]
+  "name": "autopilot-local",
+  "interface": {
+    "displayName": "Make Five Hours Great Again - Local Plugins"
+  },
+  "plugins": [
+    {
+      "name": "codex-autopilot",
+      "source": {
+        "source": "local",
+        "path": "./plugins/codex-autopilot"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
 }

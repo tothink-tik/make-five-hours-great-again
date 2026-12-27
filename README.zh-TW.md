@@ -1,6 +1,6 @@
 # 讓五小時再次偉大
 
-[简体中文](README.md) · [English](README.en.md) · [下載 Windows 版](https://github.com/tothink-tik/make-five-hours-great-again/releases/latest) · [GPL-3.0-only](LICENSE)
+[简体中文](README.zh-CN.md) · [English](README.md) · [下載 Windows 版](https://github.com/tothink-tik/make-five-hours-great-again/releases/latest) · [GPL-3.0-only](LICENSE)
 
 這個非官方 Windows 系統匣工具會透過本機的 Codex CLI 檢查使用額度。當 Plus 的五小時額度恢復後，可以按優先順序，將自訂的提示詞傳回因額度耗盡而失敗的原對話。無須另外啟動其他 Agent。
 
@@ -17,8 +17,8 @@
 ## 開始使用
 
 1. 準備 Windows 10 或 11、.NET Framework 4.8 與 [官方 Codex CLI](https://developers.openai.com/codex/cli/)。執行 `codex login`，使用 ChatGPT 登入。
-2. 從版本頁下載檔名以 `-Windows.zip` 結尾的壓縮檔，完整解壓縮。按兩下 `让五小时再次伟大.exe` 啟動免安裝版。相容的用戶端也可以匯入 MCPB。發行檔尚未經程式碼簽署。
-3. 按標題列的地球圖示，選擇「繁體中文」後按「儲存設定」。可從[語言清單](docs/Languages.md)中選擇。預設跟隨系統，其他語系會使用英文。切換語言不會改寫已儲存的提示詞、對話或既有記錄。
+2. 從版本頁下載檔名以 `-Windows.zip` 結尾的壓縮檔，完整解壓縮。按兩下 `MakeFiveHoursGreatAgain.exe` 啟動免安裝版。相容的用戶端也可以匯入 MCPB。發行檔尚未經程式碼簽署。
+3. 按標題列的地球圖示，選擇「繁體中文」後按 **Save settings**。可從[語言清單](docs/Languages.md)中選擇。新版首次啟動預設使用英文。可選擇「跟隨系統」，未支援的語系會使用英文。升級會保留現有的語言偏好。切換語言不會改寫已儲存的提示詞、對話或既有記錄。
 4. 在「額度續跑」選取對話，設定優先順序及共用的續跑提示詞，儲存後再開啟自動續跑。請保持電腦連線且不要進入睡眠。系統匣圖示的右鍵選單可停止自動操作與手機通知。
 
 ## 執行條件

@@ -53,7 +53,7 @@ function Invoke-Compilation([string[]]$Parameters) {
     if ($LASTEXITCODE -ne 0) { throw "Build error $LASTEXITCODE" }
 }
 $manifest = Get-Content -LiteralPath '.\plugin\manifest.json' -Encoding UTF8 -Raw | ConvertFrom-Json
-$product = $manifest.display_name
+$panel = $manifest.display_name.Replace(' ', '') + '.exe'
 $release = "release\$($manifest.version)"
 New-Item -ItemType Directory -Force -Path 'build',$release | Out-Null
 Invoke-Compilation @('/target:exe','/out:build\MakeIcon.exe','/r:System.Drawing.dll','src\Icon.cs')
@@ -64,11 +64,11 @@ Invoke-Compilation (@('/target:exe',"/out:$release\CodexBridge.exe",'src\Bridge.
 $ui = @('/r:System.Drawing.dll', '/r:System.Windows.Forms.dll', '/r:System.Xaml.dll',
     "/r:$fx\WPF\WindowsBase.dll", "/r:$fx\WPF\PresentationCore.dll", "/r:$fx\WPF\PresentationFramework.dll",
     '/resource:src\Main.xaml,main.xaml','/win32manifest:src\app.manifest','/win32icon:build\AutoPilot.ico', 'src\Dashboard.cs','src\ControlPanel.cs','src\LanguagePanel.cs')
-Invoke-Compilation (@('/target:winexe', "/out:$release\$product.exe",'src\Program.cs') + $core + $ui)
+Invoke-Compilation (@('/target:winexe', "/out:$release\$panel",'src\Program.cs') + $core + $ui)
 # The optional Codex plugin is a declarative local marketplace in the ZIP.
 
 # Check compiler output before tests and ensure packaging uses the same files.
-$products = @("$product.exe",'CodexBridge.exe')
+$products = @("$panel",'CodexBridge.exe')
 $compiled = @{}
 foreach ($name in $products) {
     $file = Join-Path $release $name
@@ -88,7 +88,7 @@ if ($Smoke) {
     Invoke-Compilation @('/target:exe','/out:build\ReleaseSmoke.exe','/r:System.Xaml.dll',
         "/r:$fx\WPF\WindowsBase.dll","/r:$fx\WPF\PresentationCore.dll","/r:$fx\WPF\PresentationFramework.dll",
         'tests\ReleaseSmoke.cs')
-    & .\build\ReleaseSmoke.exe (Join-Path $release "$product.exe")
+    & .\build\ReleaseSmoke.exe (Join-Path $release "$panel")
     if ($LASTEXITCODE -ne 0) { throw 'GUI smoke test error.' }
 }
 foreach ($name in $products) {

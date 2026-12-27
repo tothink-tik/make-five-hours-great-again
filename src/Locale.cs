@@ -11,6 +11,7 @@ using Catalog=System.Collections.Generic.Dictionary<string,string>;
 namespace AutoPilot {
     // Only compiled resource names are accepted. No file or network lookup at runtime.
     internal static class L {
+        internal const string DefaultLanguage="en";
         static readonly Assembly Self=Assembly.GetExecutingAssembly();
         internal static readonly KeyValuePair<string,string>[] Languages=LoadLanguages();
         static KeyValuePair<string,string>[] LoadLanguages(){
@@ -25,10 +26,10 @@ namespace AutoPilot {
         internal static string Code {get;private set;}
         internal static string Preference {get;private set;}
         internal static bool IsChinese {get{return Code=="zh-CN"||Code=="zh-TW";}}
-        internal static string Name {get{return Code=="zh-CN"?Brand.Name:Code=="zh-TW"?"讓五小時再次偉大":"Make Five Hours Great Again";}}
+        internal static string Name {get{return Code=="zh-CN"?"让五小时再次伟大":Code=="zh-TW"?"讓五小時再次偉大":Brand.Name;}}
         internal static string ShortName {get{return IsChinese?Name:"Five Hours";}}
         internal static IEnumerable<string> Keys {get{return English.Keys;}}
-        static L(){Use("");}
+        static L(){Use(DefaultLanguage);}
         internal static Catalog Read(string code) {
             using(var raw=Self.GetManifestResourceStream("loc."+code)){
                 if(raw==null)throw new InvalidDataException("Missing embedded language "+code);
@@ -85,6 +86,11 @@ namespace AutoPilot {
         internal static string F(string key,params object[] args){
             try{return string.Format(CultureInfo.InvariantCulture,T(key),args);}
             catch(FormatException){return string.Format(CultureInfo.InvariantCulture,English[key],args);}
+        }
+        // A count shown on its own needs a unit. Dashboard cells already have a label.
+        internal static string WindowSummary(int count) {
+            if(Code=="en")return count==1?"1 window":count.ToString(CultureInfo.InvariantCulture)+" windows";
+            return F("windowsCount",count);
         }
         // Saved event categories are compatibility identifiers, not translated model input.
         internal static string Kind(string kind){

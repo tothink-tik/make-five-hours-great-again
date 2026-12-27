@@ -90,7 +90,7 @@ static class FakeCli {
                     sandbox=new {type="readOnly",networkAccess=test=="unsafe"},modelProvider="openai"}});
             } else if(m=="turn/start"&&test.StartsWith("bench")){
                 var entries=(System.Collections.IList)p["input"];
-                if(entries.Count!=1||((D)entries[0])["text"].ToString()!="请按顺序输出 001 到 120 的全部数字，以空格分隔，不添加其他文字。"||
+                if(entries.Count!=1||((D)entries[0])["text"].ToString()!="List 001 through 120 as three-digit numbers separated by spaces. Nothing else."||
                     (string)p["threadId"]!="t"|| (string)((D)p["sandboxPolicy"])["type"]!="readOnly")return 42;
                 if(strength==""){if(p.ContainsKey("effort"))return 47;}
                 else if(!p.ContainsKey("effort")||(string)p["effort"]!=strength)return 48;

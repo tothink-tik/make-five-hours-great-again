@@ -6,15 +6,21 @@ $root = $PSScriptRoot
 $manifest = Get-Content -LiteralPath (Join-Path $root 'plugin\manifest.json') -Encoding UTF8 -Raw | ConvertFrom-Json
 $plugin = Get-Content -LiteralPath (Join-Path $root 'plugin\plugin.json') -Encoding UTF8 -Raw | ConvertFrom-Json
 $product = $manifest.display_name
+$panel = $product.Replace(' ', '') + '.exe'
 $version = $manifest.version
+$stem = $product.Replace(' ', '-') + '-' + $version
 if ($version -ne $plugin.version -or $product -ne $plugin.extensions.'com.openai'.interface.displayName -or $manifest.name -ne $plugin.name) {
     throw 'Inconsistent plugin metadata.'
 }
 $release = Join-Path $root "release\$version"
-$executables = @("$product.exe",'CodexBridge.exe')
-if (Test-Path -LiteralPath (Join-Path $release "$product-一键安装.exe")) {
-    throw "Old installer present. Build from a clean source checkout."
+$executables = @($panel,'CodexBridge.exe')
+if ($product -cne 'Make Five Hours Great Again' -or $panel -cne 'MakeFiveHoursGreatAgain.exe') {
+    throw "Unexpected Windows product name."
 }
+# Reject old installers and any unexpected binaries before packaging the portable folder.
+$unexpected = Get-ChildItem -LiteralPath $release -Recurse -File -Force -Filter '*.exe' |
+    Where-Object { $_.Name -notin $executables }
+if ($unexpected) { throw "Unexpected executable in the release folder. Use a fresh checkout." }
 foreach ($file in $executables) {
     $item = Get-Item -LiteralPath (Join-Path $release $file)
     if ($item.VersionInfo.FileVersion -ne ($version + '.0') -or $item.VersionInfo.ProductName -ne $product) { throw "Unexpected product name or version for $file" }
@@ -29,16 +35,16 @@ function Write-PilotArchive([string]$Target, [System.Collections.IDictionary]$En
     } finally { $archive.Dispose() }
 }
 
-$bundle = "$product-$version.mcpb"
+$bundle = "$stem-MCP.mcpb"
 $binaryFiles = $executables + @($bundle)
 Write-PilotArchive (Join-Path $release $bundle) ([ordered]@{
     'manifest.json' = Join-Path $root 'plugin\manifest.json'
     'LICENSE' = Join-Path $root 'LICENSE'
     'NOTICE.md' = Join-Path $root 'NOTICE.md'
     'server/CodexBridge.exe' = Join-Path $release 'CodexBridge.exe'
-    "server/$product.exe" = Join-Path $release "$product.exe"
+    "server/$panel" = Join-Path $release "$panel"
 })
-$docs = @('先看这里.txt','Agent 接入.txt','Quick Start.txt') | ForEach-Object {
+$docs = @('Quick Start.txt','Plugin Guide.txt','Languages.txt') | ForEach-Object {
     Get-Item -LiteralPath (Join-Path $root "docs\$_")
 }
 foreach ($doc in $docs) {
@@ -58,7 +64,7 @@ $market = [ordered]@{
     "$pluginDir/LICENSE" = Join-Path $root 'LICENSE'
     "$pluginDir/NOTICE.md" = Join-Path $root 'NOTICE.md'
     "$pluginDir/server/CodexBridge.exe" = Join-Path $release 'CodexBridge.exe'
-    "$pluginDir/server/$product.exe" = Join-Path $release "$product.exe"
+    "$pluginDir/server/$panel" = Join-Path $release "$panel"
 }
 foreach ($name in $market.Keys) {
     $target = Join-Path $release $name
@@ -78,7 +84,8 @@ if ($Package) {
         $windows[$name] = Join-Path $release $name
     }
     $source = [ordered]@{'plugin/mcp.json'=Join-Path $root 'plugin/mcp.json'}
-    foreach ($name in @('LICENSE','NOTICE.md','README.md','README.en.md','README.zh-TW.md','CONTRIBUTING.md','docs/Languages.md','.gitattributes','.gitignore',
+    foreach ($name in @('LICENSE','NOTICE.md','README.md','README.en.md','README.zh-CN.md','README.zh-TW.md','CONTRIBUTING.md','CONTRIBUTING.zh-CN.md',
+                       'docs/Languages.md','docs/User Guide.zh-CN.txt','docs/Plugin Guide.zh-CN.txt','.gitattributes','.gitignore',
                        'docs/images/dashboard.png','docs/images/queue.png','docs/images/speed.png','docs/images/en-home.png','docs/images/en-queue.png','docs/images/en-stats.png','docs/images/zh-TW-home.png','docs/images/zh-TW-queue.png','docs/images/zh-TW-stats.png','build.ps1','pack.ps1','plugin/manifest.json','plugin/plugin.json','plugin/marketplace.json')) {
         $source[$name] = Join-Path $root $name
     }
@@ -97,6 +104,6 @@ if ($Package) {
             }
         }
     }
-    Write-PilotArchive (Join-Path $root "$product-$version-Windows.zip") $windows
-    Write-PilotArchive (Join-Path $root "$product-$version-源码.zip") $source
+    Write-PilotArchive (Join-Path $root "$stem-Windows.zip") $windows
+    Write-PilotArchive (Join-Path $root "$stem-Source.zip") $source
 }
