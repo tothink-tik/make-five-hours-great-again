@@ -10,9 +10,9 @@ A Windows tray app and local Codex plugin for monitoring usage and resuming sele
 
 The screenshots use synthetic data, including a bilingual user prompt.
 
-## Display language
+## 30 display languages
 
-简体中文 · 繁體中文 · English · 日本語 · 한국어 · Bahasa Indonesia · Bahasa Melayu · Deutsch · Español (España) · Español (Latinoamérica) · Filipino · Français · Italiano · Nederlands · Polski · Português (Brasil) · Română · Suomi · Svenska · Tiếng Việt · Türkçe · Čeština · Русский · Українська · हिन्दी · বাংলা · සිංහල · ไทย
+简体中文 · 繁體中文 · English · 日本語 · 한국어 · Bahasa Indonesia · Bahasa Melayu · Deutsch · Español (España) · Español (Latinoamérica) · Filipino · Français · Italiano · Nederlands · O‘zbekcha · Polski · Português (Brasil) · Română · Suomi · Svenska · Tiếng Việt · Türkçe · Čeština · Русский · Українська · Қазақша · हिन्दी · বাংলা · සිංහල · ไทย
 
 Select the globe in the title bar or go to **Settings → Display language**. Select a [supported language](docs/Languages.md) and save. The interface updates immediately. The system default follows the Windows display language, falling back to English. Language packs work offline. Changing the display language preserves saved prompts, chat content and past activity entries. MCP tool descriptions use the Windows language.
 

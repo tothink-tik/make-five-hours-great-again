@@ -9,7 +9,7 @@ function Get-LanguageResources {
     $ids = @($base.PSObject.Properties.Name)
     $locales = Get-Content -Raw -LiteralPath (Join-Path $source 'index.json') -Encoding UTF8 | ConvertFrom-Json
     $seen = @{}
-    $literals = 'codex.exe','CodexBridge.exe','codex login','usageLimitExceeded','XHigh','gpt-6.2-sol','@BotFather','4.8'
+    $literals = 'codex.exe','CodexBridge.exe','codex login','usageLimitExceeded','XHigh','Ultra','gpt-6.2-sol','@BotFather','4.8','OpenAI','Telegram'
     $constants = @{}
     foreach ($key in $ids) {
         $original = $base.$key

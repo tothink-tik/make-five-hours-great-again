@@ -12,9 +12,9 @@ Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五�
 
 以上界面使用模拟数据。**自动续跑会消耗真实额度，可能修改原项目中的文件。** 默认只查询，建议先使用离线演示，只勾选你信任的对话。
 
-## 显示语言
+## 30 种界面语言
 
-简体中文 · 繁體中文 · English · 日本語 · 한국어 · Bahasa Indonesia · Bahasa Melayu · Deutsch · Español (España) · Español (Latinoamérica) · Filipino · Français · Italiano · Nederlands · Polski · Português (Brasil) · Română · Suomi · Svenska · Tiếng Việt · Türkçe · Čeština · Русский · Українська · हिन्दी · বাংলা · සිංහල · ไทย
+简体中文 · 繁體中文 · English · 日本語 · 한국어 · Bahasa Indonesia · Bahasa Melayu · Deutsch · Español (España) · Español (Latinoamérica) · Filipino · Français · Italiano · Nederlands · O‘zbekcha · Polski · Português (Brasil) · Română · Suomi · Svenska · Tiếng Việt · Türkçe · Čeština · Русский · Українська · Қазақша · हिन्दी · বাংলা · සිංහල · ไทย
 
 点击标题栏的地球图标，或打开「设置 → 界面语言」，选择[支持的显示语言](docs/Languages.md)，保存后立即生效。默认跟随 Windows 的显示语言，其他语种回退到英文。语言包都内置在程序中，离线可用。旧的活动记录、已保存的提示词和对话原文保持不变。MCP 工具说明使用系统语言。
 
@@ -28,7 +28,13 @@ Windows 非官方 Codex 本地插件与免安装托盘程序。可在 Plus 五�
 
 ## 快速上手
 
-从 [Releases](https://github.com/tothink-tik/make-five-hours-great-again/releases) 下载文件名以 `-Windows.zip` 结尾的包并完整解压。GitHub 的「Source code」压缩包仅用于自行编译。
+从 [Releases](https://github.com/tothink-tik/make-five-hours-great-again/releases) 下载文件名以 `-Windows.zip` 结尾的包。请完整解压到新文件夹，避免与旧版文件混用。GitHub 的「Source code」压缩包仅用于自行编译。
+
+如需核对下载文件，可在下载目录的 PowerShell 中运行以下命令，对照同一版本发布页的 `SHA256SUMS.txt`。校验值相同只说明文件内容一致。遇到安全软件拦截时，请保留告警，不要恢复被隔离的文件或设置排除项。
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\Make-Five-Hours-Great-Again-1.5.0-Windows.zip
+~~~
 
 1. 使用 Windows 10 / 11、.NET Framework 4.8 和官方 Codex CLI。尚未登录时先执行 codex login，选择 ChatGPT 账号。升级前请先退出旧版。
 2. 直接运行「让五小时再次伟大.exe」。首次运行只查询额度。

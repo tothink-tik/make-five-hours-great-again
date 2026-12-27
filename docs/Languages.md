@@ -4,6 +4,10 @@
 
 Select the globe in the title bar, choose your language and save. The system option follows the Windows display language with English as the fallback. Language packs are embedded. Saved prompts, chats, model settings and old log entries keep their original content.
 
+内置 30 个语言预设。「跟随系统」单独列出。中文和西班牙语各有两个地区选项。系统自动匹配时，香港和澳门的繁体中文环境使用繁體中文，美洲地区的西班牙语使用 Español (Latinoamérica)，葡萄牙语使用 Português (Brasil)。用户手动选定的语言优先。
+
+There are 30 presets plus the system option. Chinese and Spanish each have two variants. In system mode, Traditional Chinese in Hong Kong and Macao maps to 繁體中文, Spanish in the Americas to Español (Latinoamérica), and Portuguese to Português (Brasil). A saved selection takes precedence.
+
 ## 离线预览 · Offline preview
 
 先退出其他离线演示，在解压目录打开 PowerShell，把下方命令中的语言代码改成表格中的任意一项。
@@ -34,6 +38,7 @@ Preview mode leaves your normal profile untouched and sends no requests. MCP too
 | Français | fr | Paramètres | Langue d’affichage | Enregistrer les paramètres |
 | Italiano | it | Impostazioni | Lingua dell’interfaccia | Salva impostazioni |
 | Nederlands | nl | Instellingen | Weergavetaal | Instellingen opslaan |
+| O‘zbekcha | uz | Sozlash | Interfeys tili | Sozlamalarni saqlash |
 | Polski | pl | Ustawienia | Język interfejsu | Zapisz ustawienia |
 | Português (Brasil) | pt-BR | Configurações | Idioma da interface | Salvar configurações |
 | Română | ro | Setări | Limba interfeței | Salvează setările |
@@ -44,6 +49,7 @@ Preview mode leaves your normal profile untouched and sends no requests. MCP too
 | Čeština | cs | Nastavení | Jazyk rozhraní | Uložit nastavení |
 | Русский | ru | Настройки | Язык интерфейса | Сохранить настройки |
 | Українська | uk | Налаштування | Мова інтерфейсу | Зберегти налаштування |
+| Қазақша | kk | Баптау | Интерфейс тілі | Баптауларды сақтау |
 | हिन्दी | hi | सेटिंग | इंटरफ़ेस की भाषा | सेटिंग सहेजें |
 | বাংলা | bn | সেটিংস | ইন্টারফেসের ভাষা | সেটিংস সংরক্ষণ |
 | සිංහල | si | සැකසුම් | අතුරුමුහුණතේ භාෂාව | සැකසුම් සුරකින්න |

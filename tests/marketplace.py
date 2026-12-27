@@ -34,6 +34,11 @@ with tempfile.TemporaryDirectory(prefix="插件 验证-", dir=build) as folder:
         assert set(n for n in members if n.lower().endswith(".exe")) == {
             panel, "CodexBridge.exe", rel + "server/" + panel, rel + "server/CodexBridge.exe"
         }
+        guide = z.read("Quick Start.txt").decode("utf-8-sig")
+        languages = json.loads((root / "locales/index.json").read_text(encoding="utf-8-sig"))
+        for code, native in languages:
+            assert native in guide and ("--demo --lang=" + code) in guide, code
+        print("OK offline instructions in", len(languages), "languages")
         for name in ("CodexBridge.exe", panel):
             assert z.read(name) == z.read(rel + "server/" + name)
         for line in z.read("SHA256SUMS.txt").decode("utf-8-sig").splitlines():

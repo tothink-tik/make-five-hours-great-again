@@ -36,7 +36,10 @@ internal partial class Tests {
     static void Localization(){
         var ids=L.Languages.Select(a=>a.Key).ToArray();
         var embedded=typeof(L).Assembly.GetManifestResourceNames().Where(k=>k.StartsWith("loc.")).Select(k=>k.Substring(4));
-        Assert(ids.Length>=5&&ids.Distinct().Count()==ids.Length&&ids.OrderBy(x=>x).SequenceEqual(embedded.OrderBy(x=>x))&&
+        var required=new[]{"zh-CN","zh-TW","en","ja","ko","es-ES","es-419","pt-BR","fr","de","it","nl",
+            "pl","uk","ru","cs","ro","sv","fi","tr","id","ms","vi","fil","th","hi","bn","si","kk","uz"};
+        Assert(required.All(ids.Contains),"all 30 shipped language presets remain available");
+        Assert(ids.Distinct().Count()==ids.Length&&ids.OrderBy(x=>x).SequenceEqual(embedded.OrderBy(x=>x))&&
             L.Languages.Select(a=>a.Value).Distinct().Count()==ids.Length,"unique embedded languages match selector");
         Assert(L.Resolve("","zh-Hant-HK")=="zh-TW"&&L.Resolve("","zh-SG")=="zh-CN"&&
             L.Resolve("zh-CN","en-US")=="zh-CN"&&L.Resolve("../../en","no-NO")=="en"&&
@@ -63,6 +66,8 @@ internal partial class Tests {
         Assert(L.Resolve("","bn-BD")=="bn"&&L.Resolve("","bn-IN")=="bn"&&L.Resolve("","si-LK")=="si"&&
             L.Resolve("","hi-IN")=="hi"&&L.Resolve("","th-TH")=="th"&&L.Resolve("hi","bn-IN")=="hi",
             "Bengali in Bangladesh and India, Sinhala, Hindi, Thai and explicit choice");
+        Assert(L.Resolve("","kk-KZ")=="kk"&&L.Resolve("","uz-Latn-UZ")=="uz"&&L.Resolve("","uz_UZ")=="uz"&&
+            L.Resolve("kk","uz-Latn-UZ")=="kk","Kazakh and Uzbek Windows cultures and explicit preference");
         var old=new Options{Language="..\\state.json",Message="🧪 Do not change  ",ResumePrompt="請保留我的指示\nOK"};
         old.LoadProfile();
         Assert(old.Language==""&&old.Message.EndsWith("  ")&&old.ResumePrompt.Contains("\n"),"invalid locale does not discard profile");

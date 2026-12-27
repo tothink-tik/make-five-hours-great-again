@@ -414,7 +414,7 @@
   "absent": "選択した {0} 件が一覧にありません。",
   "botInput": "正しいボットトークンと個人チャットの数字 ID を入力してください。",
   "encryptError": "Windows の暗号化に失敗。通知は無効です。",
-  "botReadError": "保存したボットを読めません。再設定してください。",
+  "botReadError": "保存したボット設定を読み込めません。Telegram を再設定してください。",
   "botInvalid": "ボット設定が無効です。",
   "tokenRejected": "Telegram がトークンを拒否しました。確認してください。",
   "startBot": "Telegram でボットを開始し、ID を確認してください。",

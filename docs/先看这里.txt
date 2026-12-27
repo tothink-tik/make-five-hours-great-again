@@ -2,9 +2,9 @@
 
 切换语言  ·  語言  ·  Language
 
-  点击标题栏的地球图标，选择需要的显示语言，然后保存。默认跟随系统，其他语种回退到英文。
+  内置 30 种界面语言。点击标题栏的地球图标，选择语言并保存。默认跟随系统，未匹配时显示英文。
   語言切換只影響介面，原對話和已儲存的提示詞不會改寫。按標題列的地球圖示選擇語言，然後儲存。
-  Click the globe, select English and save. Read Quick Start.txt for an English or Traditional Chinese introduction.
+  Click the globe, select a language and save. Quick Start.txt includes offline demo commands for all 30 languages.
 
 先选一种用法
 
